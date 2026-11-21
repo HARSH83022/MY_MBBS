@@ -37,13 +37,23 @@ const questions: {
       'Use the Pre-NEET form or open the Talk to MMG consultation panel from the page.',
     link: { href: '/#pre-neet-signup', label: 'Go to the guidance form' },
   },
+  {
+    question: 'What is the process for MBBS abroad?',
+    answer:
+      'The usual process is eligibility verification, university selection, admission documentation, fee verification, visa formalities and pre-departure planning. Requirements and timelines vary by university and country.',
+  },
+  {
+    question: 'How can I verify a college or university?',
+    answer:
+      'Check the responsible regulatory authority, university recognition status, official course documentation and current fee notifications. MMG marks unconfirmed details clearly and links supporting sources where available.',
+  },
 ];
 
 export default function FAQSection() {
   return (
     <section
       id="faq"
-      className="py-16 bg-[#F1F5FF] dark:bg-[#111C32] border-y border-hairline"
+      className="relative overflow-hidden py-20 bg-[#EEF3FB] dark:bg-[#111C32] border-y border-hairline"
       aria-labelledby="faq-title"
     >
       <div className="container mx-auto px-4 sm:px-6">
@@ -56,7 +66,7 @@ export default function FAQSection() {
           </h2>
         </div>
 
-        <div className="max-w-3xl mx-auto space-y-3">
+        <div className="max-w-4xl mx-auto overflow-hidden rounded-[28px] border border-hairline bg-white p-2 shadow-soft-md dark:bg-[#070f24] sm:p-3 space-y-1.5">
           {questions.map(({ question, answer, link }) => (
             <details
               key={question}

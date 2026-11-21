@@ -26,7 +26,7 @@ export default function TrustSection() {
   ];
 
   return (
-    <section id="trust-section" className="py-20 bg-ground dark:bg-[#04091a] border-b border-hairline transition-colors duration-300">
+    <section id="trust-section" className="relative overflow-hidden py-20 bg-[#F7F9FD] dark:bg-[#04091a] border-b border-hairline">
       <div className="container mx-auto">
         <div className="max-w-3xl mx-auto text-center space-y-3 mb-16">
           <div className="inline-flex items-center gap-2 rounded-full bg-emerald-50 dark:bg-emerald-950/60 px-3.5 py-1 text-xs font-semibold text-emerald-800 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800/60">
@@ -42,13 +42,13 @@ export default function TrustSection() {
         </div>
 
         {/* 3 Pillars */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-5xl mx-auto">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-5 max-w-6xl mx-auto">
           {rules.map((r, i) => {
             const Icon = r.icon;
             return (
               <div
                 key={i}
-                className="premium-card relative overflow-hidden bg-white dark:bg-[#070f24] p-6 sm:p-7 space-y-4"
+                className="premium-card relative overflow-hidden bg-white dark:bg-[#070f24] p-6 sm:p-7 space-y-4 min-h-[250px]"
               >
                 <div className={`absolute inset-x-0 top-0 h-1 ${i === 1 ? 'bg-[#18A6B3]' : i === 2 ? 'bg-[#FFC20E]' : 'bg-primary'}`} />
                 <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-white dark:bg-[#0d1c3e] text-primary border border-hairline shadow-soft-sm">
@@ -72,7 +72,7 @@ export default function TrustSection() {
         </div>
 
         {/* Audit Protocol Card */}
-        <div className="mt-12 max-w-4xl mx-auto rounded-3xl bg-navy text-white p-6 sm:p-8 border border-hairline-dark">
+        <div className="mt-10 max-w-6xl mx-auto overflow-hidden rounded-[28px] bg-[linear-gradient(135deg,#172B5C_0%,#263F96_70%,#087E87_130%)] text-white p-6 sm:p-8 border border-hairline-dark shadow-soft-lg">
           <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
             <div className="space-y-1">
               <span className="text-[11px] font-bold uppercase tracking-wider text-blue-400">

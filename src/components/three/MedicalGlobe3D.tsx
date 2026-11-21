@@ -148,19 +148,22 @@ function latLngToVector3(lat: number, lng: number, radius: number): THREE.Vector
 // Circular antialiased dot particle texture
 function createCircularDotTexture(): THREE.Texture {
   const canvas = document.createElement('canvas');
-  canvas.width = 64;
-  canvas.height = 64;
+  canvas.width = 128;
+  canvas.height = 128;
   const ctx = canvas.getContext('2d')!;
-  const gradient = ctx.createRadialGradient(32, 32, 0, 32, 32, 32);
+  const gradient = ctx.createRadialGradient(64, 64, 0, 64, 64, 64);
   gradient.addColorStop(0, 'rgba(255, 255, 255, 1)');
-  gradient.addColorStop(0.5, 'rgba(255, 255, 255, 0.95)');
-  gradient.addColorStop(0.85, 'rgba(255, 255, 255, 0.4)');
+  gradient.addColorStop(0.48, 'rgba(255, 255, 255, 0.98)');
+  gradient.addColorStop(0.82, 'rgba(255, 255, 255, 0.42)');
   gradient.addColorStop(1, 'rgba(255, 255, 255, 0)');
   ctx.fillStyle = gradient;
   ctx.beginPath();
-  ctx.arc(32, 32, 30, 0, Math.PI * 2);
+  ctx.arc(64, 64, 60, 0, Math.PI * 2);
   ctx.fill();
   const texture = new THREE.CanvasTexture(canvas);
+  texture.minFilter = THREE.LinearFilter;
+  texture.magFilter = THREE.LinearFilter;
+  texture.needsUpdate = true;
   return texture;
 }
 
@@ -529,7 +532,7 @@ export default function MedicalGlobe3D({
     if (globalPointsMatRef.current) {
       globalPointsMatRef.current.blending = isDark ? THREE.AdditiveBlending : THREE.NormalBlending;
       globalPointsMatRef.current.opacity = isDark ? 0.88 : 0.65;
-      globalPointsMatRef.current.size = isDark ? 0.14 : 0.10;
+      globalPointsMatRef.current.size = isDark ? 0.16 : 0.13;
       globalPointsMatRef.current.needsUpdate = true;
     }
     if (globalPointsGeoRef.current && landDotsDataRef.current.length > 0) {
@@ -573,11 +576,21 @@ export default function MedicalGlobe3D({
     cameraRef.current = camera;
 
     // High performance WebGL Renderer with alpha transparency
-    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' });
-    renderer.setSize(width, height);
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    const renderer = new THREE.WebGLRenderer({
+      antialias: true,
+      alpha: true,
+      powerPreference: 'high-performance',
+      stencil: false,
+    });
+    renderer.setPixelRatio(Math.min(Math.max(window.devicePixelRatio || 1, 2), 3));
+    renderer.setSize(width, height, false);
+    renderer.outputColorSpace = THREE.SRGBColorSpace;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
     renderer.toneMappingExposure = 1.25;
+    renderer.domElement.style.width = '100%';
+    renderer.domElement.style.height = '100%';
+    renderer.domElement.style.display = 'block';
+    renderer.domElement.style.touchAction = 'none';
     container.appendChild(renderer.domElement);
 
     const GLOBE_RADIUS = 7.5;
@@ -608,7 +621,7 @@ export default function MedicalGlobe3D({
     pitchGroup.rotation.x = initPitch;
 
     // 1. Base Occlusion Sphere (Porcelain pearl in daylight, deep midnight obsidian in night mode)
-    const baseCoreGeo = new THREE.SphereGeometry(GLOBE_RADIUS - 0.05, 64, 64);
+    const baseCoreGeo = new THREE.SphereGeometry(GLOBE_RADIUS - 0.05, 96, 96);
     const baseCoreMat = new THREE.MeshBasicMaterial({
       color: isDark ? 0x16243B : 0xf8fafc,
     });
@@ -628,8 +641,8 @@ export default function MedicalGlobe3D({
       const ringR = GLOBE_RADIUS * Math.sin(phi);
       const ringY = GLOBE_RADIUS * Math.cos(phi);
       const ringPoints: THREE.Vector3[] = [];
-      for (let i = 0; i <= 64; i++) {
-        const theta = (i / 64) * Math.PI * 2;
+      for (let i = 0; i <= 96; i++) {
+        const theta = (i / 96) * Math.PI * 2;
         ringPoints.push(new THREE.Vector3(ringR * Math.cos(theta), ringY, ringR * Math.sin(theta)));
       }
       const ringGeo = new THREE.BufferGeometry().setFromPoints(ringPoints);
@@ -694,7 +707,7 @@ export default function MedicalGlobe3D({
 
     const globalPointsMat = new THREE.PointsMaterial({
       color: 0xffffff, // White so vertex colors render authentically
-      size: isDark ? 0.14 : 0.10,
+      size: isDark ? 0.16 : 0.13,
       map: dotTexture,
       transparent: true,
       opacity: isDark ? 0.88 : 0.65,
@@ -753,7 +766,7 @@ export default function MedicalGlobe3D({
     }
 
     // 6. Atmospheric Luminous Halo around Sphere Horizon (Active only in dark mode)
-    const atmosphereGeo = new THREE.SphereGeometry(GLOBE_RADIUS + 0.16, 64, 64);
+    const atmosphereGeo = new THREE.SphereGeometry(GLOBE_RADIUS + 0.16, 96, 96);
     const atmosphereMat = new THREE.ShaderMaterial({
       vertexShader: `
         varying vec3 vNormal;
@@ -878,7 +891,7 @@ export default function MedicalGlobe3D({
       const nh = container.clientHeight || 750;
       cameraRef.current.aspect = nw / nh;
       cameraRef.current.updateProjectionMatrix();
-      renderer.setSize(nw, nh);
+      renderer.setSize(nw, nh, false);
     };
 
     window.addEventListener('resize', onResize);
@@ -927,7 +940,7 @@ export default function MedicalGlobe3D({
   };
 
   return (
-    <div className="relative w-full h-[660px] sm:h-[760px] lg:h-[840px] overflow-hidden flex items-center justify-center bg-[radial-gradient(circle_at_center,rgba(38,63,150,0.10)_0%,transparent_60%)] dark:bg-[radial-gradient(circle_at_center,rgba(22,166,178,0.14)_0%,rgba(38,63,150,0.08)_32%,transparent_68%)]">
+    <div className="relative w-full h-[620px] sm:h-[680px] lg:h-[720px] overflow-hidden flex items-center justify-center bg-[radial-gradient(circle_at_center,rgba(38,63,150,0.10)_0%,transparent_60%)] dark:bg-[radial-gradient(circle_at_center,rgba(22,166,178,0.14)_0%,rgba(38,63,150,0.08)_32%,transparent_68%)]">
       {/* Three.js 3D Earth Canvas */}
       <div ref={containerRef} className="absolute inset-0 w-full h-full cursor-ew-resize z-0" />
 

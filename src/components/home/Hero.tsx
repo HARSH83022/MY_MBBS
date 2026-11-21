@@ -19,6 +19,23 @@ export default function Hero({ onOpenConsultation }: { onOpenConsultation?: () =
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
+  useEffect(() => {
+    const handleFocusCountry = (event: Event) => {
+      const destinationId = (event as CustomEvent<{ id?: string } | string>).detail;
+      const id = typeof destinationId === 'string' ? destinationId : destinationId?.id;
+      if (id && DESTINATIONS.some((destination) => destination.id === id)) {
+        setActiveDestinationId(id);
+        document.getElementById('destination-globe')?.scrollIntoView({
+          behavior: 'smooth',
+          block: 'center',
+        });
+      }
+    };
+
+    window.addEventListener('mmg-focus-country', handleFocusCountry);
+    return () => window.removeEventListener('mmg-focus-country', handleFocusCountry);
+  }, []);
+
   const handleConsultation = () => {
     if (onOpenConsultation) {
       onOpenConsultation();
@@ -36,7 +53,7 @@ export default function Hero({ onOpenConsultation }: { onOpenConsultation?: () =
   };
 
   return (
-    <section className="relative overflow-hidden bg-[linear-gradient(145deg,#FFFFFF_0%,#F1F5FF_55%,#EAF9F8_100%)] text-navy transition-colors duration-300 pt-8 pb-16 md:pt-12 md:pb-20 dark:bg-[linear-gradient(145deg,#0B1120_0%,#111C32_70%,#0B1120_100%)]">
+    <section className="relative overflow-hidden bg-[linear-gradient(145deg,#FFFFFF_0%,#F1F5FF_55%,#EAF9F8_100%)] text-navy transition-colors duration-300 pt-8 pb-12 md:pt-10 md:pb-16 dark:bg-[linear-gradient(145deg,#0B1120_0%,#111C32_70%,#0B1120_100%)]">
       <div className="absolute -left-24 top-20 h-72 w-72 rounded-full bg-[#16A6B2]/10 blur-3xl pointer-events-none" />
       <div className="absolute -right-24 top-0 h-80 w-80 rounded-full bg-[#8E168A]/10 blur-3xl pointer-events-none" />
       <div className="absolute left-[46%] top-12 h-24 w-24 rounded-full bg-[#FFC107]/15 blur-2xl pointer-events-none" />
@@ -129,7 +146,7 @@ export default function Hero({ onOpenConsultation }: { onOpenConsultation?: () =
       </div>
 
       {/* The Hero Centerpiece: Immersive 3D Earth (Top half on load -> Full Earth on scroll) */}
-      <div className="relative w-full z-10 -mt-8 sm:-mt-14 md:-mt-20">
+      <div id="destination-globe" className="relative w-full z-10 -mt-10 sm:-mt-12 md:-mt-14">
         <MedicalGlobe3D
           activeDestinationId={activeDestinationId}
           onDestinationChange={(dest) => setActiveDestinationId(dest.id)}

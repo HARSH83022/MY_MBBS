@@ -33,9 +33,17 @@ export default function StatsStrip() {
   ];
 
   return (
-    <section className="py-12 border-y border-hairline bg-white dark:bg-[#111C32] transition-colors duration-300">
+    <section className="relative overflow-hidden border-y border-hairline bg-white py-10 dark:bg-[#111C32]">
+      <div className="absolute -left-24 top-0 h-40 w-40 rounded-full bg-primary/5 blur-3xl" />
       <div className="container mx-auto">
-        <div className="grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-4">
+        <div className="mb-6 flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
+          <div>
+            <span className="text-xs font-bold uppercase tracking-[0.18em] text-primary">Our guidance at a glance</span>
+            <p className="mt-1 text-sm text-navy-muted">Verified experience, personal attention and clear next steps.</p>
+          </div>
+          <span className="text-xs font-semibold text-emerald-700">Client-verified statistics</span>
+        </div>
+        <div className="grid grid-cols-2 overflow-hidden rounded-[28px] border border-hairline bg-tint-subtle/50 md:grid-cols-4 dark:bg-[#0A1325]">
           {stats.map((item, idx) => {
             const Icon = item.icon;
             const accents = [
@@ -53,14 +61,14 @@ export default function StatsStrip() {
             return (
               <div
                 key={idx}
-                className="group relative flex min-h-[165px] flex-col items-center overflow-hidden rounded-2xl border border-hairline/80 bg-tint-subtle/55 p-5 text-center shadow-soft-sm transition-[transform,border-color] duration-300 hover:-translate-y-1 hover:border-primary/20 md:items-start md:text-left"
+                className="group relative flex min-h-[170px] flex-col items-start overflow-hidden border-b border-r border-hairline/70 p-5 text-left transition-colors duration-300 last:border-r-0 hover:bg-white md:p-6 dark:hover:bg-[#111C32]"
               >
                 <div className={`absolute inset-x-0 top-0 h-1 bg-gradient-to-r ${cardAccents[idx]} to-transparent`} />
                 <div className={`flex h-11 w-11 items-center justify-center rounded-xl ${accents[idx]} dark:bg-[#16243B]`}>
                   <Icon className="h-5 w-5" />
                 </div>
                 <div>
-                  <span className="font-sans text-4xl sm:text-5xl font-semibold tracking-tight text-navy">
+                  <span className="font-sans text-4xl font-semibold tracking-tight text-navy sm:text-5xl">
                     {item.metric}
                   </span>
                   <h4 className="text-sm font-semibold text-navy mt-1">

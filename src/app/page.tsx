@@ -6,6 +6,7 @@ import FourStepJourney from '@/components/home/FourStepJourney';
 import PreNeetSignup from '@/components/home/PreNeetSignup';
 import FeatureDirectory from '@/components/home/FeatureDirectory';
 import FAQSection from '@/components/home/FAQSection';
+import GuidanceStories from '@/components/home/GuidanceStories';
 
 export default function HomePage() {
   return (
@@ -27,6 +28,9 @@ export default function HomePage() {
 
       {/* The Four-Step MMG Framework */}
       <FourStepJourney />
+
+      {/* Guidance experience and accountability principles */}
+      <GuidanceStories />
 
       {/* Compact informational FAQ */}
       <FAQSection />

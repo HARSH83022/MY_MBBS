@@ -9,7 +9,7 @@ export default function Footer() {
       <div className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-primary via-[#18A6B3] to-[#8E168C]" />
       <div className="container mx-auto">
         {/* Main Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-10 pb-12 border-b border-hairline">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-10 pb-12 border-b border-hairline">
           {/* Brand Info */}
           <div className="md:col-span-1 space-y-4">
             <Link href="/" aria-label="My MBBS Guide home" className="inline-flex">
@@ -120,6 +120,29 @@ export default function Footer() {
                 <li><Link href="/#trust-section" className="hover:text-primary transition-colors">Data Integrity</Link></li>
               </ul>
             </div>
+          </div>
+
+          {/* Explore & Legal */}
+          <div className="space-y-3">
+            <h4 className="text-xs font-bold uppercase tracking-wider text-navy">
+              Explore
+            </h4>
+            <ul className="space-y-2 text-xs text-navy-muted">
+              <li><Link href="/compare" className="hover:text-primary transition-colors">Compare Colleges</Link></li>
+              <li><Link href="/rank-predictor" className="hover:text-primary transition-colors">Rank Predictor</Link></li>
+              <li><Link href="/#faq" className="hover:text-primary transition-colors">FAQs</Link></li>
+              <li><Link href="/#pre-neet-signup" className="hover:text-primary transition-colors">Pre-NEET Guidance</Link></li>
+              <li><Link href="/#trust-section" className="hover:text-primary transition-colors">Data Integrity</Link></li>
+            </ul>
+
+            <h5 className="pt-2 text-xs font-bold uppercase tracking-wider text-navy">
+              Legal
+            </h5>
+            <ul className="space-y-2 text-xs text-navy-muted">
+              <li><a href="/privacy-policy" className="hover:text-primary transition-colors">Privacy Policy</a></li>
+              <li><a href="/terms" className="hover:text-primary transition-colors">Terms &amp; Conditions</a></li>
+              <li><a href="/disclaimer" className="hover:text-primary transition-colors">Disclaimer</a></li>
+            </ul>
           </div>
         </div>
 

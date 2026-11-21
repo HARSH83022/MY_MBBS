@@ -39,10 +39,11 @@ export default function FeatureDirectory() {
   return (
     <section
       id="explore-tools"
-      className="py-16 bg-ground transition-colors duration-300"
+      className="relative overflow-hidden py-20 bg-ground"
       aria-labelledby="feature-directory-title"
     >
-      <div className="container mx-auto px-4 sm:px-6">
+      <div className="relative container mx-auto px-4 sm:px-6">
+        <div className="absolute left-1/2 top-16 h-64 w-64 -translate-x-1/2 rounded-full bg-primary/5 blur-3xl" />
         <div className="max-w-3xl mx-auto text-center space-y-3 mb-10">
           <span className="text-xs font-bold uppercase tracking-wider text-primary">
             Explore the platform
@@ -62,10 +63,10 @@ export default function FeatureDirectory() {
           {features.map(({ title, description, icon: Icon, links }) => (
             <article
               key={title}
-              className="premium-card relative overflow-hidden bg-white dark:bg-[#070f24] p-6 flex flex-col"
+              className="premium-card group relative overflow-hidden bg-white dark:bg-[#070f24] p-6 flex flex-col min-h-[280px]"
             >
               <div className={`absolute inset-x-0 top-0 h-1 ${title === 'Rank Predictor' ? 'bg-[#8E168C]' : title === 'Understand fees and costs' ? 'bg-[#18A6B3]' : 'bg-primary'}`} />
-              <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-tint-subtle dark:bg-[#0d1c3e] text-primary border border-hairline mb-4">
+              <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-tint-subtle dark:bg-[#0d1c3e] text-primary border border-hairline mb-5 transition-transform duration-300 group-hover:-translate-y-1 group-hover:rotate-2">
                 <Icon className="h-5 w-5" aria-hidden="true" />
               </div>
               <h3 className="serif-display text-card-title text-navy">{title}</h3>
