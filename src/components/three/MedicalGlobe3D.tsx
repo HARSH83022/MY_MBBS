@@ -175,9 +175,9 @@ function applyDotColors(
   if (!colorAttr) return;
   const colors = colorAttr.array as Float32Array;
 
-  const baseR = isDark ? 0.16 : 0.55;
-  const baseG = isDark ? 0.22 : 0.62;
-  const baseB = isDark ? 0.30 : 0.70;
+  const baseR = isDark ? 0.28 : 0.55;
+  const baseG = isDark ? 0.38 : 0.62;
+  const baseB = isDark ? 0.52 : 0.70;
 
   const compR = isDark ? 0.22 : 0.11;
   const compG = isDark ? 0.74 : 0.41;
@@ -249,7 +249,7 @@ function buildHighlights(
     const polys = gtype === 'Polygon' ? [rawCoords] : rawCoords;
 
     const highlightColor = isDark
-      ? (isSelected ? 0x60a5fa : 0x2563eb)
+      ? (isSelected ? 0x16A6B2 : 0x263F96)
       : (isSelected ? 0x004de6 : 0x1d68f2);
 
     const glowColor = isDark
@@ -514,22 +514,22 @@ export default function MedicalGlobe3D({
     const isDark = theme === 'dark';
 
     if (baseCoreMatRef.current) {
-      baseCoreMatRef.current.color.setHex(isDark ? 0x030712 : 0xf8fafc);
+      baseCoreMatRef.current.color.setHex(isDark ? 0x16243B : 0xf8fafc);
     }
     if (gridMatRef.current) {
-      gridMatRef.current.color.setHex(isDark ? 0x1e3a5f : 0xcbd5e1);
-      gridMatRef.current.opacity = isDark ? 0.22 : 0.28;
+      gridMatRef.current.color.setHex(isDark ? 0x16A6B2 : 0xcbd5e1);
+      gridMatRef.current.opacity = isDark ? 0.38 : 0.28;
     }
     if (bordersMatRef.current) {
-      bordersMatRef.current.color.setHex(isDark ? 0x475569 : 0x64748b);
-      bordersMatRef.current.opacity = isDark ? 0.40 : 0.50;
+      bordersMatRef.current.color.setHex(isDark ? 0x94A3B8 : 0x64748b);
+      bordersMatRef.current.opacity = isDark ? 0.62 : 0.50;
       bordersMatRef.current.blending = isDark ? THREE.AdditiveBlending : THREE.NormalBlending;
       bordersMatRef.current.needsUpdate = true;
     }
     if (globalPointsMatRef.current) {
       globalPointsMatRef.current.blending = isDark ? THREE.AdditiveBlending : THREE.NormalBlending;
-      globalPointsMatRef.current.opacity = isDark ? 0.70 : 0.65;
-      globalPointsMatRef.current.size = isDark ? 0.12 : 0.10;
+      globalPointsMatRef.current.opacity = isDark ? 0.88 : 0.65;
+      globalPointsMatRef.current.size = isDark ? 0.14 : 0.10;
       globalPointsMatRef.current.needsUpdate = true;
     }
     if (globalPointsGeoRef.current && landDotsDataRef.current.length > 0) {
@@ -610,7 +610,7 @@ export default function MedicalGlobe3D({
     // 1. Base Occlusion Sphere (Porcelain pearl in daylight, deep midnight obsidian in night mode)
     const baseCoreGeo = new THREE.SphereGeometry(GLOBE_RADIUS - 0.05, 64, 64);
     const baseCoreMat = new THREE.MeshBasicMaterial({
-      color: isDark ? 0x030712 : 0xf8fafc,
+      color: isDark ? 0x16243B : 0xf8fafc,
     });
     baseCoreMatRef.current = baseCoreMat;
     const baseCoreMesh = new THREE.Mesh(baseCoreGeo, baseCoreMat);
@@ -618,9 +618,9 @@ export default function MedicalGlobe3D({
 
     // 2. Precision Coordinate Rings (Latitude circles & Longitude meridians)
     const gridMat = new THREE.LineBasicMaterial({
-      color: isDark ? 0x1e3a5f : 0xcbd5e1,
+      color: isDark ? 0x16A6B2 : 0xcbd5e1,
       transparent: true,
-      opacity: isDark ? 0.22 : 0.28,
+      opacity: isDark ? 0.38 : 0.28,
     });
     gridMatRef.current = gridMat;
     [-60, -30, 0, 23.5, 30, 60].forEach((lat) => {
@@ -642,9 +642,9 @@ export default function MedicalGlobe3D({
     spinGroup.add(bordersGroup);
 
     const bordersMat = new THREE.LineBasicMaterial({
-      color: isDark ? 0x475569 : 0x64748b,
+      color: isDark ? 0x94A3B8 : 0x64748b,
       transparent: true,
-      opacity: isDark ? 0.40 : 0.50,
+      opacity: isDark ? 0.62 : 0.50,
       blending: isDark ? THREE.AdditiveBlending : THREE.NormalBlending,
     });
     bordersMatRef.current = bordersMat;
@@ -694,10 +694,10 @@ export default function MedicalGlobe3D({
 
     const globalPointsMat = new THREE.PointsMaterial({
       color: 0xffffff, // White so vertex colors render authentically
-      size: isDark ? 0.12 : 0.10,
+      size: isDark ? 0.14 : 0.10,
       map: dotTexture,
       transparent: true,
-      opacity: isDark ? 0.70 : 0.65,
+      opacity: isDark ? 0.88 : 0.65,
       vertexColors: true,
       blending: isDark ? THREE.AdditiveBlending : THREE.NormalBlending,
       depthWrite: false,
@@ -927,7 +927,7 @@ export default function MedicalGlobe3D({
   };
 
   return (
-    <div className="relative w-full h-[660px] sm:h-[760px] lg:h-[840px] overflow-hidden flex items-center justify-center">
+    <div className="relative w-full h-[660px] sm:h-[760px] lg:h-[840px] overflow-hidden flex items-center justify-center bg-[radial-gradient(circle_at_center,rgba(38,63,150,0.10)_0%,transparent_60%)] dark:bg-[radial-gradient(circle_at_center,rgba(22,166,178,0.14)_0%,rgba(38,63,150,0.08)_32%,transparent_68%)]">
       {/* Three.js 3D Earth Canvas */}
       <div ref={containerRef} className="absolute inset-0 w-full h-full cursor-ew-resize z-0" />
 
@@ -953,10 +953,10 @@ export default function MedicalGlobe3D({
                   Destination in Focus
                 </span>
                 <div className="flex items-baseline gap-3 mt-0.5">
-                  <h3 className="serif-display text-4xl font-normal text-navy dark:text-white">
+                  <h3 className="serif-display text-section-title font-normal text-navy dark:text-white">
                     {selectedDest.name}
                   </h3>
-                  <span className="font-mono text-xs text-primary dark:text-blue-400 font-semibold tracking-wider">
+                  <span className="font-sans text-xs text-primary dark:text-blue-400 font-semibold tracking-wider">
                     {selectedDest.coordinates}
                   </span>
                 </div>

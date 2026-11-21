@@ -26,14 +26,15 @@ export default function PreNeetSignup() {
   };
 
   return (
-    <section className="py-16 bg-tint-surface dark:bg-[#030712] border-y border-hairline transition-colors duration-300">
+    <section id="pre-neet-signup" className="py-16 bg-[linear-gradient(135deg,#F1F5FF_0%,#FFFFFF_55%,#EAF9F8_100%)] dark:bg-[linear-gradient(135deg,#111C32_0%,#0B1120_70%,#16243B_100%)] border-y border-hairline transition-colors duration-300">
       <div className="container mx-auto">
-        <div className="max-w-4xl mx-auto rounded-4xl bg-white dark:bg-[#070f24] border border-hairline p-8 sm:p-12 shadow-soft-lg">
+        <div className="relative max-w-4xl mx-auto overflow-hidden rounded-[32px] bg-white dark:bg-[#070f24] border border-hairline p-8 sm:p-12 shadow-soft-lg">
+          <div className="absolute inset-y-0 left-0 w-1.5 bg-gradient-to-b from-primary via-[#18A6B3] to-[#8E168C]" />
           <div className="max-w-2xl mx-auto text-center space-y-3 mb-8">
             <span className="text-xs font-bold uppercase tracking-wider text-primary">
               Early Planning
             </span>
-            <h2 className="serif-display text-3xl sm:text-4xl text-navy">
+            <h2 className="serif-display text-section-title text-navy">
               Pre-NEET Guidance Plan
             </h2>
             <p className="text-xs sm:text-sm text-navy-muted leading-relaxed">
@@ -46,7 +47,7 @@ export default function PreNeetSignup() {
               <div className="h-12 w-12 mx-auto rounded-full bg-emerald-600 text-white flex items-center justify-center">
                 <CheckCircle2 className="h-6 w-6" />
               </div>
-              <h4 className="serif-display text-2xl text-navy">
+              <h4 className="serif-display text-card-title text-navy">
                 Strategy Session Reserved
               </h4>
               <p className="text-xs text-navy-muted max-w-md mx-auto">

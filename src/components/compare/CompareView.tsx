@@ -47,7 +47,7 @@ export default function CompareView() {
               <span className="text-navy-muted/40">•</span>
               <span className="text-primary font-bold">Max 4 Side-by-Side</span>
             </div>
-            <h1 className="serif-display text-3xl sm:text-4xl md:text-5xl text-navy mt-2">
+            <h1 className="serif-display text-page-title text-navy mt-2">
               Side-by-Side <span className="serif-italic text-primary">College Audit</span>
             </h1>
             <p className="text-xs sm:text-sm text-navy-muted max-w-2xl mt-1">
@@ -98,7 +98,7 @@ export default function CompareView() {
               <Scale className="h-8 w-8" />
             </div>
             <div className="space-y-1">
-              <h3 className="serif-display text-2xl text-navy">
+              <h3 className="serif-display text-card-title text-navy">
                 No Colleges in Comparison Tray
               </h3>
               <p className="text-xs text-navy-muted leading-relaxed max-w-md mx-auto">
@@ -192,7 +192,7 @@ export default function CompareView() {
                             <X className="h-4 w-4" />
                           </button>
                         </div>
-                        <h3 className="serif-display text-xl text-navy mt-2 leading-tight">
+                        <h3 className="serif-display text-card-title text-navy mt-2 leading-tight">
                           {col.name}
                         </h3>
                         <p className="text-xs text-navy-muted mt-1">
@@ -267,7 +267,7 @@ export default function CompareView() {
                       <td key={c.id} className="p-4 border-l border-hairline">
                         {c.annualTuitionInr !== null ? (
                           <div className="space-y-0.5">
-                            <span className="serif-display text-xl text-navy">
+                            <span className="font-sans text-xl font-semibold text-navy">
                               {formatInrCurrency(c.annualTuitionInr)}
                             </span>
                             <span className="block text-[10px] text-emerald-700 font-medium">

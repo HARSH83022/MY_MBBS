@@ -13,14 +13,14 @@ export default function TwoJourneys() {
   };
 
   return (
-    <section className="py-20 bg-tint-subtle/50 dark:bg-[#030816] transition-colors duration-300">
+    <section className="py-20 bg-tint-subtle/70 dark:bg-[#030816] transition-colors duration-300">
       <div className="container mx-auto px-4 sm:px-6">
         {/* Section Header */}
         <div className="max-w-3xl mx-auto text-center space-y-3 mb-14">
           <span className="text-xs font-bold uppercase tracking-wider text-primary">
             Balanced Decision Making
           </span>
-          <h2 className="serif-display text-3xl sm:text-4xl md:text-5xl text-navy">
+          <h2 className="serif-display text-section-title text-navy">
             Two distinct paths. Equal commitment.
           </h2>
           <p className="text-sm sm:text-base text-navy-muted leading-relaxed">
@@ -31,7 +31,8 @@ export default function TwoJourneys() {
         {/* Two Equal Cards */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-5xl mx-auto">
           {/* Journey 1: India */}
-          <div className="group rounded-4xl bg-white dark:bg-[#070f24] border border-hairline p-8 sm:p-10 shadow-soft-md hover-lift flex flex-col justify-between">
+          <div className="premium-card group relative overflow-hidden bg-white dark:bg-[#070f24] p-8 sm:p-10 flex flex-col justify-between">
+            <div className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-primary via-[#18A6B3] to-primary/20" />
             <div className="space-y-6">
               <div className="flex items-center justify-between">
                 <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-primary/10 text-primary">
@@ -48,7 +49,7 @@ export default function TwoJourneys() {
               </div>
 
               <div>
-                <h3 className="serif-display text-2xl sm:text-3xl text-navy">
+                <h3 className="serif-display text-card-title text-navy">
                   MBBS in India
                 </h3>
                 <p className="text-xs font-medium text-primary mt-1">
@@ -84,7 +85,8 @@ export default function TwoJourneys() {
           </div>
 
           {/* Journey 2: Abroad */}
-          <div className="group rounded-4xl bg-white dark:bg-[#070f24] border border-hairline p-8 sm:p-10 shadow-soft-md hover-lift flex flex-col justify-between">
+          <div className="premium-card group relative overflow-hidden bg-white dark:bg-[#070f24] p-8 sm:p-10 flex flex-col justify-between">
+            <div className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-[#18A6B3] via-[#8E168C] to-primary/20" />
             <div className="space-y-6">
               <div className="flex items-center justify-between">
                 <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#081226]/10 text-navy">
@@ -101,7 +103,7 @@ export default function TwoJourneys() {
               </div>
 
               <div>
-                <h3 className="serif-display text-2xl sm:text-3xl text-navy">
+                <h3 className="serif-display text-card-title text-navy">
                   MBBS Abroad
                 </h3>
                 <p className="text-xs font-medium text-primary mt-1">

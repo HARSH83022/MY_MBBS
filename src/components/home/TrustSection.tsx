@@ -33,7 +33,7 @@ export default function TrustSection() {
             <ShieldCheck className="h-3.5 w-3.5" />
             <span>Uncompromising Ethics</span>
           </div>
-          <h2 className="serif-display text-3xl sm:text-4xl md:text-5xl text-navy">
+          <h2 className="serif-display text-section-title text-navy">
             Every figure has a source and a date.
           </h2>
           <p className="text-sm sm:text-base text-navy-muted leading-relaxed">
@@ -48,13 +48,14 @@ export default function TrustSection() {
             return (
               <div
                 key={i}
-                className="rounded-3xl border border-hairline bg-tint-subtle/60 dark:bg-[#070f24] p-6 sm:p-7 space-y-4 hover-lift"
+                className="premium-card relative overflow-hidden bg-white dark:bg-[#070f24] p-6 sm:p-7 space-y-4"
               >
+                <div className={`absolute inset-x-0 top-0 h-1 ${i === 1 ? 'bg-[#18A6B3]' : i === 2 ? 'bg-[#FFC20E]' : 'bg-primary'}`} />
                 <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-white dark:bg-[#0d1c3e] text-primary border border-hairline shadow-soft-sm">
                   <Icon className="h-5 w-5" />
                 </div>
                 <div>
-                  <h3 className="serif-display text-xl text-navy">
+                  <h3 className="serif-display text-card-title text-navy">
                     {r.title}
                   </h3>
                   <p className="text-xs text-navy-muted leading-relaxed mt-2">
@@ -77,7 +78,7 @@ export default function TrustSection() {
               <span className="text-[11px] font-bold uppercase tracking-wider text-blue-400">
                 Data Verification Standard
               </span>
-              <h4 className="serif-display text-xl sm:text-2xl font-normal text-white">
+              <h4 className="serif-display text-card-title font-normal text-white">
                 MMG Institutional Review Process
               </h4>
               <p className="text-xs text-blue-200/80 leading-relaxed max-w-xl">

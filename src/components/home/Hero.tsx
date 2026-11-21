@@ -36,23 +36,24 @@ export default function Hero({ onOpenConsultation }: { onOpenConsultation?: () =
   };
 
   return (
-    <section className="relative overflow-hidden bg-ground text-navy transition-colors duration-300 pt-8 pb-16 md:pt-14 md:pb-20">
-      {/* Ambient Radial Gradient: Soft sky in light mode, deep cosmic in dark mode */}
-      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[1400px] h-[900px] bg-[radial-gradient(ellipse_at_top,_rgba(2,66,186,0.06),_transparent_75%)] dark:bg-[radial-gradient(ellipse_at_top,_rgba(2,66,186,0.18),_transparent_80%)] pointer-events-none" />
+    <section className="relative overflow-hidden bg-[linear-gradient(145deg,#FFFFFF_0%,#F1F5FF_55%,#EAF9F8_100%)] text-navy transition-colors duration-300 pt-8 pb-16 md:pt-12 md:pb-20 dark:bg-[linear-gradient(145deg,#0B1120_0%,#111C32_70%,#0B1120_100%)]">
+      <div className="absolute -left-24 top-20 h-72 w-72 rounded-full bg-[#16A6B2]/10 blur-3xl pointer-events-none" />
+      <div className="absolute -right-24 top-0 h-80 w-80 rounded-full bg-[#8E168A]/10 blur-3xl pointer-events-none" />
+      <div className="absolute left-[46%] top-12 h-24 w-24 rounded-full bg-[#FFC107]/15 blur-2xl pointer-events-none" />
 
       {/* Top Header & Core Promise Headline */}
       <div className="container mx-auto px-4 sm:px-6 relative z-20 mb-4">
         <div className="max-w-4xl mx-auto text-center space-y-5">
           {/* Trust Pill */}
-          <div className="inline-flex items-center gap-2 rounded-full border border-hairline bg-tint-surface/80 dark:bg-[#070e1e]/85 dark:border-blue-500/30 px-4 py-1.5 text-xs font-semibold text-navy dark:text-blue-200 shadow-soft-sm backdrop-blur-md">
+          <div className="inline-flex items-center gap-2 rounded-full border border-primary/10 bg-white/85 dark:bg-[#070e1e]/90 dark:border-[#2A4C73] px-4 py-2 text-xs font-semibold text-navy dark:text-blue-100 shadow-soft-md backdrop-blur-md">
             <span className="flex h-2 w-2 rounded-full bg-primary animate-pulse" />
             <span className="tracking-wide">NEET 2026 Strategic Guidance</span>
             <span className="text-navy-muted/40 dark:text-blue-400/40">•</span>
             <span className="text-primary font-bold">100% Audited Regulatory Fees</span>
           </div>
 
-          {/* Promise Headline with Fraunces / Instrument Serif & hand-drawn SVG underline */}
-          <h1 className="serif-display text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-normal tracking-tight text-navy dark:text-white leading-[1.12]">
+          {/* Promise headline uses the centralized Cormorant Garamond editorial type */}
+          <h1 className="serif-display text-hero font-normal tracking-tight text-navy dark:text-white">
             Understand your MBBS options{' '}
             <span className="block mt-1 sm:mt-2">
               and decide your{' '}
@@ -150,7 +151,7 @@ export default function Hero({ onOpenConsultation }: { onOpenConsultation?: () =
                   Audited Document
                 </span>
               </div>
-              <h3 className="serif-display text-xl sm:text-2xl font-normal text-navy dark:text-white mt-1">
+              <h3 className="serif-display text-card-title font-normal text-navy dark:text-white mt-1">
                 India vs Abroad: Financial & Career Reality
               </h3>
             </div>
@@ -181,7 +182,7 @@ export default function Hero({ onOpenConsultation }: { onOpenConsultation?: () =
                 <span className="text-[11px] font-medium text-navy-muted dark:text-blue-200">NMC / KEA / DGME</span>
               </div>
               <div className="space-y-1">
-                <div className="text-2xl font-serif text-navy dark:text-white">
+                <div className="text-2xl font-sans text-navy dark:text-white">
                   ₹13,610 <span className="text-xs font-sans text-navy-muted dark:text-blue-200">Govt</span> / ₹10.9L{' '}
                   <span className="text-xs font-sans text-navy-muted dark:text-blue-200">Pvt/yr</span>
                 </div>
@@ -217,7 +218,7 @@ export default function Hero({ onOpenConsultation }: { onOpenConsultation?: () =
                 <span className="text-[11px] font-medium text-navy-muted dark:text-blue-200">WHO / WFME Compliant</span>
               </div>
               <div className="space-y-1">
-                <div className="text-2xl font-serif text-navy dark:text-white">
+                <div className="text-2xl font-sans text-navy dark:text-white">
                   $3,800 – $5,500{' '}
                   <span className="text-xs font-sans text-navy-muted dark:text-blue-200">/yr (₹3.2L – ₹4.6L)</span>
                 </div>

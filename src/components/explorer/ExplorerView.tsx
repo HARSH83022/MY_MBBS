@@ -103,7 +103,7 @@ export default function ExplorerView({ kind, colleges }: ExplorerViewProps) {
             <span className="text-emerald-700 font-bold">100% Verified Citations</span>
           </div>
 
-          <h1 className="serif-display text-3xl sm:text-4xl md:text-5xl text-navy">
+          <h1 className="serif-display text-page-title text-navy">
             {kind === 'india' ? (
               <>
                 MBBS in India: <span className="serif-italic text-primary">State & Quota Matrix</span>
@@ -263,7 +263,7 @@ export default function ExplorerView({ kind, colleges }: ExplorerViewProps) {
 
                   {/* College Name & Summary */}
                   <div>
-                    <h3 className="serif-display text-2xl font-normal text-navy">
+                    <h3 className="serif-display text-card-title font-normal text-navy">
                       {college.name}
                     </h3>
                     <p className="text-xs text-navy-muted line-clamp-2 mt-1 leading-relaxed">
@@ -278,7 +278,7 @@ export default function ExplorerView({ kind, colleges }: ExplorerViewProps) {
                         <span className="text-[10px] uppercase font-bold tracking-wider text-navy-muted block">
                           Annual Tuition
                         </span>
-                        <div className="text-lg font-serif font-medium text-navy">
+                        <div className="text-lg font-sans font-medium text-navy">
                           {college.annualTuitionInr !== null ? (
                             formatInrCurrency(college.annualTuitionInr)
                           ) : (
@@ -409,7 +409,7 @@ export default function ExplorerView({ kind, colleges }: ExplorerViewProps) {
                   <span className="text-[10px] font-bold uppercase tracking-wider text-primary">
                     MMG Institutional Verification
                   </span>
-                  <h3 className="serif-display text-xl text-navy mt-0.5">
+                  <h3 className="serif-display text-card-title text-navy mt-0.5">
                     {sourceModalCollege.name}
                   </h3>
                 </div>

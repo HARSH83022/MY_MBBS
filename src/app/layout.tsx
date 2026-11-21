@@ -10,6 +10,11 @@ import '@/app/globals.css';
 
 export const metadata: Metadata = {
   title: 'My MBBS Guide (MMG) | Understand your MBBS options & decide your next step',
+  icons: {
+    icon: '/my-mbbs-guide-emblem.png',
+    shortcut: '/my-mbbs-guide-emblem.png',
+    apple: '/my-mbbs-guide-emblem.png',
+  },
   description:
     'Calm, evidence-based NEET and MBBS counselling for Indian families. Verified tuition fees, NMC 2021 Gazette compliance, and institutional service bond audits for MBBS in India & Abroad.',
   metadataBase: new URL('https://mymbbsguide.com'),
@@ -42,7 +47,7 @@ export default function RootLayout({
     '@type': 'EducationalOrganization',
     name: 'My MBBS Guide (MMG)',
     url: 'https://mymbbsguide.com',
-    logo: 'https://mymbbsguide.com/logo.png',
+    logo: 'https://mymbbsguide.com/my-mbbs-guide-logo.png',
     description:
       'Evidence-based medical education counselling firm guiding Indian NEET aspirants across India and accredited overseas medical universities.',
     address: {
@@ -66,10 +71,15 @@ export default function RootLayout({
   return (
     <html lang="en">
       <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `(function(){try{var t=localStorage.getItem('mmg_theme');if(t==='dark'){document.documentElement.classList.add('dark')}}catch(e){}})();`,
+          }}
+        />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link
-          href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600;700&display=swap"
+          href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;1,400&family=Inter:wght@300;400;500;600;700;800&display=swap"
           rel="stylesheet"
         />
         <script

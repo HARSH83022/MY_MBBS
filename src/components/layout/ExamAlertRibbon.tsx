@@ -3,7 +3,7 @@
 import React, { useState } from 'react';
 import alertsData from '@/data/exam-alerts.json';
 import { ExamAlert } from '@/lib/types';
-import { Bell, ExternalLink, ChevronRight, X } from 'lucide-react';
+import { Bell, ChevronRight, X } from 'lucide-react';
 
 export default function ExamAlertRibbon() {
   const [alerts] = useState<ExamAlert[]>(alertsData as ExamAlert[]);
@@ -20,7 +20,8 @@ export default function ExamAlertRibbon() {
 
   return (
     <aside
-      aria-label="Exam and Counselling Alert"
+      id="updates"
+      aria-label="Exam and counselling notices"
       className="relative z-30 w-full bg-primary text-white py-2 px-4 shadow-sm border-b border-primary-hover/30"
     >
       <div className="container mx-auto flex items-center justify-between gap-3 text-xs font-semibold">
@@ -28,12 +29,19 @@ export default function ExamAlertRibbon() {
           {/* Pulsing Pill */}
           <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-white/20 px-2.5 py-0.5 text-[10px] font-bold text-white uppercase tracking-wider">
             <Bell className="h-3 w-3 text-white animate-pulse" />
-            Live Advisory
+            Official Notice
           </span>
 
           {/* Alert Title & Source */}
-          <div className="flex items-center gap-2 truncate">
-            <span className="truncate">{currentAlert.title}</span>
+          <div className="flex min-w-0 flex-1 items-center gap-2">
+            <a
+              href={currentAlert.sourceUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="block truncate hover:underline underline-offset-2"
+            >
+              {currentAlert.title}
+            </a>
             <span className="hidden md:inline-block text-[11px] text-white/80">
               — {currentAlert.sourceName} ({currentAlert.date})
             </span>
@@ -42,16 +50,6 @@ export default function ExamAlertRibbon() {
 
         {/* Actions */}
         <div className="flex items-center gap-2 shrink-0">
-          <a
-            href={currentAlert.sourceUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="hidden sm:inline-flex items-center gap-1 text-[11px] text-white/90 underline underline-offset-2 hover:text-white"
-          >
-            <span>Read notice</span>
-            <ExternalLink className="h-3 w-3" />
-          </a>
-
           {alerts.length > 1 && (
             <button
               onClick={handleNext}

@@ -1,23 +1,27 @@
 import React from 'react';
 import Link from 'next/link';
-import { GraduationCap, ShieldCheck, Mail, Phone, MapPin } from 'lucide-react';
+import Image from 'next/image';
+import { ShieldCheck, Mail, Phone, MapPin } from 'lucide-react';
 
 export default function Footer() {
   return (
-    <footer className="border-t border-hairline bg-tint-subtle/80 dark:bg-[#02050e] transition-colors duration-300 pt-16 pb-12">
+    <footer className="footer-deep relative overflow-hidden border-t border-[#263F96]/30 bg-[#172B5C] text-white transition-colors duration-300 pt-16 pb-12">
+      <div className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-primary via-[#18A6B3] to-[#8E168C]" />
       <div className="container mx-auto">
         {/* Main Grid */}
         <div className="grid grid-cols-1 md:grid-cols-4 gap-10 pb-12 border-b border-hairline">
           {/* Brand Info */}
           <div className="md:col-span-1 space-y-4">
-            <div className="flex items-center gap-3">
-              <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-primary text-white shadow-soft-sm">
-                <GraduationCap className="h-5 w-5" />
-              </div>
-              <span className="serif-display text-xl font-bold text-navy">
-                My MBBS Guide
-              </span>
-            </div>
+            <Link href="/" aria-label="My MBBS Guide home" className="inline-flex">
+              <Image
+                src="/my-mbbs-guide-emblem.svg"
+                alt="My MBBS Guide"
+                width={385}
+                height={365}
+                sizes="82px"
+                className="h-[58px] w-auto object-contain"
+              />
+            </Link>
             <p className="text-xs text-navy-muted leading-relaxed">
               Empowering Indian NEET aspirants and their parents with verified regulatory citations,
               transparent college fee structures, and personalized 1:1 counselling.
@@ -102,9 +106,20 @@ export default function Footer() {
               </li>
               <li className="flex items-center gap-2">
                 <Mail className="h-4 w-4 text-primary shrink-0" />
-                <span>advisory@mymbbsguide.com</span>
+                <span className="min-w-0 break-words">advisory@mymbbsguide.com</span>
               </li>
             </ul>
+            <div className="pt-3">
+              <h5 className="text-xs font-bold uppercase tracking-wider text-navy mb-2">
+                Platform
+              </h5>
+              <ul className="space-y-2 text-xs text-navy-muted">
+                <li><Link href="/compare" className="hover:text-primary transition-colors">Compare Colleges</Link></li>
+                <li><Link href="/rank-predictor" className="hover:text-primary transition-colors">Rank Predictor</Link></li>
+                <li><Link href="/#updates" className="hover:text-primary transition-colors">Counselling Notices</Link></li>
+                <li><Link href="/#trust-section" className="hover:text-primary transition-colors">Data Integrity</Link></li>
+              </ul>
+            </div>
           </div>
         </div>
 

@@ -4,7 +4,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = 'https://mymbbsguide.com';
   const currentDate = new Date().toISOString();
 
-  const routes = ['', '/mbbs-in-india', '/mbbs-abroad', '/compare'];
+  const routes = ['', '/mbbs-in-india', '/mbbs-abroad', '/compare', '/rank-predictor'];
 
   return routes.map((route) => ({
     url: `${baseUrl}${route}`,

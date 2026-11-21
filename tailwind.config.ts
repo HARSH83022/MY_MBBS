@@ -19,21 +19,21 @@ const config: Config = {
       colors: {
         ground: '#FFFFFF',
         tint: {
-          subtle: '#F4F7FD',
-          surface: '#EDF3FC',
-          hover: '#E5EEFB',
+          subtle: '#F1F5FF',
+          surface: '#EAF9F8',
+          hover: '#DCE8F7',
         },
         primary: {
-          DEFAULT: '#0242BA',
-          hover: '#023494',
-          subtle: '#EBF1FC',
-          light: '#3B75E6',
+          DEFAULT: '#263F96',
+          hover: '#172B5C',
+          subtle: '#E9EEFF',
+          light: '#16A6B2',
         },
         navy: {
-          DEFAULT: '#0B1F4D',
-          heading: '#0B1F4D',
-          muted: '#3A4D74',
-          card: '#081636',
+          DEFAULT: '#172B5C',
+          heading: '#172B5C',
+          muted: '#526480',
+          card: '#10223F',
         },
         signal: {
           DEFAULT: 'var(--signal, #0242BA)',
@@ -61,9 +61,18 @@ const config: Config = {
         '5xl': '40px',
       },
       fontFamily: {
-        serif: ['var(--font-serif)', 'Instrument Serif', 'Fraunces', 'Georgia', 'serif'],
-        sans: ['var(--font-sans)', 'Inter', 'Manrope', 'system-ui', 'sans-serif'],
+        serif: ['var(--font-serif)', 'Cormorant Garamond', 'Georgia', 'serif'],
+        sans: ['var(--font-sans)', 'Inter', 'system-ui', '-apple-system', 'sans-serif'],
         hindi: ['var(--font-hindi)', 'Noto Sans Devanagari', 'sans-serif'],
+      },
+      fontSize: {
+        hero: ['clamp(2.5rem, 5.5vw, 4.5rem)', { lineHeight: '1.08', letterSpacing: '-0.025em' }],
+        'page-title': ['clamp(2rem, 4vw, 3.25rem)', { lineHeight: '1.1', letterSpacing: '-0.025em' }],
+        'section-title': ['clamp(1.875rem, 3.5vw, 3rem)', { lineHeight: '1.12', letterSpacing: '-0.02em' }],
+        'card-title': ['clamp(1.25rem, 2vw, 1.75rem)', { lineHeight: '1.2' }],
+        body: ['1rem', { lineHeight: '1.65' }],
+        'body-sm': ['0.875rem', { lineHeight: '1.55' }],
+        caption: ['0.75rem', { lineHeight: '1.45' }],
       },
       boxShadow: {
         'soft-sm': '0 2px 8px -2px rgba(11, 31, 77, 0.05)',

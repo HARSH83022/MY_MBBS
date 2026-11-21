@@ -73,7 +73,7 @@ export default function TalkToMMGModal({ isOpen, onClose }: { isOpen?: boolean; 
         <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-end p-0 sm:p-6 bg-navy/40 backdrop-blur-sm animate-in fade-in duration-200">
           <div className="w-full sm:max-w-md h-[90vh] sm:h-[620px] rounded-t-4xl sm:rounded-4xl bg-ground border border-hairline shadow-soft-xl flex flex-col overflow-hidden animate-in slide-in-from-bottom-8 duration-300">
             {/* Header */}
-            <div className="bg-navy p-5 text-white flex items-center justify-between border-b border-navy-muted/30">
+            <div className="bg-[linear-gradient(135deg,#172B5C_0%,#263F96_75%,#16A6B2_150%)] p-5 text-white flex items-center justify-between border-b border-white/10">
               <div className="flex items-center gap-3">
                 <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-primary text-white font-bold">
                   <Bot className="h-5 w-5" />
@@ -202,7 +202,7 @@ export default function TalkToMMGModal({ isOpen, onClose }: { isOpen?: boolean; 
                     <div className="h-12 w-12 mx-auto rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center">
                       <CheckCircle2 className="h-6 w-6" />
                     </div>
-                    <h4 className="serif-display text-2xl text-navy">
+                    <h4 className="serif-display text-card-title text-navy">
                       Callback Scheduled
                     </h4>
                     <p className="text-xs text-navy-muted max-w-xs mx-auto">
