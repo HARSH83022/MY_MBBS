@@ -1,0 +1,167 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --signal: #0242BA;
+  --signal-hover: #023494;
+  --signal-foreground: #FFFFFF;
+  --navy: #0B1F4D;
+  --navy-muted: #3A4D74;
+  --primary: #0242BA;
+  --primary-hover: #023494;
+  --ground: #FFFFFF;
+  --tint-subtle: #F4F7FD;
+  --tint-surface: #EDF3FC;
+  --hairline: #DCE5F5;
+  --font-serif: 'Instrument Serif', 'Fraunces', Georgia, serif;
+  --font-sans: 'Inter', 'Manrope', system-ui, -apple-system, sans-serif;
+  --font-hindi: 'Noto Sans Devanagari', sans-serif;
+  color-scheme: light;
+}
+
+.dark {
+  --signal: #0242BA;
+  --signal-hover: #1D5ED8;
+  --signal-foreground: #FFFFFF;
+  --ground: #030712;
+  --tint-subtle: #081024;
+  --tint-surface: #0B1736;
+  --hairline: #172852;
+  --navy: #F8FAFC;
+  --navy-muted: #94A3B8;
+  --primary: #0242BA;
+  --primary-hover: #1D5ED8;
+  color-scheme: dark;
+}
+
+/* Global cohesive night theme overrides */
+.dark .bg-white {
+  background-color: #081228;
+}
+
+.dark .bg-tint-subtle {
+  background-color: #0c1c3c;
+}
+
+.dark .bg-tint-surface {
+  background-color: #070f22;
+}
+
+.dark .text-navy {
+  color: #F8FAFC;
+}
+
+.dark .text-navy-muted {
+  color: #94A3B8;
+}
+
+.dark .border-hairline {
+  border-color: #1C3160;
+}
+
+@layer base {
+  * {
+    border-color: var(--hairline);
+  }
+
+  body {
+    background-color: var(--ground);
+    color: var(--navy);
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    color: var(--navy);
+    letter-spacing: -0.02em;
+  }
+}
+
+/* Custom editorial typography styles */
+.serif-display {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  letter-spacing: -0.015em;
+}
+
+.serif-italic {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+}
+
+/* Micro-interaction helpers */
+.hover-lift {
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.hover-lift:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 36px -8px rgba(11, 31, 77, 0.12);
+}
+
+/* Hand-drawn SVG underline animation */
+.path-draw {
+  stroke-dasharray: 200;
+  stroke-dashoffset: 200;
+  animation: drawLine 1.2s ease-out forwards 0.4s;
+}
+
+@keyframes drawLine {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* Accessible focus outlines */
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+/* Signal button styling strictly meeting 4.5:1+ contrast */
+.btn-signal {
+  background-color: var(--signal);
+  color: var(--signal-foreground) !important;
+  font-weight: 600;
+  transition: all 0.2s ease;
+}
+
+.btn-signal:hover {
+  background-color: var(--signal-hover);
+  transform: translateY(-1px);
+}
+
+/* Respect user's motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .path-draw {
+    stroke-dashoffset: 0 !important;
+  }
+}
+
+/* Custom scrollbar for data tables & trays */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #F4F7FD;
+}
+::-webkit-scrollbar-thumb {
+  background: #C4D5F2;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #0242BA;
+}

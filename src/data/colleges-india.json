@@ -1,0 +1,334 @@
+[
+  {
+    "id": "in-01",
+    "name": "[Sample] Apex Institute of Medical Sciences",
+    "shortName": "Apex IMS [Sample]",
+    "kind": "india",
+    "sample": true,
+    "establishedYear": 2004,
+    "state": "Karnataka",
+    "campusCity": "Bengaluru Suburbs",
+    "institutionType": "Private",
+    "recognition": "NMC Approved / RGUHS Affiliated",
+    "hospitalBeds": 1150,
+    "serviceBondYears": 1,
+    "serviceBondPenaltyInr": 1000000,
+    "annualTuitionInr": 1092811,
+    "totalCourseDurationYears": 4.5,
+    "totalCourseFeeInr": 4917650,
+    "amountDueAtAdmissionInr": 1242811,
+    "refundableDepositInr": 150000,
+    "annualHostelMessInr": 185000,
+    "clinicalTrainingBedCount": 1150,
+    "sourceCompletenessPercent": 95,
+    "categoryQuotas": ["State Quota (85%)", "Management", "NRI"],
+    "keyHighlights": [
+      "1,150-bed multi-specialty attached teaching hospital with 82% average bed occupancy",
+      "Explicitly audited audited fee breakdown published by Karnataka Examinations Authority (KEA)",
+      "Dedicated simulation laboratory & robotic surgery observation block"
+    ],
+    "admissionIntake": "150 Seats (KEA Counselling)",
+    "overviewSummary": "Illustrative sample college representing a premier Tier-1 private medical college in Karnataka with extensive clinical exposure and strict fee regulatory transparency.",
+    "source": {
+      "url": "https://kea.kar.nic.in/fees/sample-bulletin-2025.pdf",
+      "documentName": "Govt of Karnataka Fee Regulatory Committee Notification 2025-26",
+      "yearApplied": 2025,
+      "dateChecked": "2026-02-12",
+      "reviewStatus": "published",
+      "verifiedBy": "Dr. R. Sharma (MMG Academic Audit)"
+    },
+    "fees": [
+      {
+        "id": "fee-1",
+        "label": "Annual Tuition Fee (Govt Quota / Private Quota Benchmark)",
+        "amount": 1092811,
+        "currency": "INR",
+        "frequency": "annual",
+        "type": "tuition",
+        "documented": true,
+        "dueAtAdmission": true,
+        "notes": "Fixed by State Fee Regulatory Committee Notification"
+      },
+      {
+        "id": "fee-2",
+        "label": "Hostel & Air-Cooled Accommodation (Double Sharing)",
+        "amount": 110000,
+        "currency": "INR",
+        "frequency": "annual",
+        "type": "hostel-mess",
+        "documented": true,
+        "dueAtAdmission": true,
+        "notes": "Includes 24/7 security, solar water heating, study room"
+      },
+      {
+        "id": "fee-3",
+        "label": "Mess Charges (Hygienic 4-meal South/North Indian menu)",
+        "amount": 75000,
+        "currency": "INR",
+        "frequency": "annual",
+        "type": "hostel-mess",
+        "documented": true,
+        "dueAtAdmission": true
+      },
+      {
+        "id": "fee-4",
+        "label": "Institutional Caution Deposit (Interest-free)",
+        "amount": 150000,
+        "currency": "INR",
+        "frequency": "one-time",
+        "type": "refundable-deposit",
+        "documented": true,
+        "dueAtAdmission": true,
+        "notes": "100% refundable at completion of compulsory rotational internship"
+      },
+      {
+        "id": "fee-5",
+        "label": "University Registration & Health Insurance Premium",
+        "amount": 35000,
+        "currency": "INR",
+        "frequency": "annual",
+        "type": "admin-exam",
+        "documented": false,
+        "dueAtAdmission": false,
+        "notes": "Estimated from previous batch university circular"
+      }
+    ]
+  },
+  {
+    "id": "in-02",
+    "name": "[Sample] Deccan Metropolitan Medical College",
+    "shortName": "Deccan Metro [Sample]",
+    "kind": "india",
+    "sample": true,
+    "establishedYear": 1998,
+    "state": "Maharashtra",
+    "campusCity": "Pune Outskirts",
+    "institutionType": "Deemed",
+    "recognition": "NMC Approved / NAAC 'A+' Grade",
+    "hospitalBeds": 1400,
+    "serviceBondYears": 0,
+    "serviceBondPenaltyInr": 0,
+    "annualTuitionInr": 2150000,
+    "totalCourseDurationYears": 4.5,
+    "totalCourseFeeInr": 9675000,
+    "amountDueAtAdmissionInr": 2400000,
+    "refundableDepositInr": 200000,
+    "annualHostelMessInr": 220000,
+    "clinicalTrainingBedCount": 1400,
+    "sourceCompletenessPercent": 100,
+    "categoryQuotas": ["AIQ (15%)", "Management", "NRI"],
+    "keyHighlights": [
+      "1,400-bed tertiary care hospital with active Level-1 trauma center",
+      "No state service bond obligation on graduation",
+      "NABH and NABL accredited campus laboratory facilities"
+    ],
+    "admissionIntake": "200 Seats (MCC Deemed Counselling)",
+    "overviewSummary": "Illustrative sample of an established Deemed Medical University in Maharashtra with zero service bond and high OPD patient diversity.",
+    "source": {
+      "url": "https://mcc.nic.in/deemed-participating-colleges-2025.pdf",
+      "documentName": "MCC Deemed University Information Brochure 2025",
+      "yearApplied": 2025,
+      "dateChecked": "2026-02-14",
+      "reviewStatus": "published",
+      "verifiedBy": "Adv. S. Kulkarni (MMG Legal & Regulatory Desk)"
+    },
+    "fees": [
+      {
+        "id": "fee-1",
+        "label": "Annual Tuition Fee (General Merit)",
+        "amount": 2150000,
+        "currency": "INR",
+        "frequency": "annual",
+        "type": "tuition",
+        "documented": true,
+        "dueAtAdmission": true,
+        "notes": "Increases by 3% annually per university policy document"
+      },
+      {
+        "id": "fee-2",
+        "label": "Hostel (Twin Sharing AC)",
+        "amount": 135000,
+        "currency": "INR",
+        "frequency": "annual",
+        "type": "hostel-mess",
+        "documented": true,
+        "dueAtAdmission": true
+      },
+      {
+        "id": "fee-3",
+        "label": "Mess Charges",
+        "amount": 85000,
+        "currency": "INR",
+        "frequency": "annual",
+        "type": "hostel-mess",
+        "documented": true,
+        "dueAtAdmission": true
+      },
+      {
+        "id": "fee-4",
+        "label": "Refundable Security Deposit",
+        "amount": 200000,
+        "currency": "INR",
+        "frequency": "one-time",
+        "type": "refundable-deposit",
+        "documented": true,
+        "dueAtAdmission": true
+      }
+    ]
+  },
+  {
+    "id": "in-03",
+    "name": "[Sample] Coastal Regional Medical College",
+    "shortName": "Coastal Regional [Sample]",
+    "kind": "india",
+    "sample": true,
+    "establishedYear": 1968,
+    "state": "Tamil Nadu",
+    "campusCity": "Madurai District",
+    "institutionType": "Government",
+    "recognition": "NMC Approved / TN MGR Medical University",
+    "hospitalBeds": 1850,
+    "serviceBondYears": 2,
+    "serviceBondPenaltyInr": 500000,
+    "annualTuitionInr": 13610,
+    "totalCourseDurationYears": 4.5,
+    "totalCourseFeeInr": 61245,
+    "amountDueAtAdmissionInr": 28610,
+    "refundableDepositInr": 5000,
+    "annualHostelMessInr": 48000,
+    "clinicalTrainingBedCount": 1850,
+    "sourceCompletenessPercent": 92,
+    "categoryQuotas": ["AIQ (15%)", "State Quota (85%)"],
+    "keyHighlights": [
+      "1,850-bed apex government teaching hospital with 3,500+ daily OPD flow",
+      "Subsidized government tuition (₹13,610/year)",
+      "2-Year compulsory rural service bond under Directorate of Medical Education"
+    ],
+    "admissionIntake": "250 Seats (TN Health Counselling / MCC)",
+    "overviewSummary": "Illustrative sample of a premier state government medical institution with highest patient volume and lowest tuition footprint.",
+    "source": {
+      "url": "https://tnmedicalselection.net/prospectus-mbbs-2025.pdf",
+      "documentName": "Govt of Tamil Nadu DME MBBS Prospectus 2025-26",
+      "yearApplied": 2025,
+      "dateChecked": "2026-02-10",
+      "reviewStatus": "published",
+      "verifiedBy": "Dr. P. Subramaniam"
+    },
+    "fees": [
+      {
+        "id": "fee-1",
+        "label": "Annual Government Tuition Fee",
+        "amount": 13610,
+        "currency": "INR",
+        "frequency": "annual",
+        "type": "tuition",
+        "documented": true,
+        "dueAtAdmission": true
+      },
+      {
+        "id": "fee-2",
+        "label": "Hostel Accommodation",
+        "amount": 12000,
+        "currency": "INR",
+        "frequency": "annual",
+        "type": "hostel-mess",
+        "documented": true,
+        "dueAtAdmission": true
+      },
+      {
+        "id": "fee-3",
+        "label": "Mess Cooperative Deposit (Dividing system)",
+        "amount": 36000,
+        "currency": "INR",
+        "frequency": "annual",
+        "type": "hostel-mess",
+        "documented": false,
+        "dueAtAdmission": false,
+        "notes": "Estimated: mess bill varies based on monthly dividing system"
+      },
+      {
+        "id": "fee-4",
+        "label": "Government Caution Deposit (Refundable)",
+        "amount": 5000,
+        "currency": "INR",
+        "frequency": "one-time",
+        "type": "refundable-deposit",
+        "documented": true,
+        "dueAtAdmission": true
+      }
+    ]
+  },
+  {
+    "id": "in-04",
+    "name": "[Sample] Heritage State Medical Academy",
+    "shortName": "Heritage SMA [Sample]",
+    "kind": "india",
+    "sample": true,
+    "establishedYear": 2018,
+    "state": "Uttar Pradesh",
+    "campusCity": "Bareilly Region",
+    "institutionType": "Private",
+    "recognition": "NMC Approved / Atal Bihari Vajpayee Medical University",
+    "hospitalBeds": 750,
+    "serviceBondYears": null,
+    "serviceBondPenaltyInr": null,
+    "annualTuitionInr": 1285000,
+    "totalCourseDurationYears": 4.5,
+    "totalCourseFeeInr": 5782500,
+    "amountDueAtAdmissionInr": null,
+    "refundableDepositInr": null,
+    "annualHostelMessInr": 175000,
+    "clinicalTrainingBedCount": 750,
+    "sourceCompletenessPercent": 68,
+    "categoryQuotas": ["State Quota (85%)", "Management"],
+    "keyHighlights": [
+      "750-bed attached rural teaching hospital with strong community outreach",
+      "New hostel complex completed in 2023",
+      "Admission fee breakdown currently awaiting final UP DGME fee committee confirmation"
+    ],
+    "admissionIntake": "150 Seats (UP DGME Counselling)",
+    "overviewSummary": "Illustrative sample of a private medical academy in Uttar Pradesh with partially documented fee structure demonstrating MMG unconfirmed verification warnings.",
+    "source": {
+      "url": "https://upneet.gov.in/prospectus/up-sample-2025.pdf",
+      "documentName": "UP DGME Provisional Fee Notification 2025",
+      "yearApplied": 2025,
+      "dateChecked": "2026-02-01",
+      "reviewStatus": "draft",
+      "verifiedBy": "Pending final DGME audit"
+    },
+    "fees": [
+      {
+        "id": "fee-1",
+        "label": "Annual Tuition (Provisional)",
+        "amount": 1285000,
+        "currency": "INR",
+        "frequency": "annual",
+        "type": "tuition",
+        "documented": true,
+        "dueAtAdmission": true,
+        "notes": "Subject to High Court review order"
+      },
+      {
+        "id": "fee-2",
+        "label": "Non-AC Hostel & Mess (Mandatory)",
+        "amount": 175000,
+        "currency": "INR",
+        "frequency": "annual",
+        "type": "hostel-mess",
+        "documented": true,
+        "dueAtAdmission": true
+      },
+      {
+        "id": "fee-3",
+        "label": "Security Deposit & Lab Caution Money",
+        "amount": null,
+        "currency": "INR",
+        "frequency": "one-time",
+        "type": "refundable-deposit",
+        "documented": false,
+        "dueAtAdmission": true,
+        "notes": "Amount not yet finalized by college finance department"
+      }
+    ]
+  }
+]

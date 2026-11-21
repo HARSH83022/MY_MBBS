@@ -1,0 +1,368 @@
+[
+  {
+    "id": "ab-01",
+    "name": "[Sample] Almaty Central State Medical University",
+    "shortName": "Almaty Central [Sample]",
+    "kind": "abroad",
+    "sample": true,
+    "establishedYear": 1931,
+    "country": "Kazakhstan",
+    "campusCity": "Almaty",
+    "recognition": "WHO Recognized / NMC 2021 Gazette Compliant",
+    "mediumOfInstruction": "100% English",
+    "indianMessAvailable": true,
+    "climateSummary": "Temperate continental. Cold winters (-5°C to 2°C) with centrally heated campus & hostels; pleasant summers (24°C).",
+    "whoListed": true,
+    "nmcCompliant2021Gazette": true,
+    "nextFmgPassingOrientation": true,
+    "originalCurrency": "USD",
+    "annualTuitionOriginal": 4200,
+    "totalFeeOriginal": 24360,
+    "annualTuitionInr": 357840,
+    "totalCourseDurationYears": 5.8,
+    "totalCourseFeeInr": 2075472,
+    "amountDueAtAdmissionInr": 485000,
+    "refundableDepositInr": 42600,
+    "annualHostelMessInr": 153360,
+    "clinicalTrainingBedCount": 2400,
+    "sourceCompletenessPercent": 96,
+    "currencyConversionRate": {
+      "rateToInr": 85.2,
+      "currencySymbol": "$",
+      "dateRecorded": "2026-02-15"
+    },
+    "keyHighlights": [
+      "5.8-Year NMC 2021 Gazette compliant English-medium MD syllabus (equivalent to MBBS)",
+      "Clinical rotations in 8 affiliated city hospital complexes with 2,400+ clinical beds",
+      "Dedicated on-campus Indian mess run by veteran Indian catering management"
+    ],
+    "admissionIntake": "September Intake (Direct University Examination & Interview)",
+    "overviewSummary": "Illustrative sample of a premier 90+ year old Kazakh national medical university located in Almaty with high clinical volume and extensive Indian student alumni base.",
+    "source": {
+      "url": "https://kaz-health-edu.sample.kz/international/fee-structure-2025.pdf",
+      "documentName": "Ministry of Healthcare of the Republic of Kazakhstan Official Fee Chart 2025",
+      "yearApplied": 2025,
+      "dateChecked": "2026-02-14",
+      "reviewStatus": "published",
+      "verifiedBy": "Dr. K. Patel (MMG International Credentials Auditor)"
+    },
+    "fees": [
+      {
+        "id": "fee-1",
+        "label": "Annual Tuition Fee (100% English Medium)",
+        "amount": 4200,
+        "currency": "USD",
+        "frequency": "annual",
+        "type": "tuition",
+        "documented": true,
+        "dueAtAdmission": true,
+        "notes": "$4,200/yr converted at ₹85.20 per USD as of 15 Feb 2026"
+      },
+      {
+        "id": "fee-2",
+        "label": "University Hostel (Centrally Heated, 3-Sharing)",
+        "amount": 800,
+        "currency": "USD",
+        "frequency": "annual",
+        "type": "hostel-mess",
+        "documented": true,
+        "dueAtAdmission": true,
+        "notes": "$800/yr (₹68,160)"
+      },
+      {
+        "id": "fee-3",
+        "label": "Indian Mess (Pure Veg & Non-Veg 3-Meal Daily)",
+        "amount": 1000,
+        "currency": "USD",
+        "frequency": "annual",
+        "type": "hostel-mess",
+        "documented": true,
+        "dueAtAdmission": true,
+        "notes": "$1,000/yr (₹85,200)"
+      },
+      {
+        "id": "fee-4",
+        "label": "Medical Insurance, Visa Extension & Biometric Registration",
+        "amount": 350,
+        "currency": "USD",
+        "frequency": "annual",
+        "type": "admin-exam",
+        "documented": true,
+        "dueAtAdmission": true
+      },
+      {
+        "id": "fee-5",
+        "label": "Hostel Caution Deposit (Refundable)",
+        "amount": 500,
+        "currency": "USD",
+        "frequency": "one-time",
+        "type": "refundable-deposit",
+        "documented": true,
+        "dueAtAdmission": true,
+        "notes": "$500 (₹42,600) fully refunded on hostel check-out"
+      }
+    ]
+  },
+  {
+    "id": "ab-02",
+    "name": "[Sample] Tashkent Premier Medical Academy",
+    "shortName": "Tashkent Premier [Sample]",
+    "kind": "abroad",
+    "sample": true,
+    "establishedYear": 1919,
+    "country": "Uzbekistan",
+    "campusCity": "Tashkent",
+    "recognition": "WHO Recognized / Ministry of Health Uzbekistan",
+    "mediumOfInstruction": "100% English",
+    "indianMessAvailable": true,
+    "climateSummary": "Warm subtropical summers (32°C), mild winters (0°C to 7°C). Direct 3-hour flight from New Delhi.",
+    "whoListed": true,
+    "nmcCompliant2021Gazette": true,
+    "nextFmgPassingOrientation": true,
+    "originalCurrency": "USD",
+    "annualTuitionOriginal": 3800,
+    "totalFeeOriginal": 22040,
+    "annualTuitionInr": 323760,
+    "totalCourseDurationYears": 5.8,
+    "totalCourseFeeInr": 1877808,
+    "amountDueAtAdmissionInr": 420000,
+    "refundableDepositInr": 25560,
+    "annualHostelMessInr": 144840,
+    "clinicalTrainingBedCount": 3100,
+    "sourceCompletenessPercent": 94,
+    "currencyConversionRate": {
+      "rateToInr": 85.2,
+      "currencySymbol": "$",
+      "dateRecorded": "2026-02-15"
+    },
+    "keyHighlights": [
+      "Centenary medical academy founded in 1919 with 3,100+ clinical bed capacity",
+      "Direct nonstop flights: 3 hours from New Delhi to Tashkent International",
+      "Affordable cost of living and strong diplomatic relations with India"
+    ],
+    "admissionIntake": "Fall Intake (Direct Entrance Test in Delhi/Tashkent)",
+    "overviewSummary": "Illustrative sample of a top-tier state academy in Uzbekistan popular for low total package, excellent flight connectivity, and dedicated Indian student hostels.",
+    "source": {
+      "url": "https://ssmu-tashkent.sample.uz/admissions-india-2025.pdf",
+      "documentName": "Tashkent Medical Academy Foreign Students Directive 2025",
+      "yearApplied": 2025,
+      "dateChecked": "2026-02-12",
+      "reviewStatus": "published",
+      "verifiedBy": "Dr. K. Patel"
+    },
+    "fees": [
+      {
+        "id": "fee-1",
+        "label": "Annual Tuition Fee (English Faculty)",
+        "amount": 3800,
+        "currency": "USD",
+        "frequency": "annual",
+        "type": "tuition",
+        "documented": true,
+        "dueAtAdmission": true
+      },
+      {
+        "id": "fee-2",
+        "label": "Hostel (Campus Attached)",
+        "amount": 700,
+        "currency": "USD",
+        "frequency": "annual",
+        "type": "hostel-mess",
+        "documented": true,
+        "dueAtAdmission": true
+      },
+      {
+        "id": "fee-3",
+        "label": "Indian Mess Service",
+        "amount": 1000,
+        "currency": "USD",
+        "frequency": "annual",
+        "type": "hostel-mess",
+        "documented": true,
+        "dueAtAdmission": true
+      },
+      {
+        "id": "fee-4",
+        "label": "Refundable Hostel Bond",
+        "amount": 300,
+        "currency": "USD",
+        "frequency": "one-time",
+        "type": "refundable-deposit",
+        "documented": true,
+        "dueAtAdmission": true
+      }
+    ]
+  },
+  {
+    "id": "ab-03",
+    "name": "[Sample] Tbilisi Euro-Caucasus Medical Institute",
+    "shortName": "Tbilisi Euro [Sample]",
+    "kind": "abroad",
+    "sample": true,
+    "establishedYear": 2002,
+    "country": "Georgia",
+    "campusCity": "Tbilisi",
+    "recognition": "WHO Recognized / WFME Accredited / NMC Compliant",
+    "mediumOfInstruction": "100% English",
+    "indianMessAvailable": true,
+    "climateSummary": "Mediterranean-influenced subtropical climate. Mild winters (3°C) and warm summers (28°C).",
+    "whoListed": true,
+    "nmcCompliant2021Gazette": true,
+    "nextFmgPassingOrientation": true,
+    "originalCurrency": "USD",
+    "annualTuitionOriginal": 5500,
+    "totalFeeOriginal": 33000,
+    "annualTuitionInr": 468600,
+    "totalCourseDurationYears": 6.0,
+    "totalCourseFeeInr": 2811600,
+    "amountDueAtAdmissionInr": 580000,
+    "refundableDepositInr": 42600,
+    "annualHostelMessInr": 213000,
+    "clinicalTrainingBedCount": 1600,
+    "sourceCompletenessPercent": 98,
+    "currencyConversionRate": {
+      "rateToInr": 85.2,
+      "currencySymbol": "$",
+      "dateRecorded": "2026-02-15"
+    },
+    "keyHighlights": [
+      "European credit transfer system (ECTS) aligned curriculum with USMLE Step-1 coaching",
+      "WFME (World Federation for Medical Education) certified medical program",
+      "Located in the vibrant capital city of Tbilisi with high living safety index"
+    ],
+    "admissionIntake": "Spring (March) & Autumn (September) Intakes",
+    "overviewSummary": "Illustrative sample of a premier European-style medical institute in Georgia recognized for USMLE path alignment and modern clinical simulation centers.",
+    "source": {
+      "url": "https://tbilisi-med.sample.ge/international-prospectus-2025.pdf",
+      "documentName": "National Center for Educational Quality Enhancement Georgia Certificate #891",
+      "yearApplied": 2025,
+      "dateChecked": "2026-02-14",
+      "reviewStatus": "published",
+      "verifiedBy": "Adv. S. Kulkarni"
+    },
+    "fees": [
+      {
+        "id": "fee-1",
+        "label": "Annual Tuition Fee",
+        "amount": 5500,
+        "currency": "USD",
+        "frequency": "annual",
+        "type": "tuition",
+        "documented": true,
+        "dueAtAdmission": true
+      },
+      {
+        "id": "fee-2",
+        "label": "Apartment-Style Student Residence",
+        "amount": 1300,
+        "currency": "USD",
+        "frequency": "annual",
+        "type": "hostel-mess",
+        "documented": true,
+        "dueAtAdmission": true
+      },
+      {
+        "id": "fee-3",
+        "label": "Indian Mess Catering",
+        "amount": 1200,
+        "currency": "USD",
+        "frequency": "annual",
+        "type": "hostel-mess",
+        "documented": true,
+        "dueAtAdmission": true
+      },
+      {
+        "id": "fee-4",
+        "label": "Resident Card & Medical Insurance",
+        "amount": 400,
+        "currency": "USD",
+        "frequency": "annual",
+        "type": "admin-exam",
+        "documented": true,
+        "dueAtAdmission": true
+      }
+    ]
+  },
+  {
+    "id": "ab-04",
+    "name": "[Sample] Cebu Archipelago College of Medicine",
+    "shortName": "Cebu Archipelago [Sample]",
+    "kind": "abroad",
+    "sample": true,
+    "establishedYear": 1977,
+    "country": "Philippines",
+    "campusCity": "Cebu City",
+    "recognition": "CHED Recognized / WHO Listed",
+    "mediumOfInstruction": "100% English",
+    "indianMessAvailable": true,
+    "climateSummary": "Tropical maritime climate (26°C to 31°C year-round). Very familiar tropical environment for Indian students.",
+    "whoListed": true,
+    "nmcCompliant2021Gazette": true,
+    "nextFmgPassingOrientation": true,
+    "originalCurrency": "USD",
+    "annualTuitionOriginal": 4000,
+    "totalFeeOriginal": 23200,
+    "annualTuitionInr": 340800,
+    "totalCourseDurationYears": 5.8,
+    "totalCourseFeeInr": 1976640,
+    "amountDueAtAdmissionInr": null,
+    "refundableDepositInr": null,
+    "annualHostelMessInr": 161880,
+    "clinicalTrainingBedCount": 1200,
+    "sourceCompletenessPercent": 72,
+    "currencyConversionRate": {
+      "rateToInr": 85.2,
+      "currencySymbol": "$",
+      "dateRecorded": "2026-02-15"
+    },
+    "keyHighlights": [
+      "American pattern problem-based learning (PBL) clinical curriculum",
+      "English is the official national language of instruction and public discourse",
+      "Direct clinical hands-on clerkship in metropolitan tertiary hospitals"
+    ],
+    "admissionIntake": "BS-MD Integrated Program Intake (August / October)",
+    "overviewSummary": "Illustrative sample of a prominent Philippine medical college with US-aligned medical curriculum; admission deposit schedule under audit.",
+    "source": {
+      "url": "https://cebu-med.sample.ph/ched-accreditation-2025.pdf",
+      "documentName": "Commission on Higher Education (CHED) Foreign Student Circular 2025",
+      "yearApplied": 2025,
+      "dateChecked": "2026-02-05",
+      "reviewStatus": "draft",
+      "verifiedBy": "Pending final CHED invoice confirmation"
+    },
+    "fees": [
+      {
+        "id": "fee-1",
+        "label": "Annual Tuition (MD Program)",
+        "amount": 4000,
+        "currency": "USD",
+        "frequency": "annual",
+        "type": "tuition",
+        "documented": true,
+        "dueAtAdmission": true
+      },
+      {
+        "id": "fee-2",
+        "label": "Hostel & Mess Estimate",
+        "amount": 1900,
+        "currency": "USD",
+        "frequency": "annual",
+        "type": "hostel-mess",
+        "documented": false,
+        "dueAtAdmission": false,
+        "notes": "Estimated from private off-campus dorm providers"
+      },
+      {
+        "id": "fee-3",
+        "label": "Special Study Permit (SSP) & Bureau of Immigration Clearance",
+        "amount": null,
+        "currency": "USD",
+        "frequency": "annual",
+        "type": "admin-exam",
+        "documented": false,
+        "dueAtAdmission": true,
+        "notes": "Government consular fees vary according to currency fluctuation"
+      }
+    ]
+  }
+]

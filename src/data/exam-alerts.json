@@ -1,0 +1,29 @@
+[
+  {
+    "id": "alert-1",
+    "title": "NEET-UG 2026: NTA Information Bulletin Advisory on Candidate Eligibility",
+    "date": "2026-02-14",
+    "status": "urgent",
+    "sourceName": "National Testing Agency (NTA)",
+    "sourceUrl": "https://exams.nta.ac.in/NEET",
+    "impactSummary": "Application registration window is live. MMG advisory: cross-verify Aadhaar biometric linking and Category certificate validity before submission."
+  },
+  {
+    "id": "alert-2",
+    "title": "NMC Foreign Medical Graduate Licentiate (FMGL) Regulations 2021 Gazette Reminder",
+    "date": "2026-01-28",
+    "status": "active",
+    "sourceName": "National Medical Commission (NMC)",
+    "sourceUrl": "https://www.nmc.org.in/rules-regulations",
+    "impactSummary": "Abroad MBBS aspirants must ensure a minimum 54-month English medium course duration + 12-month internship in the granting country prior to NEXT-1 eligibility."
+  },
+  {
+    "id": "alert-3",
+    "title": "MCC All India Quota (AIQ) 15% Matrix & Deemed Universities Security Deposit Rules",
+    "date": "2026-01-10",
+    "status": "upcoming",
+    "sourceName": "Medical Counselling Committee (MCC)",
+    "sourceUrl": "https://mcc.nic.in",
+    "impactSummary": "Refundable security deposits for Deemed Universities fixed at ₹2,00,000. Document checklist and bank account linking guidelines updated."
+  }
+]
