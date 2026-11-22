@@ -61,14 +61,6 @@ export default function Hero({ onOpenConsultation }: { onOpenConsultation?: () =
       {/* Top Header & Core Promise Headline */}
       <div className="container mx-auto px-4 sm:px-6 relative z-20 mb-4">
         <div className="max-w-4xl mx-auto text-center space-y-5">
-          {/* Trust Pill */}
-          <div className="inline-flex items-center gap-2 rounded-full border border-primary/10 bg-white/85 dark:bg-[#070e1e]/90 dark:border-[#2A4C73] px-4 py-2 text-xs font-semibold text-navy dark:text-blue-100 shadow-soft-md backdrop-blur-md">
-            <span className="flex h-2 w-2 rounded-full bg-primary animate-pulse" />
-            <span className="tracking-wide">NEET 2026 Strategic Guidance</span>
-            <span className="text-navy-muted/40 dark:text-blue-400/40">•</span>
-            <span className="text-primary font-bold">100% Audited Regulatory Fees</span>
-          </div>
-
           {/* Promise headline uses the centralized Cormorant Garamond editorial type */}
           <h1 className="serif-display text-hero font-normal tracking-tight text-navy dark:text-white">
             Understand your MBBS options{' '}

@@ -4,7 +4,7 @@ import React, { useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import Image from 'next/image';
-import { Globe, Compass, Scale, ShieldCheck, Menu, X, PhoneCall, Moon, Sun, TrendingUp } from 'lucide-react';
+import { Globe, Compass, Scale, Menu, X, PhoneCall, Moon, Sun } from 'lucide-react';
 import { useTheme } from '@/components/theme/ThemeContext';
 
 export default function Header() {
@@ -63,20 +63,6 @@ export default function Header() {
             <Scale className="h-4 w-4 text-primary" />
             <span>Compare Colleges</span>
           </Link>
-          <Link
-            href="/rank-predictor"
-            className={navLinkClass('/rank-predictor')}
-          >
-            <TrendingUp className="h-4 w-4 text-primary" />
-            <span>Rank Predictor</span>
-          </Link>
-          <a
-            href="/#trust-section"
-            className="flex items-center gap-2 px-3 py-2 text-sm font-medium text-navy-muted hover:text-navy rounded-xl hover:bg-tint-subtle transition-colors"
-          >
-            <ShieldCheck className="h-4 w-4 text-emerald-600" />
-            <span>Data Integrity</span>
-          </a>
         </nav>
 
         {/* Right Action Cluster */}
@@ -149,22 +135,6 @@ export default function Header() {
             <Scale className="h-4 w-4 text-primary" />
             <span>Compare Colleges</span>
           </Link>
-          <Link
-            href="/rank-predictor"
-            onClick={() => setMobileMenuOpen(false)}
-            className={`${navLinkClass('/rank-predictor')} w-full`}
-          >
-            <TrendingUp className="h-4 w-4 text-primary" />
-            <span>Rank Predictor</span>
-          </Link>
-          <a
-            href="/#trust-section"
-            onClick={() => setMobileMenuOpen(false)}
-            className="flex items-center gap-3 p-3 rounded-xl hover:bg-tint-subtle text-navy-muted font-medium text-sm"
-          >
-            <ShieldCheck className="h-4 w-4 text-emerald-600" />
-            <span>Data Integrity</span>
-          </a>
 
           <div className="pt-2 flex flex-col gap-2">
             <button

@@ -945,17 +945,7 @@ export default function MedicalGlobe3D({
       <div ref={containerRef} className="absolute inset-0 w-full h-full cursor-ew-resize z-0" />
 
       {/* Floating HUD: Matching Reference Specimen */}
-      <div className="relative z-10 w-full container mx-auto px-4 sm:px-6 pointer-events-none flex flex-col justify-between h-full pt-4 pb-8">
-        {/* Top-Left Options Tag */}
-        <div className="flex items-center gap-2 pointer-events-auto">
-          <div className="inline-flex items-center gap-2 rounded-full bg-white/95 dark:bg-[#070e22]/90 border border-hairline dark:border-blue-500/20 px-3.5 py-1.5 backdrop-blur-md shadow-soft-sm">
-            <span className="flex h-2 w-2 rounded-full bg-primary animate-pulse" />
-            <span className="text-[10px] font-bold tracking-widest uppercase text-navy dark:text-blue-100">
-              Explore Your Options
-            </span>
-          </div>
-        </div>
-
+      <div className="relative z-10 w-full container mx-auto px-4 sm:px-6 pointer-events-none flex flex-col justify-end h-full pt-4 pb-8">
         {/* Bottom HUD: Destination in Focus Card & Country Selector Pills */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end pointer-events-auto">
           {/* Destination in Focus Card */}
@@ -1015,9 +1005,6 @@ export default function MedicalGlobe3D({
 
           {/* Destination Selector Pills (Clicking automatically rotates the Earth to that nation) */}
           <div className="lg:col-span-7 flex flex-col items-start lg:items-end space-y-2">
-            <span className="text-[10px] font-bold uppercase tracking-wider text-navy dark:text-blue-200 bg-white/90 dark:bg-[#070e22]/90 px-3.5 py-1.5 rounded-full backdrop-blur-sm border border-hairline dark:border-blue-900/40 shadow-soft-sm">
-              All Focus Destinations Highlighted on Globe • Click to Auto-Rotate
-            </span>
             <div className="flex flex-wrap gap-2">
               {DESTINATIONS.map((dest) => {
                 const isActive = selectedDest.id === dest.id;
