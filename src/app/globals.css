@@ -14,8 +14,8 @@
   --tint-subtle: #F4F7FD;
   --tint-surface: #EDF3FC;
   --hairline: #DCE5F5;
-  --font-serif: 'Cormorant Garamond', Georgia, serif;
-  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-serif: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
   --font-hindi: 'Noto Sans Devanagari', sans-serif;
   color-scheme: light;
 }
@@ -215,13 +215,15 @@
 
 /* Custom editorial typography styles */
 .serif-display {
-  font-family: var(--font-serif);
-  letter-spacing: -0.015em;
+  font-family: var(--font-sans);
+  font-weight: 600;
+  letter-spacing: -0.025em;
 }
 
 .serif-italic {
-  font-family: var(--font-serif);
-  font-style: italic;
+  font-family: var(--font-sans);
+  font-weight: 600;
+  letter-spacing: -0.025em;
 }
 
 .section-reveal {
