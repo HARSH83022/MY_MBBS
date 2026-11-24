@@ -17,7 +17,7 @@ export default function MbbsInIndiaClient({ colleges }: MbbsInIndiaClientProps) 
   };
 
   return (
-    <div className="space-y-0">
+    <div className="space-y-16 sm:space-y-24 pb-20">
       {/* 3D Topographic India Map & State Regulatory Radar Hero */}
       <IndiaHero onFilterState={handleFilterState} />
 

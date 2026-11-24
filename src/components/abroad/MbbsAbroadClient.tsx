@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
-import Hero from '@/components/home/Hero';
+import AbroadHero from '@/components/abroad/AbroadHero';
 import ExplorerView from '@/components/explorer/ExplorerView';
 import { College } from '@/lib/types';
 
@@ -13,9 +13,9 @@ export default function MbbsAbroadClient({ colleges }: MbbsAbroadClientProps) {
   const [filteredCountry, setFilteredCountry] = useState<string>('all');
 
   return (
-    <div className="space-y-0">
+    <div className="space-y-16 sm:space-y-24 pb-20">
       {/* 3D Interactive Earth Globe & International Corridor Radar */}
-      <Hero />
+      <AbroadHero />
 
       {/* College Directory Explorer filtered by abroad universities */}
       <ExplorerView
