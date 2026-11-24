@@ -10,6 +10,8 @@ import {
   FileText,
 } from 'lucide-react';
 import FrostedCard from '@/components/ui/FrostedCard';
+import RubberSegment from '@/components/ui/RubberSegment';
+import { useTheme } from '@/components/theme/ThemeContext';
 
 interface LedgerItem {
   id: string;
@@ -56,6 +58,7 @@ const LEDGER_ITEMS: LedgerItem[] = [
 ];
 
 export default function TransparencyLedger() {
+  const { theme } = useTheme();
   const [filter, setFilter] = useState<string>('all');
 
   const filteredItems =
@@ -82,28 +85,35 @@ export default function TransparencyLedger() {
           </div>
         </div>
 
-        {/* Tactile Frosted Filter Pills */}
-        <div className="max-w-6xl mx-auto flex flex-wrap gap-2 mb-8">
-          {[
-            { id: 'all', label: 'All 4 Legal Audits' },
-            { id: 'eligibility', label: 'NEET Qualification' },
-            { id: 'duration', label: '54-Month Coursework' },
-            { id: 'fees', label: 'Fee Circulars' },
-            { id: 'privacy', label: 'Zero Spam Privacy' },
-          ].map((tab) => (
-            <button
-              key={tab.id}
-              type="button"
-              onClick={() => setFilter(tab.id)}
-              className={`px-3.5 py-1.5 rounded-full text-xs font-mono font-semibold backdrop-blur-2xl transition-all ${
-                filter === tab.id
-                  ? 'bg-primary text-white shadow-md shadow-primary/20 scale-[1.02]'
-                  : 'bg-white/70 dark:bg-slate-900/70 text-slate-700 dark:text-slate-300 border border-white/80 dark:border-white/10 hover:bg-white dark:hover:bg-slate-800'
-              }`}
-            >
-              {tab.label}
-            </button>
-          ))}
+        {/* Tactile Frosted Filter RubberSegment Control */}
+        <div className="max-w-6xl mx-auto mb-8 flex justify-start sm:justify-center">
+          <div className="overflow-x-auto max-w-full py-1">
+            <RubberSegment
+              items={[
+                { value: 'all', label: 'All 4 Legal Audits' },
+                { value: 'eligibility', label: 'NEET Qualification' },
+                { value: 'duration', label: '54-Month Coursework' },
+                { value: 'fees', label: 'Fee Circulars' },
+                { value: 'privacy', label: 'Zero Spam Privacy' },
+              ]}
+              value={filter}
+              onChange={(val) => setFilter(val)}
+              size="sm"
+              radius={9999}
+              inset={2}
+              equalSlots={false}
+              stretch={80}
+              squash={3}
+              glide={65}
+              draggable
+              trackColor={theme === 'dark' ? 'rgba(15, 23, 42, 0.8)' : 'rgba(241, 245, 249, 0.9)'}
+              thumbColor="#2563EB"
+              textColor={theme === 'dark' ? '#94a3b8' : '#64748b'}
+              activeTextColor="#ffffff"
+              className="shadow-inner border border-slate-200/80 dark:border-white/10 font-mono text-xs font-semibold"
+              aria-label="Filter Legal Audits"
+            />
+          </div>
         </div>
 
         {/* Comparison Cards in Master Bento Grid */}

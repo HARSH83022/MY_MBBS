@@ -18,6 +18,8 @@ import {
   Scale,
 } from 'lucide-react';
 import FrostedCard from '@/components/ui/FrostedCard';
+import RubberSegment from '@/components/ui/RubberSegment';
+import { useTheme } from '@/components/theme/ThemeContext';
 
 // Dynamically import Three.js map to avoid SSR issues
 const IndiaMap3D = dynamic(() => import('@/components/three/IndiaMap3D'), {
@@ -38,6 +40,7 @@ interface IndiaHeroProps {
 }
 
 export default function IndiaHero({ onFilterState, onOpenConsultation }: IndiaHeroProps) {
+  const { theme } = useTheme();
   const [activeHubId, setActiveHubId] = useState<string>('karnataka');
   const activeHub = INDIA_HUBS.find((h) => h.id === activeHubId) || INDIA_HUBS[0];
 
@@ -102,26 +105,37 @@ export default function IndiaHero({ onFilterState, onOpenConsultation }: IndiaHe
           </div>
         </div>
 
-        {/* Tactile State Corridors Switcher Ribbon */}
-        <div className="max-w-4xl mx-auto mb-12 flex flex-wrap items-center justify-center gap-2.5">
-          {INDIA_HUBS.map((hub) => {
-            const isActive = hub.id === activeHubId;
-            return (
-              <button
-                key={hub.id}
-                onClick={() => handleSelectHub(hub.id)}
-                className={`inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-xs sm:text-sm font-mono font-semibold backdrop-blur-2xl transition-all duration-200 ${
-                  isActive
-                    ? 'bg-primary text-white shadow-lg shadow-primary/25 scale-105'
-                    : 'bg-white/70 dark:bg-slate-900/70 text-slate-700 dark:text-slate-300 border border-white/80 dark:border-white/10 hover:bg-white dark:hover:bg-slate-800'
-                }`}
-              >
-                <span className={`h-2 w-2 rounded-full ${isActive ? 'bg-white animate-pulse' : 'bg-primary'}`} />
-                <span>{hub.name}</span>
-                <span className="text-[11px] opacity-75 font-normal">({hub.stateCode})</span>
-              </button>
-            );
-          })}
+        {/* Tactile State Corridors Switcher RubberSegment Ribbon */}
+        <div className="max-w-5xl mx-auto mb-12 flex justify-center">
+          <div className="overflow-x-auto max-w-full py-1">
+            <RubberSegment
+              items={INDIA_HUBS.map((hub) => ({
+                value: hub.id,
+                label: (
+                  <span className="flex items-center gap-1.5">
+                    <span>{hub.name}</span>
+                    <span className="text-[10px] opacity-75 font-normal">({hub.stateCode})</span>
+                  </span>
+                ),
+              }))}
+              value={activeHubId}
+              onChange={(val) => handleSelectHub(val)}
+              size="md"
+              radius={9999}
+              inset={3}
+              equalSlots={false}
+              stretch={80}
+              squash={3}
+              glide={65}
+              draggable
+              trackColor={theme === 'dark' ? 'rgba(15, 23, 42, 0.8)' : 'rgba(241, 245, 249, 0.9)'}
+              thumbColor="#2563EB"
+              textColor={theme === 'dark' ? '#94a3b8' : '#64748b'}
+              activeTextColor="#ffffff"
+              className="shadow-inner border border-slate-200/80 dark:border-white/10 font-mono text-xs sm:text-sm font-semibold"
+              aria-label="Select State Medical Corridor"
+            />
+          </div>
         </div>
 
         {/* 2-Column Flipped Layout: Dossier on the LEFT, Unboxed Free 3D Map on the RIGHT */}

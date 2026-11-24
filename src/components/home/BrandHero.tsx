@@ -23,8 +23,11 @@ import {
   FileCheck,
 } from 'lucide-react';
 import FrostedCard from '@/components/ui/FrostedCard';
+import RubberSegment from '@/components/ui/RubberSegment';
+import { useTheme } from '@/components/theme/ThemeContext';
 
 export default function BrandHero() {
+  const { theme } = useTheme();
   // Interactive state for India Quota Simulator
   const [selectedIndiaQuota, setSelectedIndiaQuota] = useState<'aiq' | 'state' | 'pvt'>('state');
 
@@ -221,41 +224,29 @@ export default function BrandHero() {
 
                 {/* Tactile Segmented Quota Switcher */}
                 <div className="rounded-2xl backdrop-blur-md bg-white/60 dark:bg-slate-950/60 border border-slate-200/80 dark:border-white/10 p-4 space-y-4 shadow-inner">
-                  <div className="grid grid-cols-3 gap-2 p-1 rounded-xl bg-slate-200/50 dark:bg-slate-900 border border-slate-200/80 dark:border-white/5">
-                    <button
-                      type="button"
-                      onClick={() => setSelectedIndiaQuota('aiq')}
-                      className={`py-2 px-2.5 rounded-lg text-xs font-semibold font-mono transition-all text-center ${
-                        selectedIndiaQuota === 'aiq'
-                          ? 'bg-white dark:bg-slate-800 text-primary dark:text-white shadow-sm font-bold scale-[1.02]'
-                          : 'text-slate-600 dark:text-slate-400 hover:text-navy dark:hover:text-white'
-                      }`}
-                    >
-                      AIQ 15%
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => setSelectedIndiaQuota('state')}
-                      className={`py-2 px-2.5 rounded-lg text-xs font-semibold font-mono transition-all text-center ${
-                        selectedIndiaQuota === 'state'
-                          ? 'bg-white dark:bg-slate-800 text-[#D97706] dark:text-[#FBBF24] shadow-sm font-bold scale-[1.02]'
-                          : 'text-slate-600 dark:text-slate-400 hover:text-navy dark:hover:text-white'
-                      }`}
-                    >
-                      State 85%
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => setSelectedIndiaQuota('pvt')}
-                      className={`py-2 px-2.5 rounded-lg text-xs font-semibold font-mono transition-all text-center ${
-                        selectedIndiaQuota === 'pvt'
-                          ? 'bg-white dark:bg-slate-800 text-[#9333EA] dark:text-[#C084FC] shadow-sm font-bold scale-[1.02]'
-                          : 'text-slate-600 dark:text-slate-400 hover:text-navy dark:hover:text-white'
-                      }`}
-                    >
-                      Pvt Merit Q
-                    </button>
-                  </div>
+                  <RubberSegment
+                    items={[
+                      { value: 'aiq', label: 'AIQ 15%' },
+                      { value: 'state', label: 'State 85%' },
+                      { value: 'pvt', label: 'Pvt Merit Q' },
+                    ]}
+                    value={selectedIndiaQuota}
+                    onChange={(val) => setSelectedIndiaQuota(val as 'aiq' | 'state' | 'pvt')}
+                    size="sm"
+                    radius={12}
+                    inset={2}
+                    equalSlots
+                    stretch={75}
+                    squash={2}
+                    glide={60}
+                    draggable
+                    trackColor={theme === 'dark' ? 'rgba(15, 23, 42, 0.85)' : 'rgba(241, 245, 249, 0.95)'}
+                    thumbColor="#2563EB"
+                    textColor={theme === 'dark' ? '#94a3b8' : '#64748b'}
+                    activeTextColor="#ffffff"
+                    className="w-full shadow-inner border border-slate-200/80 dark:border-white/10 font-mono text-xs font-bold"
+                    aria-label="Select India Quota Tier"
+                  />
 
                   {/* VISUAL COMPONENT 1: Quota Seat Distribution Bar Meter (Tempo Style) */}
                   <div className="space-y-1.5 pt-1">
@@ -339,26 +330,30 @@ export default function BrandHero() {
 
                 {/* Tactile Country Switcher */}
                 <div className="rounded-2xl backdrop-blur-md bg-white/60 dark:bg-slate-950/60 border border-slate-200/90 dark:border-white/10 p-4 space-y-4 shadow-inner">
-                  <div className="grid grid-cols-4 gap-2 p-1 rounded-xl bg-slate-200/50 dark:bg-slate-900 border border-slate-200/80 dark:border-white/5">
-                    {(['kz', 'ru', 'ge', 'uz'] as const).map((key) => {
-                      const data = abroadCountryData[key];
-                      const isSelected = selectedCountry === key;
-                      return (
-                        <button
-                          key={key}
-                          type="button"
-                          onClick={() => setSelectedCountry(key)}
-                          className={`py-2 px-1.5 rounded-lg text-xs font-semibold font-mono transition-all text-center ${
-                            isSelected
-                              ? 'bg-white dark:bg-slate-800 text-[#0D9488] dark:text-[#2DD4BF] shadow-sm font-bold scale-[1.02]'
-                              : 'text-slate-600 dark:text-slate-400 hover:text-navy dark:hover:text-white'
-                          }`}
-                        >
-                          {data.name}
-                        </button>
-                      );
-                    })}
-                  </div>
+                  <RubberSegment
+                    items={[
+                      { value: 'kz', label: 'Kazakhstan' },
+                      { value: 'ru', label: 'Russia' },
+                      { value: 'ge', label: 'Georgia' },
+                      { value: 'uz', label: 'Uzbekistan' },
+                    ]}
+                    value={selectedCountry}
+                    onChange={(val) => setSelectedCountry(val as 'kz' | 'ru' | 'ge' | 'uz')}
+                    size="sm"
+                    radius={12}
+                    inset={2}
+                    equalSlots
+                    stretch={75}
+                    squash={2}
+                    glide={60}
+                    draggable
+                    trackColor={theme === 'dark' ? 'rgba(15, 23, 42, 0.85)' : 'rgba(241, 245, 249, 0.95)'}
+                    thumbColor="#0D9488"
+                    textColor={theme === 'dark' ? '#94a3b8' : '#64748b'}
+                    activeTextColor="#ffffff"
+                    className="w-full shadow-inner border border-slate-200/80 dark:border-white/10 font-mono text-xs font-bold"
+                    aria-label="Select MBBS Abroad Country"
+                  />
 
                   {/* VISUAL COMPONENT 2: Flight Path Trajectory Graphic (Tempo Style) */}
                   <div className="bg-white/70 dark:bg-slate-900/80 rounded-xl p-3 border border-slate-200/70 dark:border-white/5 flex items-center justify-between text-xs font-mono">

@@ -16,6 +16,8 @@ import {
 } from 'lucide-react';
 import Link from 'next/link';
 import FrostedCard from '@/components/ui/FrostedCard';
+import RubberSegment from '@/components/ui/RubberSegment';
+import { useTheme } from '@/components/theme/ThemeContext';
 
 interface ScoreTier {
   id: string;
@@ -184,6 +186,7 @@ const SCORE_TIERS: Record<string, ScoreTier> = {
 };
 
 export default function PathwayCompass() {
+  const { theme } = useTheme();
   const [selectedScore, setSelectedScore] = useState<string>('450');
   const activeTier = SCORE_TIERS[selectedScore] || SCORE_TIERS['450'];
 
@@ -203,23 +206,33 @@ export default function PathwayCompass() {
 
         {/* TACTILE SCORE SELECTOR BAR */}
         <div className="max-w-4xl mx-auto mb-8">
-          <div className="p-1.5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-white/10 shadow-sm flex flex-wrap gap-1.5 justify-between">
-            {Object.values(SCORE_TIERS).map((tier) => (
-              <button
-                key={tier.id}
-                type="button"
-                onClick={() => setSelectedScore(tier.id)}
-                className={`flex-1 min-w-[120px] py-2.5 px-3 rounded-xl text-xs font-mono font-bold transition-all text-center ${
-                  selectedScore === tier.id
-                    ? 'bg-primary text-white shadow-md shadow-primary/20 scale-[1.02]'
-                    : 'text-slate-600 dark:text-slate-400 hover:text-navy dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800'
-                }`}
-              >
-                <span>{tier.label}</span>
-              </button>
-            ))}
+          <div className="flex justify-center">
+            <div className="overflow-x-auto max-w-full py-1">
+              <RubberSegment
+                items={Object.values(SCORE_TIERS).map((tier) => ({
+                  value: tier.id,
+                  label: tier.label,
+                }))}
+                value={selectedScore}
+                onChange={(val) => setSelectedScore(val)}
+                size="md"
+                radius={16}
+                inset={3}
+                equalSlots={false}
+                stretch={85}
+                squash={3}
+                glide={65}
+                draggable
+                trackColor={theme === 'dark' ? 'rgba(15, 23, 42, 0.85)' : 'rgba(241, 245, 249, 0.95)'}
+                thumbColor="#2563EB"
+                textColor={theme === 'dark' ? '#94a3b8' : '#64748b'}
+                activeTextColor="#ffffff"
+                className="shadow-inner border border-slate-200/80 dark:border-white/10 font-mono text-xs font-bold"
+                aria-label="Select NEET Score Tier"
+              />
+            </div>
           </div>
-          <div className="text-center mt-2 font-mono text-[11px] text-slate-400">
+          <div className="text-center mt-3 font-mono text-[11px] text-slate-400">
             Current Tier: <span className="text-primary font-bold">{activeTier.rangeText}</span>
           </div>
         </div>

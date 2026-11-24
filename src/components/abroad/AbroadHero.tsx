@@ -21,6 +21,7 @@ import {
 import MedicalGlobe3D, { DESTINATIONS } from '@/components/three/MedicalGlobe3D';
 import { useTheme } from '@/components/theme/ThemeContext';
 import FrostedCard from '@/components/ui/FrostedCard';
+import RubberSegment from '@/components/ui/RubberSegment';
 
 export default function AbroadHero({ onOpenConsultation }: { onOpenConsultation?: () => void }) {
   const [activeDestinationId, setActiveDestinationId] = useState<string>('kazakhstan');
@@ -88,26 +89,37 @@ export default function AbroadHero({ onOpenConsultation }: { onOpenConsultation?
           </div>
         </div>
 
-        {/* Tactile Country Switcher Ribbon */}
-        <div className="max-w-4xl mx-auto mb-10 flex flex-wrap items-center justify-center gap-2.5">
-          {abroadHubs.map((hub) => {
-            const isActive = activeDestinationId === hub.id;
-            return (
-              <button
-                key={hub.id}
-                onClick={() => setActiveDestinationId(hub.id)}
-                className={`inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-xs sm:text-sm font-mono font-semibold backdrop-blur-2xl transition-all duration-200 ${
-                  isActive
-                    ? 'bg-primary text-white shadow-lg shadow-primary/25 scale-105'
-                    : 'bg-white/70 dark:bg-slate-900/70 text-slate-700 dark:text-slate-300 border border-white/80 dark:border-white/10 hover:bg-white dark:hover:bg-slate-800'
-                }`}
-              >
-                <span className={`h-2 w-2 rounded-full ${isActive ? 'bg-white animate-pulse' : 'bg-primary'}`} />
-                <span>{hub.name}</span>
-                <span className="text-[11px] opacity-75 font-normal">({hub.flight})</span>
-              </button>
-            );
-          })}
+        {/* Tactile Country Switcher RubberSegment Ribbon */}
+        <div className="max-w-4xl mx-auto mb-10 flex justify-center">
+          <div className="overflow-x-auto max-w-full py-1">
+            <RubberSegment
+              items={abroadHubs.map((hub) => ({
+                value: hub.id,
+                label: (
+                  <span className="flex items-center gap-1.5">
+                    <span>{hub.name}</span>
+                    <span className="text-[10px] opacity-75 font-normal">({hub.flight})</span>
+                  </span>
+                ),
+              }))}
+              value={activeDestinationId}
+              onChange={(val) => setActiveDestinationId(val)}
+              size="md"
+              radius={9999}
+              inset={3}
+              equalSlots={false}
+              stretch={80}
+              squash={3}
+              glide={65}
+              draggable
+              trackColor={theme === 'dark' ? 'rgba(15, 23, 42, 0.8)' : 'rgba(241, 245, 249, 0.9)'}
+              thumbColor="#0D9488"
+              textColor={theme === 'dark' ? '#94a3b8' : '#64748b'}
+              activeTextColor="#ffffff"
+              className="shadow-inner border border-slate-200/80 dark:border-white/10 font-mono text-xs sm:text-sm font-semibold"
+              aria-label="Select Abroad Hub"
+            />
+          </div>
         </div>
 
         {/* 3D Global Earth Centerpiece */}
