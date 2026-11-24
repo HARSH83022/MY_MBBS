@@ -1,33 +1,37 @@
-import Hero from '@/components/home/Hero';
-import StatsStrip from '@/components/home/StatsStrip';
-import TrustSection from '@/components/home/TrustSection';
-import FourStepJourney from '@/components/home/FourStepJourney';
-import FeatureDirectory from '@/components/home/FeatureDirectory';
+import BrandHero from '@/components/home/BrandHero';
+import VisualCampusExplorer from '@/components/home/VisualCampusExplorer';
+import TrustTelemetryConsole from '@/components/home/TrustTelemetryConsole';
+import BrandDnaBento from '@/components/home/BrandDnaBento';
+import PathwayCompass from '@/components/home/PathwayCompass';
+import TransparencyLedger from '@/components/home/TransparencyLedger';
+import InterconnectedJourney from '@/components/home/InterconnectedJourney';
 import FAQSection from '@/components/home/FAQSection';
-import GuidanceStories from '@/components/home/GuidanceStories';
 
 export default function HomePage() {
   return (
     <div className="space-y-0 bg-ground">
-      {/* Immersive 3D Hero with Zoom-on-Scroll Earth Model & Country Highlight Matrix */}
-      <Hero />
+      {/* 1. Brand Master Hero with 3D Models & Dual Gateway Simulators */}
+      <BrandHero />
 
-      {/* Stats Strip using ONLY client's real numbers */}
-      <StatsStrip />
+      {/* 2. Visual Campus & Clinical Infrastructure Gallery (Rich Photography & Inspect Drawer) */}
+      <VisualCampusExplorer />
 
-      {/* Existing discovery, comparison, fee and notice destinations */}
-      <FeatureDirectory />
+      {/* 3. Institutional Trust & VIP Advisory Telemetry (Divi Radial Dial & Doctor Chat) */}
+      <TrustTelemetryConsole />
 
-      {/* Data Integrity & Trust Section ("Every figure has a source and a date") */}
-      <TrustSection />
+      {/* 4. Four-Color Brand DNA Bento with Fee Invoices & Bed Meters (Solar Gold, Teal, Sapphire, Magenta) */}
+      <BrandDnaBento />
 
-      {/* The Four-Step MMG Framework */}
-      <FourStepJourney />
+      {/* 5. Real-Time NEET Score & Budget Compass (Visual College Chance Cards) */}
+      <PathwayCompass />
 
-      {/* Guidance experience and accountability principles */}
-      <GuidanceStories />
+      {/* 6. The Statutory Transparency Ledger (Visual Mythbuster Cards) */}
+      <TransparencyLedger />
 
-      {/* Compact informational FAQ */}
+      {/* 7. The Four-Stage Advisory Protocol with Flowing Pipeline & Telemetry */}
+      <InterconnectedJourney />
+
+      {/* 8. Regulatory FAQ Section */}
       <FAQSection />
     </div>
   );
