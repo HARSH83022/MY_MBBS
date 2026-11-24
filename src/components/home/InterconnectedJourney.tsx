@@ -15,10 +15,10 @@ import FrostedCard from '@/components/ui/FrostedCard';
 
 export default function InterconnectedJourney() {
   return (
-    <section className="py-14 sm:py-20 bg-transparent text-navy dark:text-white transition-colors duration-300 relative overflow-hidden border-t border-slate-200/40 dark:border-white/5">
-      <div className="container mx-auto px-4 sm:px-6 relative z-10">
+    <section className="py-20 sm:py-28 bg-transparent text-navy dark:text-white transition-colors duration-300 relative overflow-hidden border-t border-slate-200/40 dark:border-white/5">
+      <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* ASYMMETRICAL EDITORIAL SECTION HEADER (Tempo Reference Style) */}
-        <div className="max-w-6xl mx-auto mb-10 sm:mb-14">
+        <div className="max-w-6xl mx-auto mb-14 sm:mb-20">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-end">
             <div className="lg:col-span-7 space-y-2">
               <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-navy dark:text-white leading-[1.12]">

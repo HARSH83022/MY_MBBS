@@ -69,10 +69,10 @@ export default function TrustTelemetryConsole() {
   ];
 
   return (
-    <section className="relative overflow-hidden bg-transparent text-navy dark:text-white py-14 sm:py-20 transition-colors duration-300 border-t border-slate-200/40 dark:border-white/5">
-      <div className="container mx-auto px-4 sm:px-6 relative z-10">
+    <section className="relative overflow-hidden bg-transparent text-navy dark:text-white py-20 sm:py-28 transition-colors duration-300 border-t border-slate-200/40 dark:border-white/5">
+      <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* ASYMMETRICAL EDITORIAL SECTION HEADER (Tempo Reference Style) */}
-        <div className="max-w-6xl mx-auto mb-10 sm:mb-14">
+        <div className="max-w-6xl mx-auto mb-14 sm:mb-20">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-end">
             <div className="lg:col-span-7 space-y-2">
               <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-navy dark:text-white leading-[1.12]">

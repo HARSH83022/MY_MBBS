@@ -100,8 +100,8 @@ export default function HomePage() {
         />
       </div>
 
-      {/* High-Craft Elevated Content Layers */}
-      <div className="relative z-10 space-y-0">
+      {/* High-Craft Elevated Content Layers with Editorial Breathing Room */}
+      <div className="relative z-10 space-y-16 sm:space-y-28 pb-24">
         {/* 1. Brand Master Hero with Topographic Corridor Simulators */}
         <BrandHero />
 

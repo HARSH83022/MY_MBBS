@@ -188,10 +188,10 @@ export default function PathwayCompass() {
   const activeTier = SCORE_TIERS[selectedScore] || SCORE_TIERS['450'];
 
   return (
-    <section className="py-14 sm:py-20 bg-transparent dark:bg-transparent text-navy dark:text-white transition-colors duration-300 relative border-t border-slate-200/40 dark:border-white/5">
-      <div className="container mx-auto px-4 sm:px-6 relative z-10">
+    <section className="py-20 sm:py-28 bg-transparent dark:bg-transparent text-navy dark:text-white transition-colors duration-300 relative border-t border-slate-200/40 dark:border-white/5">
+      <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Section Header */}
-        <div className="max-w-3xl mb-8 sm:mb-10 space-y-2">
+        <div className="max-w-3xl mb-12 sm:mb-16 space-y-3">
           <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-navy dark:text-white leading-tight">
             Select your expected NEET score.
           </h2>
