@@ -15,6 +15,7 @@ import {
   Bed,
 } from 'lucide-react';
 import Link from 'next/link';
+import FrostedCard from '@/components/ui/FrostedCard';
 
 interface ScoreTier {
   id: string;
@@ -191,10 +192,6 @@ export default function PathwayCompass() {
       <div className="container mx-auto px-4 sm:px-6 relative z-10">
         {/* Section Header */}
         <div className="max-w-3xl mb-8 sm:mb-10 space-y-2">
-          <div className="inline-flex items-center gap-2 rounded-full bg-white dark:bg-slate-900 px-3.5 py-1 text-xs font-mono font-bold uppercase tracking-wider text-primary border border-slate-200 dark:border-white/10 shadow-soft-sm">
-            <span>[ // 03 · REAL-TIME ADMISSIONS COMPASS ]</span>
-          </div>
-
           <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-navy dark:text-white leading-tight">
             Select your expected NEET score.
           </h2>
@@ -227,119 +224,105 @@ export default function PathwayCompass() {
           </div>
         </div>
 
-        {/* DUAL COMPARISON WIDGET: India vs Abroad with REAL CAMPUS PHOTOS */}
+        {/* DUAL COMPARISON WIDGET: India vs Abroad Telemetry with Frosted Glass Bento Cards */}
         <div className="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch">
           {/* INDIA ROUTE TELEMETRY */}
-          <div className="rounded-3xl bg-white dark:bg-slate-900/90 border border-slate-200 dark:border-white/10 overflow-hidden shadow-md hover:shadow-xl transition-all flex flex-col justify-between">
-            <div>
-              {/* Photo Banner with Probability Chip */}
-              <div className="relative h-40 w-full bg-slate-900 overflow-hidden">
-                <img
-                  src={activeTier.indiaOption.imageUrl}
-                  alt={activeTier.indiaOption.title}
-                  className="w-full h-full object-cover filter brightness-95"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
-                <div className="absolute top-3 left-3">
-                  <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-black/60 backdrop-blur-md text-blue-400 border border-blue-500/30 text-[10px] font-mono font-bold">
-                    <Building className="w-3 h-3" />
-                    MBBS in India
-                  </span>
-                </div>
-                <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between text-white">
-                  <span className="text-xs font-bold font-mono">
-                    {activeTier.indiaOption.chance}
-                  </span>
-                  <span className="text-[10px] font-mono bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 px-2 py-0.5 rounded-md font-bold">
-                    DOMICILE MERIT
-                  </span>
-                </div>
+          <FrostedCard variant="tint-blue" className="p-6 sm:p-7 flex flex-col justify-between">
+            <div className="space-y-4">
+              <div className="flex items-center justify-between">
+                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-500/15 text-blue-600 dark:text-blue-400 border border-blue-500/25 text-xs font-mono font-bold">
+                  <Building className="w-3.5 h-3.5" />
+                  MBBS in India Route
+                </span>
+                <span className="text-[11px] font-mono bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border border-emerald-500/25 px-2.5 py-1 rounded-lg font-bold">
+                  {activeTier.indiaOption.chance}
+                </span>
               </div>
 
-              <div className="p-5 space-y-3">
-                <h3 className="text-lg font-bold text-navy dark:text-white">
+              <div>
+                <h3 className="text-xl font-bold text-navy dark:text-white">
                   {activeTier.indiaOption.title}
                 </h3>
+                <span className="text-xs text-slate-400 font-mono mt-0.5 block">
+                  {activeTier.indiaOption.badge}
+                </span>
+              </div>
 
-                <div className="rounded-xl bg-slate-50 dark:bg-slate-950/70 border border-slate-200/80 dark:border-white/5 p-3 space-y-2 text-xs font-mono">
-                  <div className="flex justify-between items-center">
-                    <span className="text-slate-500 uppercase text-[10px]">Tuition Spectrum:</span>
-                    <span className="font-bold text-navy dark:text-white text-sm">{activeTier.indiaOption.fee}</span>
-                  </div>
-                  <div className="flex justify-between items-center">
-                    <span className="text-slate-500 uppercase text-[10px]">Mandatory Bond:</span>
-                    <span className="font-bold text-amber-600 dark:text-amber-400">{activeTier.indiaOption.bond}</span>
-                  </div>
+              <div className="rounded-2xl backdrop-blur-md bg-white/70 dark:bg-slate-950/70 border border-slate-200/80 dark:border-white/10 p-4 space-y-2.5 text-xs font-mono shadow-sm">
+                <div className="flex justify-between items-center">
+                  <span className="text-slate-500 uppercase text-[10px]">Tuition Spectrum:</span>
+                  <span className="font-bold text-navy dark:text-white text-sm">{activeTier.indiaOption.fee}</span>
+                </div>
+                <div className="flex justify-between items-center">
+                  <span className="text-slate-500 uppercase text-[10px]">Mandatory Rural Bond:</span>
+                  <span className="font-bold text-amber-600 dark:text-amber-400">{activeTier.indiaOption.bond}</span>
+                </div>
+                <div className="flex justify-between items-center pt-2 border-t border-slate-200/80 dark:border-slate-800">
+                  <span className="text-slate-500 uppercase text-[10px]">Feasibility:</span>
+                  <span className="font-bold text-emerald-600 dark:text-emerald-400">{activeTier.indiaOption.feasibility}</span>
                 </div>
               </div>
             </div>
 
-            <div className="p-5 pt-0">
+            <div className="pt-4">
               <Link
                 href="/mbbs-in-india"
-                className="w-full inline-flex items-center justify-between rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-primary hover:text-white text-navy dark:text-white font-semibold text-xs py-2.5 px-4 transition-all"
+                className="w-full inline-flex items-center justify-between rounded-full bg-navy dark:bg-slate-800 hover:bg-primary text-white font-bold text-xs py-3 px-5 transition-all shadow-md"
               >
                 <span>Explore Indian Medical Hubs</span>
-                <ArrowRight className="w-3.5 h-3.5" />
+                <ArrowRight className="w-4 h-4" />
               </Link>
             </div>
-          </div>
+          </FrostedCard>
 
           {/* ABROAD ROUTE TELEMETRY */}
-          <div className="rounded-3xl bg-white dark:bg-slate-900/90 border border-slate-200 dark:border-white/10 overflow-hidden shadow-md hover:shadow-xl transition-all flex flex-col justify-between">
-            <div>
-              {/* Photo Banner with Probability Chip */}
-              <div className="relative h-40 w-full bg-slate-900 overflow-hidden">
-                <img
-                  src={activeTier.abroadOption.imageUrl}
-                  alt={activeTier.abroadOption.title}
-                  className="w-full h-full object-cover filter brightness-95"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
-                <div className="absolute top-3 left-3">
-                  <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-black/60 backdrop-blur-md text-teal-400 border border-teal-500/30 text-[10px] font-mono font-bold">
-                    <Plane className="w-3 h-3" />
-                    MBBS Abroad
-                  </span>
-                </div>
-                <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between text-white">
-                  <span className="text-xs font-bold font-mono">
-                    {activeTier.abroadOption.chance}
-                  </span>
-                  <span className="text-[10px] font-mono bg-teal-500/20 text-[#2DD4BF] border border-teal-500/30 px-2 py-0.5 rounded-md font-bold">
-                    NMC GAZETTE OK
-                  </span>
-                </div>
+          <FrostedCard variant="tint-teal" className="p-6 sm:p-7 flex flex-col justify-between">
+            <div className="space-y-4">
+              <div className="flex items-center justify-between">
+                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-teal-500/15 text-[#0D9488] dark:text-[#2DD4BF] border border-teal-500/25 text-xs font-mono font-bold">
+                  <Plane className="w-3.5 h-3.5" />
+                  MBBS Abroad Route
+                </span>
+                <span className="text-[11px] font-mono bg-teal-500/15 text-[#0D9488] dark:text-[#2DD4BF] border border-teal-500/25 px-2.5 py-1 rounded-lg font-bold">
+                  {activeTier.abroadOption.chance}
+                </span>
               </div>
 
-              <div className="p-5 space-y-3">
-                <h3 className="text-lg font-bold text-navy dark:text-white">
+              <div>
+                <h3 className="text-xl font-bold text-navy dark:text-white">
                   {activeTier.abroadOption.title}
                 </h3>
+                <span className="text-xs text-slate-400 font-mono mt-0.5 block">
+                  {activeTier.abroadOption.badge}
+                </span>
+              </div>
 
-                <div className="rounded-xl bg-slate-50 dark:bg-slate-950/70 border border-slate-200/80 dark:border-white/5 p-3 space-y-2 text-xs font-mono">
-                  <div className="flex justify-between items-center">
-                    <span className="text-slate-500 uppercase text-[10px]">Annual Tuition:</span>
-                    <span className="font-bold text-navy dark:text-white text-sm">{activeTier.abroadOption.fee}</span>
-                  </div>
-                  <div className="flex justify-between items-center">
-                    <span className="text-slate-500 uppercase text-[10px]">Flight Duration:</span>
-                    <span className="font-bold text-sky-600 dark:text-sky-400">{activeTier.abroadOption.flight}</span>
-                  </div>
+              <div className="rounded-2xl backdrop-blur-md bg-white/70 dark:bg-slate-950/70 border border-slate-200/80 dark:border-white/10 p-4 space-y-2.5 text-xs font-mono shadow-sm">
+                <div className="flex justify-between items-center">
+                  <span className="text-slate-500 uppercase text-[10px]">Annual Tuition:</span>
+                  <span className="font-bold text-navy dark:text-white text-sm">{activeTier.abroadOption.fee}</span>
+                </div>
+                <div className="flex justify-between items-center">
+                  <span className="text-slate-500 uppercase text-[10px]">Flight Duration:</span>
+                  <span className="font-bold text-sky-600 dark:text-sky-400">{activeTier.abroadOption.flight}</span>
+                </div>
+                <div className="flex justify-between items-center pt-2 border-t border-slate-200/80 dark:border-slate-800">
+                  <span className="text-slate-500 uppercase text-[10px]">Feasibility:</span>
+                  <span className="font-bold text-teal-600 dark:text-teal-400">{activeTier.abroadOption.feasibility}</span>
                 </div>
               </div>
             </div>
 
-            <div className="p-5 pt-0">
+            <div className="pt-4">
               <Link
                 href="/mbbs-abroad"
-                className="w-full inline-flex items-center justify-between rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-[#1BA9B5] hover:text-white text-navy dark:text-white font-semibold text-xs py-2.5 px-4 transition-all"
+                className="w-full inline-flex items-center justify-between rounded-full bg-navy dark:bg-slate-800 hover:bg-[#1BA9B5] text-white font-bold text-xs py-3 px-5 transition-all shadow-md"
               >
                 <span>Explore Abroad Medical Hubs</span>
-                <ArrowRight className="w-3.5 h-3.5" />
+                <ArrowRight className="w-4 h-4" />
               </Link>
             </div>
-          </div>
+          </FrostedCard>
         </div>
       </div>
     </section>

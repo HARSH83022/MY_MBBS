@@ -9,6 +9,7 @@ import {
   ShieldCheck,
   FileText,
 } from 'lucide-react';
+import FrostedCard from '@/components/ui/FrostedCard';
 
 interface LedgerItem {
   id: string;
@@ -63,25 +64,26 @@ export default function TransparencyLedger() {
       : LEDGER_ITEMS.filter((item) => item.category === filter);
 
   return (
-    <section className="py-14 sm:py-20 bg-transparent dark:bg-transparent text-navy dark:text-white transition-colors duration-300 relative border-t border-slate-200/40 dark:border-white/5">
+    <section className="py-14 sm:py-20 bg-transparent text-navy dark:text-white transition-colors duration-300 relative border-t border-slate-200/40 dark:border-white/5">
       <div className="container mx-auto px-4 sm:px-6 relative z-10">
-        {/* Section Header */}
-        <div className="max-w-3xl mb-8 sm:mb-10 space-y-2">
-          <div className="inline-flex items-center gap-2 rounded-full bg-slate-100 dark:bg-slate-900 px-3.5 py-1 text-xs font-mono font-bold uppercase tracking-wider text-primary border border-slate-200 dark:border-white/10 shadow-soft-sm">
-            <span>[ // 03 · THE TRANSPARENCY LEDGER ]</span>
+        {/* ASYMMETRICAL EDITORIAL SECTION HEADER (Tempo Reference Style) */}
+        <div className="max-w-6xl mx-auto mb-10 sm:mb-12">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-end">
+            <div className="lg:col-span-7 space-y-2">
+              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-navy dark:text-white leading-[1.12]">
+                Broker pitch vs. what the law says.
+              </h2>
+            </div>
+            <div className="lg:col-span-5 space-y-3">
+              <p className="text-sm sm:text-base text-slate-600 dark:text-slate-300 font-medium leading-relaxed">
+                Before signing any admission contract or paying fees, cross-check against official statutory gazettes and court orders.
+              </p>
+            </div>
           </div>
-
-          <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-navy dark:text-white leading-tight">
-            Broker pitch vs. what the law says.
-          </h2>
-
-          <p className="text-sm sm:text-base text-navy-muted dark:text-slate-300 font-normal">
-            Before signing any admission contract or paying fees, cross-check against official statutory gazettes.
-          </p>
         </div>
 
-        {/* Filter Pills */}
-        <div className="flex flex-wrap gap-2 mb-6">
+        {/* Tactile Frosted Filter Pills */}
+        <div className="max-w-6xl mx-auto flex flex-wrap gap-2 mb-8">
           {[
             { id: 'all', label: 'All 4 Legal Audits' },
             { id: 'eligibility', label: 'NEET Qualification' },
@@ -93,10 +95,10 @@ export default function TransparencyLedger() {
               key={tab.id}
               type="button"
               onClick={() => setFilter(tab.id)}
-              className={`px-3 py-1.5 rounded-xl text-xs font-mono font-semibold transition-all ${
+              className={`px-3.5 py-1.5 rounded-full text-xs font-mono font-semibold backdrop-blur-2xl transition-all ${
                 filter === tab.id
-                  ? 'bg-primary text-white shadow-sm'
-                  : 'bg-slate-100 dark:bg-slate-900 text-slate-600 dark:text-slate-400 border border-slate-200 dark:border-white/10 hover:text-navy dark:hover:text-white'
+                  ? 'bg-primary text-white shadow-md shadow-primary/20 scale-[1.02]'
+                  : 'bg-white/70 dark:bg-slate-900/70 text-slate-700 dark:text-slate-300 border border-white/80 dark:border-white/10 hover:bg-white dark:hover:bg-slate-800'
               }`}
             >
               {tab.label}
@@ -104,29 +106,30 @@ export default function TransparencyLedger() {
           ))}
         </div>
 
-        {/* Comparison Cards (Visual Mythbuster Style) */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
+        {/* Comparison Cards in Master Bento Grid */}
+        <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">
           {filteredItems.map((item, idx) => (
-            <div
+            <FrostedCard
               key={item.id}
-              className="rounded-3xl bg-slate-50 dark:bg-slate-900/70 border border-slate-200/90 dark:border-white/10 p-5 shadow-sm hover:shadow-md transition-all flex flex-col justify-between"
+              variant="default"
+              className="p-6 sm:p-7 flex flex-col justify-between hover:scale-[1.01] transition-transform duration-200"
             >
-              <div className="space-y-3">
-                <div className="flex items-center justify-between pb-2 border-b border-slate-200/60 dark:border-white/10">
-                  <span className="font-bold text-sm text-navy dark:text-white flex items-center gap-2">
-                    <span className="h-5 w-5 rounded-full bg-primary/10 text-primary flex items-center justify-center font-mono text-[10px]">
+              <div className="space-y-4">
+                <div className="flex items-center justify-between pb-3 border-b border-slate-200/60 dark:border-white/10">
+                  <span className="font-bold text-sm sm:text-base text-navy dark:text-white flex items-center gap-2">
+                    <span className="h-6 w-6 rounded-full bg-primary/15 text-primary flex items-center justify-center font-mono text-xs font-bold">
                       0{idx + 1}
                     </span>
                     {item.topic}
                   </span>
-                  <span className="text-[10px] font-mono text-slate-500 dark:text-slate-400 bg-white dark:bg-slate-800 px-2.5 py-0.5 rounded-full border border-slate-200/80 dark:border-white/10">
+                  <span className="text-[10px] font-mono text-slate-500 dark:text-slate-400 bg-white/80 dark:bg-slate-800/80 px-2.5 py-1 rounded-full border border-slate-200/80 dark:border-white/10">
                     {item.citation}
                   </span>
                 </div>
 
                 {/* Struck-through Myth */}
-                <div className="rounded-xl bg-rose-50/80 dark:bg-rose-950/20 border border-rose-200/80 dark:border-rose-900/40 p-3 space-y-1">
-                  <div className="flex items-center gap-1.5 text-rose-700 dark:text-rose-400 font-bold uppercase font-mono text-[10px]">
+                <div className="rounded-2xl bg-rose-500/10 dark:bg-rose-950/20 border border-rose-500/20 p-3.5 space-y-1">
+                  <div className="flex items-center gap-1.5 text-rose-600 dark:text-rose-400 font-bold uppercase font-mono text-[10px]">
                     <XCircle className="w-3.5 h-3.5 shrink-0" />
                     Commercial Broker Claim (Myth)
                   </div>
@@ -136,17 +139,25 @@ export default function TransparencyLedger() {
                 </div>
 
                 {/* Statutory Fact */}
-                <div className="rounded-xl bg-emerald-50/80 dark:bg-emerald-950/20 border border-emerald-200/80 dark:border-emerald-900/40 p-3 space-y-1">
-                  <div className="flex items-center gap-1.5 text-emerald-700 dark:text-emerald-400 font-bold uppercase font-mono text-[10px]">
+                <div className="rounded-2xl bg-emerald-500/10 dark:bg-emerald-950/20 border border-emerald-500/20 p-3.5 space-y-1">
+                  <div className="flex items-center gap-1.5 text-emerald-600 dark:text-emerald-400 font-bold uppercase font-mono text-[10px]">
                     <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />
                     Official Law & Gazette Reality
                   </div>
-                  <p className="text-slate-800 dark:text-slate-200 text-xs font-medium leading-relaxed">
+                  <p className="text-slate-900 dark:text-slate-100 text-xs font-medium leading-relaxed">
                     {item.reality}
                   </p>
                 </div>
               </div>
-            </div>
+
+              <div className="pt-4 mt-4 border-t border-slate-200/50 dark:border-white/5 flex items-center justify-between text-[10px] font-mono text-slate-400">
+                <span>STATUTORY COMPLIANCE</span>
+                <span className="text-emerald-600 dark:text-emerald-400 font-bold flex items-center gap-1">
+                  <ShieldCheck className="w-3.5 h-3.5" />
+                  MANDATORY AUDIT
+                </span>
+              </div>
+            </FrostedCard>
           ))}
         </div>
       </div>

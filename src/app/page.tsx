@@ -4,7 +4,6 @@ import React, { useState, useEffect } from 'react';
 import dynamic from 'next/dynamic';
 import { useTheme } from '@/components/theme/ThemeContext';
 import BrandHero from '@/components/home/BrandHero';
-import VisualCampusExplorer from '@/components/home/VisualCampusExplorer';
 import TrustTelemetryConsole from '@/components/home/TrustTelemetryConsole';
 import BrandDnaBento from '@/components/home/BrandDnaBento';
 import PathwayCompass from '@/components/home/PathwayCompass';
@@ -106,10 +105,7 @@ export default function HomePage() {
         {/* 1. Brand Master Hero with Topographic Corridor Simulators */}
         <BrandHero />
 
-        {/* 2. Visual Campus & Clinical Infrastructure Gallery */}
-        <VisualCampusExplorer />
-
-        {/* 3. Institutional Trust & VIP Advisory Telemetry */}
+        {/* 2. Institutional Trust & VIP Advisory Telemetry */}
         <TrustTelemetryConsole />
 
         {/* 4. Four-Color Brand DNA Bento with Fee Invoices & Bed Meters */}
