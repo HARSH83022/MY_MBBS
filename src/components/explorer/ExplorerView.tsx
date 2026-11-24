@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useEffect } from 'react';
 import { College, IndiaCollege, AbroadCollege } from '@/lib/types';
 import { useShortlist } from '@/components/explorer/ShortlistContext';
 import { formatInrCurrency, formatOriginalCurrency, formatDateString } from '@/lib/formatters';
@@ -22,16 +22,24 @@ import {
 interface ExplorerViewProps {
   kind: 'india' | 'abroad';
   colleges: College[];
+  initialLocation?: string;
+  id?: string;
 }
 
-export default function ExplorerView({ kind, colleges }: ExplorerViewProps) {
+export default function ExplorerView({ kind, colleges, initialLocation, id }: ExplorerViewProps) {
   const { shortlist, addToShortlist, removeFromShortlist, isInShortlist, maxLimit } = useShortlist();
 
   const [searchTerm, setSearchTerm] = useState('');
-  const [selectedLocation, setSelectedLocation] = useState<string>('all');
+  const [selectedLocation, setSelectedLocation] = useState<string>(initialLocation || 'all');
   const [selectedType, setSelectedType] = useState<string>('all');
   const [maxBudget, setMaxBudget] = useState<number>(10000000); // 1 Cr max default
   const [sourceModalCollege, setSourceModalCollege] = useState<College | null>(null);
+
+  useEffect(() => {
+    if (initialLocation) {
+      setSelectedLocation(initialLocation);
+    }
+  }, [initialLocation]);
 
   const locations = useMemo(() => {
     if (kind === 'india') {
@@ -92,7 +100,7 @@ export default function ExplorerView({ kind, colleges }: ExplorerViewProps) {
   };
 
   return (
-    <div className="py-10 bg-tint-subtle/40 min-h-screen">
+    <div id={id || 'colleges-explorer'} className="py-10 bg-tint-subtle/40 min-h-screen">
       <div className="container mx-auto">
         {/* Page Header */}
         <div className="max-w-4xl space-y-3 mb-8">
