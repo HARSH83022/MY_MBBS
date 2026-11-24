@@ -80,7 +80,7 @@ export default function FreeConsultationPage() {
   return (
     <div className="bg-ground text-navy min-h-screen">
       {/* Top Breadcrumb & Trust Banner */}
-      <section className="border-b border-hairline bg-tint-subtle/60 py-3 dark:bg-[#081226]/60">
+      <section className="border-b border-hairline bg-tint-subtle/60 py-2 dark:bg-[#081226]/60">
         <div className="container mx-auto px-4 sm:px-6 flex flex-wrap items-center justify-between gap-2 text-xs">
           <div className="flex items-center gap-2 text-navy-muted dark:text-blue-200">
             <Link href="/" className="hover:text-primary transition-colors">Home</Link>
@@ -102,52 +102,52 @@ export default function FreeConsultationPage() {
       </section>
 
       {/* Hero Section with The Central Strategy Card */}
-      <section id="booking-form" className="relative overflow-hidden py-12 lg:py-16 bg-[radial-gradient(circle_at_top,#F1F5FF_0%,#FFFFFF_50%,#EAF9F8_100%)] dark:bg-[radial-gradient(circle_at_top,#111C32_0%,#0B1120_60%,#16243B_100%)]">
+      <section id="booking-form" className="relative overflow-hidden py-5 lg:py-8 bg-[radial-gradient(circle_at_top,#F1F5FF_0%,#FFFFFF_50%,#EAF9F8_100%)] dark:bg-[radial-gradient(circle_at_top,#111C32_0%,#0B1120_60%,#16243B_100%)]">
         <div className="container mx-auto px-4 sm:px-6">
           {/* Header Title */}
-          <div className="max-w-3xl mx-auto text-center space-y-3 mb-10">
-            <div className="inline-flex items-center gap-2 rounded-full border border-primary/15 bg-white/90 dark:bg-[#070e22]/90 px-4 py-1.5 text-xs font-semibold text-primary shadow-soft-sm backdrop-blur-md">
-              <span className="flex h-2 w-2 rounded-full bg-primary animate-pulse" />
+          <div className="max-w-3xl mx-auto text-center space-y-2 mb-4 sm:mb-5">
+            <div className="inline-flex items-center gap-1.5 rounded-full border border-primary/15 bg-white/90 dark:bg-[#070e22]/90 px-3.5 py-1 text-xs font-semibold text-primary shadow-soft-sm backdrop-blur-md">
+              <span className="flex h-1.5 w-1.5 rounded-full bg-primary animate-pulse" />
               <span>Official MMG 1:1 Advisory Desk</span>
             </div>
             <h1 className="serif-display text-hero font-normal tracking-tight text-navy dark:text-white">
               Plan your MBBS journey{' '}
               <span className="serif-italic text-primary">with certainty.</span>
             </h1>
-            <p className="text-base sm:text-lg text-navy-muted dark:text-blue-100/80 leading-relaxed max-w-2xl mx-auto font-normal">
+            <p className="text-xs sm:text-sm text-navy-muted dark:text-blue-100/80 leading-relaxed max-w-2xl mx-auto font-normal">
               Get an evidence-based roadmap analyzing state merit quotas, realistic budget brackets, and NMC-verified foreign universities with a senior advisor.
             </p>
           </div>
 
           {/* The Exact Strategic Card (From the Specimen Image) */}
-          <div className="relative mx-auto grid max-w-5xl overflow-hidden rounded-[32px] border border-hairline bg-white shadow-soft-xl lg:grid-cols-[0.82fr_1.18fr] dark:bg-[#070f24]">
+          <div className="relative mx-auto grid max-w-5xl overflow-hidden rounded-[24px] border border-hairline bg-white shadow-soft-xl lg:grid-cols-[0.85fr_1.15fr] dark:bg-[#070f24]">
             {/* Left Column: Prestigious Navy Card with Curved Motif */}
-            <aside className="relative min-h-[300px] overflow-hidden bg-[linear-gradient(145deg,#172B5C_0%,#263F96_70%,#087E87_145%)] p-8 text-white sm:p-10 flex flex-col justify-between">
+            <aside className="relative min-h-[260px] overflow-hidden bg-[linear-gradient(145deg,#172B5C_0%,#263F96_70%,#087E87_145%)] p-6 sm:p-7 text-white flex flex-col justify-between">
               {/* Circular Motif Rings */}
               <div className="absolute -right-16 -top-16 h-48 w-48 rounded-full border-[28px] border-white/10 pointer-events-none" />
               <div className="absolute right-6 top-24 h-28 w-28 rounded-full border-[14px] border-white/5 pointer-events-none" />
 
-              <div className="relative z-10 space-y-4">
-                <span className="inline-flex rounded-full border border-white/20 bg-white/10 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-blue-100">
+              <div className="relative z-10 space-y-2.5">
+                <span className="inline-flex rounded-full border border-white/20 bg-white/10 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-blue-100">
                   Early Planning
                 </span>
-                <h2 className="serif-display text-3xl sm:text-4xl leading-tight text-white font-normal">
+                <h2 className="serif-display text-2xl sm:text-3xl leading-snug text-white font-normal">
                   Build your plan <span className="serif-italic text-[#CFF6F4]">before</span> the pressure begins.
                 </h2>
-                <p className="text-sm leading-relaxed text-blue-100/85 font-normal">
+                <p className="text-xs sm:text-sm leading-relaxed text-blue-100/85 font-normal">
                   No rank or marks required. Understand your route, budget and eligibility with a one-to-one call.
                 </p>
 
-                <div className="pt-4 space-y-3.5 text-xs text-white/90">
-                  <div className="flex items-center gap-2.5">
+                <div className="pt-2 space-y-2.5 text-xs text-white/90">
+                  <div className="flex items-center gap-2">
                     <ShieldCheck className="h-4 w-4 text-[#86E1DC] shrink-0" />
                     <span>Confidential counselling (1:1 dedicated desk)</span>
                   </div>
-                  <div className="flex items-center gap-2.5">
+                  <div className="flex items-center gap-2">
                     <CheckCircle2 className="h-4 w-4 text-[#86E1DC] shrink-0" />
                     <span>India and abroad pathways compared objectively</span>
                   </div>
-                  <div className="flex items-center gap-2.5">
+                  <div className="flex items-center gap-2">
                     <Lock className="h-4 w-4 text-[#86E1DC] shrink-0" />
                     <span>Strictly zero third-party lead selling</span>
                   </div>
@@ -155,8 +155,8 @@ export default function FreeConsultationPage() {
               </div>
 
               {/* Bottom Advisor Signature Note */}
-              <div className="relative z-10 pt-8 mt-8 border-t border-white/15 flex items-center gap-3 text-xs text-blue-100/75">
-                <div className="flex h-8 w-8 items-center justify-center rounded-full bg-white/15 text-white font-semibold">
+              <div className="relative z-10 pt-4 mt-4 border-t border-white/15 flex items-center gap-2.5 text-[11px] text-blue-100/75">
+                <div className="flex h-7 w-7 items-center justify-center rounded-full bg-white/15 text-white font-semibold text-[10px]">
                   MMG
                 </div>
                 <span>Audited directly against official Gazette notifications & DME notices.</span>
@@ -164,11 +164,11 @@ export default function FreeConsultationPage() {
             </aside>
 
             {/* Right Column: Interactive Consultation Form */}
-            <div className="p-7 sm:p-10 flex flex-col justify-between">
+            <div className="p-5 sm:p-7 flex flex-col justify-between">
               <div>
-                <div className="mb-6 space-y-1.5">
+                <div className="mb-3.5 space-y-1">
                   <span className="text-xs font-bold uppercase tracking-wider text-primary">Pre-NEET Strategy</span>
-                  <h3 className="serif-display text-section-title text-navy font-normal">
+                  <h3 className="serif-display text-xl sm:text-2xl text-navy font-normal">
                     Plan the next step with clarity.
                   </h3>
                   <p className="text-xs sm:text-sm text-navy-muted leading-relaxed font-normal">
@@ -177,20 +177,20 @@ export default function FreeConsultationPage() {
                 </div>
 
                 {submitted ? (
-                  <div className="rounded-3xl border border-emerald-200 bg-emerald-50/90 dark:bg-emerald-950/30 p-8 text-center space-y-4 animate-in fade-in zoom-in-95 duration-300">
-                    <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-emerald-600 text-white shadow-soft-md">
-                      <CheckCircle2 className="h-7 w-7" />
+                  <div className="rounded-2xl border border-emerald-200 bg-emerald-50/90 dark:bg-emerald-950/30 p-6 text-center space-y-3 animate-in fade-in zoom-in-95 duration-300">
+                    <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-emerald-600 text-white shadow-soft-md">
+                      <CheckCircle2 className="h-6 w-6" />
                     </div>
                     <div>
-                      <h4 className="serif-display text-2xl font-normal text-navy dark:text-white">
+                      <h4 className="serif-display text-xl font-normal text-navy dark:text-white">
                         Strategy Session Reserved!
                       </h4>
-                      <p className="mx-auto mt-2 max-w-md text-xs sm:text-sm text-navy-muted dark:text-slate-300 leading-relaxed font-normal">
+                      <p className="mx-auto mt-1.5 max-w-md text-xs text-navy-muted dark:text-slate-300 leading-relaxed font-normal">
                         Thank you, <strong className="text-navy dark:text-white">{name || 'Aspirant/Parent'}</strong>. Our senior MBBS counsellor has received your details and will connect via WhatsApp at <strong className="text-navy dark:text-white">{phone}</strong> to schedule your 1:1 session for NEET {targetYear}.
                       </p>
                     </div>
 
-                    <div className="rounded-2xl bg-white/80 dark:bg-[#070e22]/90 border border-emerald-200/60 p-4 text-xs text-navy dark:text-slate-200 text-left space-y-1.5">
+                    <div className="rounded-xl bg-white/80 dark:bg-[#070e22]/90 border border-emerald-200/60 p-3 text-xs text-navy dark:text-slate-200 text-left space-y-1">
                       <div className="font-semibold text-emerald-800 dark:text-emerald-400">Next Steps:</div>
                       <div className="flex items-center gap-2">✓ Background research initiated for your profile</div>
                       <div className="flex items-center gap-2">✓ WhatsApp invitation link sent within 4–24 hours</div>
@@ -198,21 +198,21 @@ export default function FreeConsultationPage() {
 
                     <button
                       onClick={() => setSubmitted(false)}
-                      className="text-xs font-semibold text-primary dark:text-blue-400 hover:underline inline-block pt-2"
+                      className="text-xs font-semibold text-primary dark:text-blue-400 hover:underline inline-block pt-1"
                     >
                       Submit another inquiry
                     </button>
                   </div>
                 ) : (
-                  <form onSubmit={handleSubmit} className="space-y-5">
+                  <form onSubmit={handleSubmit} className="space-y-3">
                     {/* Stage Selector */}
-                    <fieldset className="space-y-2">
+                    <fieldset className="space-y-1.5">
                       <legend className="text-xs font-semibold text-navy dark:text-slate-200">Current stage</legend>
-                      <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                      <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
                         {['Class 11 Student / Parent', 'Class 12 Appearing', 'NEET Dropper / Repeater'].map((option) => (
                           <label
                             key={option}
-                            className={`flex cursor-pointer items-center gap-2.5 rounded-2xl border p-3 text-xs font-medium transition-all ${
+                            className={`flex cursor-pointer items-center gap-2 rounded-xl border p-2 sm:p-2.5 text-xs font-medium transition-all ${
                               stage === option
                                 ? 'border-primary bg-primary/5 font-semibold text-primary dark:border-blue-500 dark:bg-blue-500/10 dark:text-blue-200 shadow-soft-sm'
                                 : 'border-hairline bg-ground text-navy hover:bg-tint-subtle dark:border-blue-900/40 dark:bg-[#040817] dark:text-slate-300'
@@ -223,7 +223,7 @@ export default function FreeConsultationPage() {
                               name="stage"
                               checked={stage === option}
                               onChange={() => setStage(option)}
-                              className="h-4 w-4 text-primary focus:ring-primary"
+                              className="h-3.5 w-3.5 text-primary focus:ring-primary"
                             />
                             <span>{option}</span>
                           </label>
@@ -232,8 +232,8 @@ export default function FreeConsultationPage() {
                     </fieldset>
 
                     {/* Target Year, Name, WhatsApp */}
-                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
-                      <div className="space-y-1.5">
+                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                      <div className="space-y-1">
                         <label className="text-xs font-semibold text-navy dark:text-slate-200" htmlFor="target-year">
                           Target NEET year
                         </label>
@@ -241,7 +241,7 @@ export default function FreeConsultationPage() {
                           id="target-year"
                           value={targetYear}
                           onChange={(e) => setTargetYear(e.target.value)}
-                          className="w-full rounded-2xl border border-hairline bg-tint-subtle/80 dark:bg-[#0c1836] dark:border-blue-900/60 px-3.5 py-3 text-xs text-navy dark:text-white focus:border-primary focus:bg-white focus:outline-none transition-all"
+                          className="w-full rounded-xl border border-hairline bg-tint-subtle/80 dark:bg-[#0c1836] dark:border-blue-900/60 px-3 py-2 text-xs text-navy dark:text-white focus:border-primary focus:bg-white focus:outline-none transition-all"
                         >
                           <option value="2026">NEET UG 2026</option>
                           <option value="2027">NEET UG 2027</option>
@@ -249,7 +249,7 @@ export default function FreeConsultationPage() {
                         </select>
                       </div>
 
-                      <div className="space-y-1.5">
+                      <div className="space-y-1">
                         <label className="text-xs font-semibold text-navy dark:text-slate-200" htmlFor="guidance-name">
                           Parent or student name
                         </label>
@@ -260,11 +260,11 @@ export default function FreeConsultationPage() {
                           value={name}
                           onChange={(e) => setName(e.target.value)}
                           placeholder="Full name"
-                          className="w-full rounded-2xl border border-hairline bg-tint-subtle/80 dark:bg-[#0c1836] dark:border-blue-900/60 px-3.5 py-3 text-xs text-navy dark:text-white focus:border-primary focus:bg-white focus:outline-none transition-all"
+                          className="w-full rounded-xl border border-hairline bg-tint-subtle/80 dark:bg-[#0c1836] dark:border-blue-900/60 px-3 py-2 text-xs text-navy dark:text-white focus:border-primary focus:bg-white focus:outline-none transition-all"
                         />
                       </div>
 
-                      <div className="space-y-1.5">
+                      <div className="space-y-1">
                         <label className="text-xs font-semibold text-navy dark:text-slate-200" htmlFor="guidance-phone">
                           WhatsApp number
                         </label>
@@ -276,13 +276,13 @@ export default function FreeConsultationPage() {
                           value={phone}
                           onChange={(e) => setPhone(e.target.value)}
                           placeholder="10-digit mobile number"
-                          className="w-full rounded-2xl border border-hairline bg-tint-subtle/80 dark:bg-[#0c1836] dark:border-blue-900/60 px-3.5 py-3 text-xs text-navy dark:text-white focus:border-primary focus:bg-white focus:outline-none transition-all"
+                          className="w-full rounded-xl border border-hairline bg-tint-subtle/80 dark:bg-[#0c1836] dark:border-blue-900/60 px-3 py-2 text-xs text-navy dark:text-white focus:border-primary focus:bg-white focus:outline-none transition-all"
                         />
                       </div>
                     </div>
 
                     {/* Primary Focus Route Selection */}
-                    <div className="space-y-1.5">
+                    <div className="space-y-1">
                       <label className="text-xs font-semibold text-navy dark:text-slate-200">
                         Primary Guidance Focus
                       </label>
@@ -292,7 +292,7 @@ export default function FreeConsultationPage() {
                             type="button"
                             key={opt}
                             onClick={() => setPrimaryInterest(opt)}
-                            className={`px-3 py-2 rounded-xl text-[11px] font-medium border text-left transition-all ${
+                            className={`px-2.5 py-1.5 rounded-xl text-[11px] font-medium border text-left transition-all ${
                               primaryInterest === opt
                                 ? 'border-primary bg-primary/10 text-primary dark:text-blue-300 font-semibold'
                                 : 'border-hairline text-navy-muted dark:text-slate-400 hover:bg-tint-subtle'
@@ -305,16 +305,16 @@ export default function FreeConsultationPage() {
                     </div>
 
                     {/* Bottom Action Row */}
-                    <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-2 border-t border-hairline dark:border-blue-900/40">
-                      <div className="flex items-center gap-2 text-xs text-navy-muted dark:text-slate-400">
-                        <Lock className="h-4 w-4 shrink-0 text-emerald-600 dark:text-emerald-400" />
+                    <div className="flex flex-col sm:flex-row items-center justify-between gap-3 pt-2 border-t border-hairline dark:border-blue-900/40">
+                      <div className="flex items-center gap-1.5 text-xs text-navy-muted dark:text-slate-400">
+                        <Lock className="h-3.5 w-3.5 shrink-0 text-emerald-600 dark:text-emerald-400" />
                         <span>Private enquiry. No guaranteed admission or score claims.</span>
                       </div>
                       <button
                         type="submit"
-                        className="btn-signal flex w-full sm:w-auto items-center justify-center gap-2 rounded-2xl px-8 py-3.5 text-sm font-bold shadow-soft-md hover:shadow-signal-glow transition-all active:scale-95"
+                        className="btn-signal flex w-full sm:w-auto items-center justify-center gap-2 rounded-xl px-6 py-2.5 text-xs sm:text-sm font-bold shadow-soft-md hover:shadow-signal-glow transition-all active:scale-95"
                       >
-                        <Send className="h-4 w-4 text-white" />
+                        <Send className="h-3.5 w-3.5 text-white" />
                         <span>Book Strategy Call</span>
                       </button>
                     </div>
@@ -327,14 +327,14 @@ export default function FreeConsultationPage() {
       </section>
 
       {/* Section 2: What We Dissect in Your 30-Minute Consultation (Detailed breakdown as user scrolls) */}
-      <section className="py-16 sm:py-20 border-t border-hairline bg-white dark:bg-[#070e22]">
+      <section className="py-12 sm:py-14 border-t border-hairline bg-white dark:bg-[#070e22]">
         <div className="container mx-auto px-4 sm:px-6">
-          <div className="max-w-3xl mx-auto text-center space-y-3 mb-12">
+          <div className="max-w-3xl mx-auto text-center space-y-2.5 mb-8 sm:mb-10">
             <span className="text-xs font-bold uppercase tracking-wider text-primary">In-Depth Dissection</span>
             <h2 className="serif-display text-section-title font-normal text-navy dark:text-white">
               What we cover during your session.
             </h2>
-            <p className="text-sm sm:text-base text-navy-muted dark:text-slate-300 leading-relaxed font-normal">
+            <p className="text-xs sm:text-sm text-navy-muted dark:text-slate-300 leading-relaxed font-normal">
               Unlike generic sales pitches, our advisory desk walks you through audited administrative facts, official gazette notifications, and line-item budget sheets.
             </p>
           </div>
@@ -408,14 +408,14 @@ export default function FreeConsultationPage() {
       </section>
 
       {/* Section 3: The 4-Step Consultation Journey (Visual Protocol) */}
-      <section className="py-16 sm:py-20 border-t border-hairline bg-tint-subtle/40 dark:bg-[#040817]">
+      <section className="py-12 sm:py-14 border-t border-hairline bg-tint-subtle/40 dark:bg-[#040817]">
         <div className="container mx-auto px-4 sm:px-6">
-          <div className="max-w-3xl mx-auto text-center space-y-3 mb-14">
+          <div className="max-w-3xl mx-auto text-center space-y-2.5 mb-8 sm:mb-10">
             <span className="text-xs font-bold uppercase tracking-wider text-primary">Clear Protocol</span>
             <h2 className="serif-display text-section-title font-normal text-navy dark:text-white">
               How your strategy session unfolds.
             </h2>
-            <p className="text-sm sm:text-base text-navy-muted dark:text-slate-300 leading-relaxed font-normal">
+            <p className="text-xs sm:text-sm text-navy-muted dark:text-slate-300 leading-relaxed font-normal">
               We respect your time. Here is the structured process from submission to your personalized action blueprint.
             </p>
           </div>
@@ -474,14 +474,14 @@ export default function FreeConsultationPage() {
       </section>
 
       {/* Section 4: Commercial Agents vs. My MBBS Guide (Building Deep Trust) */}
-      <section className="py-16 sm:py-20 border-t border-hairline bg-white dark:bg-[#070e22]">
+      <section className="py-12 sm:py-14 border-t border-hairline bg-white dark:bg-[#070e22]">
         <div className="container mx-auto px-4 sm:px-6">
-          <div className="max-w-3xl mx-auto text-center space-y-3 mb-12">
+          <div className="max-w-3xl mx-auto text-center space-y-2.5 mb-8 sm:mb-10">
             <span className="text-xs font-bold uppercase tracking-wider text-primary">The Non-Broker Standard</span>
             <h2 className="serif-display text-section-title font-normal text-navy dark:text-white">
               Why Indian families choose MMG over commercial agents.
             </h2>
-            <p className="text-sm text-navy-muted dark:text-slate-300 leading-relaxed font-normal">
+            <p className="text-xs sm:text-sm text-navy-muted dark:text-slate-300 leading-relaxed font-normal">
               Compare our evidence-based advisory against traditional admission broker practices.
             </p>
           </div>
@@ -544,14 +544,14 @@ export default function FreeConsultationPage() {
       </section>
 
       {/* Section 5: Real Guidance Scenarios (Who This Call Is For) */}
-      <section className="py-16 sm:py-20 border-t border-hairline bg-tint-subtle/50 dark:bg-[#040817]">
+      <section className="py-12 sm:py-14 border-t border-hairline bg-tint-subtle/50 dark:bg-[#040817]">
         <div className="container mx-auto px-4 sm:px-6">
-          <div className="max-w-3xl mx-auto text-center space-y-3 mb-12">
+          <div className="max-w-3xl mx-auto text-center space-y-2.5 mb-8 sm:mb-10">
             <span className="text-xs font-bold uppercase tracking-wider text-primary">Strategic Scenarios</span>
             <h2 className="serif-display text-section-title font-normal text-navy dark:text-white">
               Common dilemmas we resolve every day.
             </h2>
-            <p className="text-sm text-navy-muted dark:text-slate-300 leading-relaxed font-normal">
+            <p className="text-xs sm:text-sm text-navy-muted dark:text-slate-300 leading-relaxed font-normal">
               No two NEET journeys are alike. We build realistic roadmaps for your specific academic situation.
             </p>
           </div>
@@ -597,14 +597,14 @@ export default function FreeConsultationPage() {
       </section>
 
       {/* Section 6: Interactive FAQs Accordion */}
-      <section className="py-16 sm:py-20 border-t border-hairline bg-white dark:bg-[#070e22]">
+      <section className="py-12 sm:py-14 border-t border-hairline bg-white dark:bg-[#070e22]">
         <div className="container mx-auto px-4 sm:px-6 max-w-4xl">
-          <div className="text-center space-y-3 mb-12">
+          <div className="text-center space-y-2.5 mb-8 sm:mb-10">
             <span className="text-xs font-bold uppercase tracking-wider text-primary">Family FAQs</span>
             <h2 className="serif-display text-section-title font-normal text-navy dark:text-white">
               Frequently asked questions about the consultation.
             </h2>
-            <p className="text-sm text-navy-muted dark:text-slate-300 leading-relaxed font-normal">
+            <p className="text-xs sm:text-sm text-navy-muted dark:text-slate-300 leading-relaxed font-normal">
               Clear answers to help you feel completely comfortable booking your session.
             </p>
           </div>

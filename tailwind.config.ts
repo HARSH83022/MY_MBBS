@@ -10,9 +10,9 @@ const config: Config = {
   theme: {
     container: {
       center: true,
-      padding: '1.5rem',
+      padding: '1.25rem',
       screens: {
-        '2xl': '1320px',
+        '2xl': '1200px',
       },
     },
     extend: {
@@ -73,13 +73,13 @@ const config: Config = {
         extrabold: '650',
       },
       fontSize: {
-        hero: ['clamp(2.5rem, 5.5vw, 4.5rem)', { lineHeight: '1.08', letterSpacing: '-0.025em' }],
-        'page-title': ['clamp(2rem, 4vw, 3.25rem)', { lineHeight: '1.1', letterSpacing: '-0.025em' }],
-        'section-title': ['clamp(1.875rem, 3.5vw, 3rem)', { lineHeight: '1.12', letterSpacing: '-0.02em' }],
-        'card-title': ['clamp(1.25rem, 2vw, 1.75rem)', { lineHeight: '1.2' }],
-        body: ['1rem', { lineHeight: '1.65' }],
-        'body-sm': ['0.875rem', { lineHeight: '1.55' }],
-        caption: ['0.75rem', { lineHeight: '1.45' }],
+        hero: ['clamp(2.35rem, 4.4vw, 3.85rem)', { lineHeight: '1.1', letterSpacing: '-0.025em' }],
+        'page-title': ['clamp(1.75rem, 3vw, 2.6rem)', { lineHeight: '1.14', letterSpacing: '-0.02em' }],
+        'section-title': ['clamp(1.4rem, 2.3vw, 2.1rem)', { lineHeight: '1.18', letterSpacing: '-0.02em' }],
+        'card-title': ['clamp(1.1rem, 1.5vw, 1.35rem)', { lineHeight: '1.25' }],
+        body: ['0.95rem', { lineHeight: '1.6' }],
+        'body-sm': ['0.85rem', { lineHeight: '1.5' }],
+        caption: ['0.75rem', { lineHeight: '1.4' }],
       },
       boxShadow: {
         'soft-sm': '0 2px 8px -2px rgba(11, 31, 77, 0.05)',

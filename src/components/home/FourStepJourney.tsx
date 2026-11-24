@@ -32,10 +32,10 @@ export default function FourStepJourney() {
   ];
 
   return (
-    <section className="relative overflow-hidden py-20 bg-tint-subtle/45 dark:bg-[#050D1A]">
+    <section className="relative overflow-hidden py-12 sm:py-14 bg-tint-subtle/45 dark:bg-[#050D1A]">
       <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-primary/20 to-transparent" />
       <div className="container mx-auto px-4 sm:px-6">
-        <div className="mx-auto mb-12 max-w-3xl text-center space-y-4">
+        <div className="mx-auto mb-8 sm:mb-10 max-w-3xl text-center space-y-3">
           <div className="inline-flex items-center gap-2 rounded-full border border-primary/15 bg-white/70 px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-[0.18em] text-primary shadow-soft-sm dark:bg-[#0B1B32]">
             <Route className="h-3.5 w-3.5" aria-hidden="true" />
             <span>Methodical Framework</span>

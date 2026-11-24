@@ -53,11 +53,11 @@ export default function FAQSection() {
   return (
     <section
       id="faq"
-      className="relative overflow-hidden py-20 bg-[#EEF3FB] dark:bg-[#111C32] border-y border-hairline"
+      className="relative overflow-hidden py-12 sm:py-14 bg-[#EEF3FB] dark:bg-[#111C32] border-y border-hairline"
       aria-labelledby="faq-title"
     >
       <div className="container mx-auto px-4 sm:px-6">
-        <div className="max-w-3xl mx-auto text-center space-y-3 mb-9">
+        <div className="max-w-3xl mx-auto text-center space-y-2.5 mb-6 sm:mb-8">
           <span className="text-xs font-bold uppercase tracking-wider text-primary">
             Common questions
           </span>

@@ -5,11 +5,11 @@ import BrandLogo from '@/components/layout/BrandLogo';
 
 export default function Footer() {
   return (
-    <footer className="footer-deep relative overflow-hidden border-t border-[#263F96]/30 bg-[#172B5C] text-white transition-colors duration-300 pt-16 pb-12">
+    <footer className="footer-deep relative overflow-hidden border-t border-[#263F96]/30 bg-[#172B5C] text-white transition-colors duration-300 pt-10 pb-8">
       <div className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-primary via-[#18A6B3] to-[#8E168C]" />
       <div className="container mx-auto">
         {/* Main Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-10 pb-12 border-b border-hairline">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-7 pb-8 border-b border-hairline">
           {/* Brand Info */}
           <div className="md:col-span-1 space-y-4">
             <Link href="/" aria-label="My MBBS Guide home" className="inline-flex">

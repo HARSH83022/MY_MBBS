@@ -12,11 +12,11 @@ export default function TwoJourneys() {
   };
 
   return (
-    <section className="relative overflow-hidden py-20 bg-[#F4F7FC] dark:bg-[#030816]">
+    <section className="relative overflow-hidden py-12 sm:py-14 bg-[#F4F7FC] dark:bg-[#030816]">
       <div className="absolute right-[-120px] top-20 h-72 w-72 rounded-full bg-[#18A6B3]/10 blur-3xl" />
       <div className="container mx-auto px-4 sm:px-6">
         {/* Section Header */}
-        <div className="max-w-3xl mx-auto text-center space-y-3 mb-14">
+        <div className="max-w-3xl mx-auto text-center space-y-2.5 mb-8 sm:mb-10">
           <span className="text-xs font-bold uppercase tracking-wider text-primary">
             Balanced Decision Making
           </span>

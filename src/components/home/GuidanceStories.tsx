@@ -26,9 +26,9 @@ const stories = [
 
 export default function GuidanceStories() {
   return (
-    <section className="py-20 bg-[#FBFCFE] dark:bg-[#08101E]" aria-labelledby="guidance-stories-title">
+    <section className="py-12 sm:py-14 bg-[#FBFCFE] dark:bg-[#08101E]" aria-labelledby="guidance-stories-title">
       <div className="container mx-auto px-4 sm:px-6">
-        <div className="mb-10 flex flex-col justify-between gap-4 md:flex-row md:items-end">
+        <div className="mb-8 flex flex-col justify-between gap-4 md:flex-row md:items-end">
           <div className="max-w-2xl">
             <span className="text-xs font-bold uppercase tracking-[0.18em] text-primary">The MMG experience</span>
             <h2 id="guidance-stories-title" className="serif-display mt-3 text-section-title text-navy">

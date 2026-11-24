@@ -39,12 +39,12 @@ export default function FeatureDirectory() {
   return (
     <section
       id="explore-tools"
-      className="relative overflow-hidden py-20 bg-ground"
+      className="relative overflow-hidden py-12 sm:py-14 bg-ground"
       aria-labelledby="feature-directory-title"
     >
       <div className="relative container mx-auto px-4 sm:px-6">
         <div className="absolute left-1/2 top-16 h-64 w-64 -translate-x-1/2 rounded-full bg-primary/5 blur-3xl" />
-        <div className="max-w-3xl mx-auto text-center space-y-3 mb-10">
+        <div className="max-w-3xl mx-auto text-center space-y-2.5 mb-8">
           <span className="text-xs font-bold uppercase tracking-wider text-primary">
             Explore the platform
           </span>

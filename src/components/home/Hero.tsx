@@ -53,18 +53,18 @@ export default function Hero({ onOpenConsultation }: { onOpenConsultation?: () =
   };
 
   return (
-    <section className="relative overflow-hidden bg-[linear-gradient(145deg,#FFFFFF_0%,#F1F5FF_55%,#EAF9F8_100%)] text-navy transition-colors duration-300 pt-8 pb-12 md:pt-10 md:pb-16 dark:bg-[linear-gradient(145deg,#0B1120_0%,#111C32_70%,#0B1120_100%)]">
+    <section className="relative overflow-hidden bg-[linear-gradient(145deg,#FFFFFF_0%,#F1F5FF_55%,#EAF9F8_100%)] text-navy transition-colors duration-300 pt-10 pb-14 sm:pt-14 sm:pb-16 md:pt-16 md:pb-20 dark:bg-[linear-gradient(145deg,#0B1120_0%,#111C32_70%,#0B1120_100%)]">
       <div className="absolute -left-24 top-20 h-72 w-72 rounded-full bg-[#16A6B2]/10 blur-3xl pointer-events-none" />
       <div className="absolute -right-24 top-0 h-80 w-80 rounded-full bg-[#8E168A]/10 blur-3xl pointer-events-none" />
       <div className="absolute left-[46%] top-12 h-24 w-24 rounded-full bg-[#FFC107]/15 blur-2xl pointer-events-none" />
 
       {/* Top Header & Core Promise Headline */}
-      <div className="container mx-auto px-4 sm:px-6 relative z-20 mb-4">
-        <div className="max-w-4xl mx-auto text-center space-y-5">
+      <div className="container mx-auto px-4 sm:px-6 relative z-20 mb-8 sm:mb-10">
+        <div className="max-w-4xl mx-auto text-center space-y-5 sm:space-y-6">
           {/* Promise headline uses the centralized Cormorant Garamond editorial type */}
           <h1 className="serif-display text-hero font-normal tracking-tight text-navy dark:text-white">
             Understand your MBBS options{' '}
-            <span className="block mt-1 sm:mt-2">
+            <span className="block mt-1.5 sm:mt-2.5">
               and decide your{' '}
               <span className="relative inline-block serif-italic text-primary font-normal">
                 next step.
@@ -90,7 +90,7 @@ export default function Hero({ onOpenConsultation }: { onOpenConsultation?: () =
           </h1>
 
           {/* Subtitle */}
-          <p className="text-base sm:text-lg text-navy-muted dark:text-blue-100/80 max-w-2xl mx-auto leading-relaxed font-normal">
+          <p className="text-base sm:text-lg lg:text-xl text-navy-muted dark:text-blue-100/85 max-w-3xl mx-auto leading-relaxed font-normal">
             No sales pitches, no fabricated seat allotments. We decode government fees, NMC regulations, and seat realities so Indian families can plan with peace of mind.
           </p>
 
@@ -98,7 +98,7 @@ export default function Hero({ onOpenConsultation }: { onOpenConsultation?: () =
           <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
             <button
               onClick={handleFocusIndia}
-              className={`inline-flex items-center gap-2 rounded-2xl px-6 py-3 text-sm font-semibold transition-all active:scale-95 ${
+              className={`inline-flex items-center gap-2 rounded-2xl px-6 py-3.5 text-sm sm:text-base font-semibold transition-all active:scale-95 ${
                 activeDestinationId === 'india'
                   ? 'btn-signal shadow-signal-glow font-bold scale-105'
                   : 'bg-white hover:bg-tint-subtle text-navy border border-hairline shadow-soft-sm dark:bg-[#081226]/90 dark:hover:bg-[#102142] dark:text-white dark:border-blue-800/60'
@@ -113,7 +113,7 @@ export default function Hero({ onOpenConsultation }: { onOpenConsultation?: () =
 
             <button
               onClick={handleFocusAbroad}
-              className={`inline-flex items-center gap-2 rounded-2xl px-6 py-3 text-sm font-semibold transition-all active:scale-95 ${
+              className={`inline-flex items-center gap-2 rounded-2xl px-6 py-3.5 text-sm sm:text-base font-semibold transition-all active:scale-95 ${
                 activeDestinationId !== 'india'
                   ? 'btn-signal shadow-signal-glow font-bold scale-105'
                   : 'bg-white hover:bg-tint-subtle text-navy border border-hairline shadow-soft-sm dark:bg-[#081226]/90 dark:hover:bg-[#102142] dark:text-white dark:border-blue-800/60'
@@ -128,7 +128,7 @@ export default function Hero({ onOpenConsultation }: { onOpenConsultation?: () =
 
             <Link
               href="/free-consultation"
-              className="btn-signal inline-flex items-center gap-2 rounded-2xl px-6 py-3 text-sm font-bold shadow-soft-md hover:shadow-signal-glow transition-all active:scale-95"
+              className="btn-signal inline-flex items-center gap-2 rounded-2xl px-6 py-3.5 text-sm sm:text-base font-bold shadow-soft-md hover:shadow-signal-glow transition-all active:scale-95"
             >
               <PhoneCall className="h-4 w-4 text-white" />
               <span>Get MMG Guidance</span>
@@ -137,8 +137,8 @@ export default function Hero({ onOpenConsultation }: { onOpenConsultation?: () =
         </div>
       </div>
 
-      {/* The Hero Centerpiece: Immersive 3D Earth (Top half on load -> Full Earth on scroll) */}
-      <div id="destination-globe" className="relative w-full z-10 -mt-10 sm:-mt-12 md:-mt-14">
+      {/* The Hero Centerpiece: Immersive 3D Earth (Pushed down with positive breathing room) */}
+      <div id="destination-globe" className="relative w-full z-10 mt-4 sm:mt-6 md:mt-8">
         <MedicalGlobe3D
           activeDestinationId={activeDestinationId}
           onDestinationChange={(dest) => setActiveDestinationId(dest.id)}

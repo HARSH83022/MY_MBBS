@@ -155,6 +155,23 @@
 }
 
 @layer base {
+  html {
+    font-size: 15px;
+    scroll-behavior: smooth;
+  }
+
+  @media (min-width: 1024px) {
+    html {
+      font-size: 85%; /* 13.6px: elegant proportion that prevents components from feeling too small */
+    }
+  }
+
+  @media (min-width: 1440px) {
+    html {
+      font-size: 85%; /* 13.6px: balanced desktop proportion */
+    }
+  }
+
   * {
     border-color: var(--hairline);
   }

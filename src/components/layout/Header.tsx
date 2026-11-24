@@ -26,10 +26,10 @@ export default function Header() {
 
   return (
     <header className="sticky top-0 z-40 w-full border-b border-hairline/80 bg-ground/95 backdrop-blur-xl dark:bg-[#06111F]/95 dark:border-[#1E3658]">
-      <div className="container mx-auto flex h-[76px] items-center justify-between">
+      <div className="container mx-auto flex h-[62px] items-center justify-between">
         {/* Brand Logo */}
         <Link href="/" className="flex items-center group focus:outline-none" aria-label="My MBBS Guide home">
-          <BrandLogo className="h-[48px] sm:h-[58px] w-auto text-navy dark:text-white transition-colors" />
+          <BrandLogo className="h-[40px] sm:h-[46px] w-auto text-navy dark:text-white transition-colors" />
         </Link>
 
         {/* Desktop Navigation Links */}
@@ -58,22 +58,22 @@ export default function Header() {
         </nav>
 
         {/* Right Action Cluster */}
-        <div className="flex items-center gap-2.5">
+        <div className="flex items-center gap-2">
           {/* Night Theme Toggle Button */}
           <button
             onClick={toggleTheme}
-            className="flex items-center gap-1.5 rounded-2xl border border-hairline bg-ground/90 px-3 py-2 text-xs font-semibold text-navy hover:bg-tint-subtle transition-all shadow-soft-sm active:scale-95 dark:border-[#2A4C73] dark:bg-[#10233D] dark:text-white dark:hover:bg-[#15304F]"
+            className="flex items-center gap-1.5 rounded-xl border border-hairline bg-ground/90 px-2.5 py-1.5 text-xs font-semibold text-navy hover:bg-tint-subtle transition-all shadow-soft-sm active:scale-95 dark:border-[#2A4C73] dark:bg-[#10233D] dark:text-white dark:hover:bg-[#15304F]"
             aria-label={`Switch to ${theme === 'light' ? 'Night' : 'Day'} Theme`}
             title={`Switch to ${theme === 'light' ? 'Night' : 'Day'} Theme`}
           >
             {theme === 'light' ? (
               <>
-                <Moon className="h-4 w-4 text-primary" />
+                <Moon className="h-3.5 w-3.5 text-primary" />
                 <span className="hidden sm:inline font-medium">Night Theme</span>
               </>
             ) : (
               <>
-                <Sun className="h-4 w-4 text-blue-300" />
+                <Sun className="h-3.5 w-3.5 text-blue-300" />
                 <span className="hidden sm:inline font-medium">Day Theme</span>
               </>
             )}
@@ -82,11 +82,11 @@ export default function Header() {
           {/* Primary Signal Conversion Link to Dedicated Strategy Session */}
           <Link
             href="/free-consultation"
-            className="btn-signal inline-flex items-center gap-2 rounded-2xl px-5 py-2.5 text-sm shadow-soft-sm hover:shadow-signal-glow active:scale-95"
+            className="btn-signal inline-flex items-center gap-2 rounded-xl px-4 py-2 text-xs sm:text-sm font-semibold shadow-soft-sm hover:shadow-signal-glow active:scale-95"
             aria-label="Free Consultation"
           >
-            <PhoneCall className="h-4 w-4 text-white" />
-            <span className="hidden sm:inline font-semibold">Free Consultation</span>
+            <PhoneCall className="h-3.5 w-3.5 text-white" />
+            <span className="hidden sm:inline">Free Consultation</span>
           </Link>
 
           {/* Mobile Menu Button */}
