@@ -126,13 +126,13 @@ export default function Hero({ onOpenConsultation }: { onOpenConsultation?: () =
               )}
             </button>
 
-            <button
-              onClick={handleConsultation}
+            <Link
+              href="/free-consultation"
               className="btn-signal inline-flex items-center gap-2 rounded-2xl px-6 py-3 text-sm font-bold shadow-soft-md hover:shadow-signal-glow transition-all active:scale-95"
             >
               <PhoneCall className="h-4 w-4 text-white" />
               <span>Get MMG Guidance</span>
-            </button>
+            </Link>
           </div>
         </div>
       </div>

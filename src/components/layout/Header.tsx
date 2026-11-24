@@ -3,9 +3,9 @@
 import React, { useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import Image from 'next/image';
 import { Globe, Compass, Scale, Menu, X, PhoneCall, Moon, Sun } from 'lucide-react';
 import { useTheme } from '@/components/theme/ThemeContext';
+import BrandLogo from '@/components/layout/BrandLogo';
 
 export default function Header() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -29,15 +29,7 @@ export default function Header() {
       <div className="container mx-auto flex h-[76px] items-center justify-between">
         {/* Brand Logo */}
         <Link href="/" className="flex items-center group focus:outline-none" aria-label="My MBBS Guide home">
-          <Image
-            src="/my-mbbs-guide-logo.png"
-            alt="My MBBS Guide"
-            width={595}
-            height={272}
-            priority
-            sizes="(min-width: 640px) 170px, 132px"
-            className="h-[54px] w-auto object-contain sm:h-[64px]"
-          />
+          <BrandLogo className="h-[48px] sm:h-[58px] w-auto text-navy dark:text-white transition-colors" />
         </Link>
 
         {/* Desktop Navigation Links */}
@@ -87,15 +79,15 @@ export default function Header() {
             )}
           </button>
 
-          {/* Primary Signal Conversion Button */}
-          <button
-            onClick={handleOpenConsultation}
+          {/* Primary Signal Conversion Link to Dedicated Strategy Session */}
+          <Link
+            href="/free-consultation"
             className="btn-signal inline-flex items-center gap-2 rounded-2xl px-5 py-2.5 text-sm shadow-soft-sm hover:shadow-signal-glow active:scale-95"
             aria-label="Free Consultation"
           >
             <PhoneCall className="h-4 w-4 text-white" />
-            <span className="hidden sm:inline">Free Consultation</span>
-          </button>
+            <span className="hidden sm:inline font-semibold">Free Consultation</span>
+          </Link>
 
           {/* Mobile Menu Button */}
           <button
@@ -157,16 +149,14 @@ export default function Header() {
               </div>
             </button>
 
-            <button
-              onClick={() => {
-                setMobileMenuOpen(false);
-                handleOpenConsultation();
-              }}
-              className="btn-signal w-full justify-center flex items-center gap-2 rounded-2xl py-3 text-sm shadow-soft-sm"
+            <Link
+              href="/free-consultation"
+              onClick={() => setMobileMenuOpen(false)}
+              className="btn-signal w-full justify-center flex items-center gap-2 rounded-2xl py-3 text-sm font-semibold shadow-soft-sm"
             >
               <PhoneCall className="h-4 w-4 text-white" />
               <span>Free Consultation</span>
-            </button>
+            </Link>
           </div>
         </div>
       )}

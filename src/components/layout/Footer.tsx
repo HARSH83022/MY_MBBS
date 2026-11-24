@@ -1,7 +1,7 @@
 import React from 'react';
 import Link from 'next/link';
-import Image from 'next/image';
 import { ShieldCheck, Mail, Phone, MapPin } from 'lucide-react';
+import BrandLogo from '@/components/layout/BrandLogo';
 
 export default function Footer() {
   return (
@@ -13,14 +13,7 @@ export default function Footer() {
           {/* Brand Info */}
           <div className="md:col-span-1 space-y-4">
             <Link href="/" aria-label="My MBBS Guide home" className="inline-flex">
-              <Image
-                src="/my-mbbs-guide-emblem.svg"
-                alt="My MBBS Guide"
-                width={385}
-                height={365}
-                sizes="82px"
-                className="h-[58px] w-auto object-contain"
-              />
+              <BrandLogo className="h-[52px] sm:h-[60px] w-auto text-white" />
             </Link>
             <p className="text-xs text-navy-muted leading-relaxed">
               Empowering Indian NEET aspirants and their parents with verified regulatory citations,

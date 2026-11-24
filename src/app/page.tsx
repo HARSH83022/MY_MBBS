@@ -3,7 +3,6 @@ import StatsStrip from '@/components/home/StatsStrip';
 import TwoJourneys from '@/components/home/TwoJourneys';
 import TrustSection from '@/components/home/TrustSection';
 import FourStepJourney from '@/components/home/FourStepJourney';
-import PreNeetSignup from '@/components/home/PreNeetSignup';
 import FeatureDirectory from '@/components/home/FeatureDirectory';
 import FAQSection from '@/components/home/FAQSection';
 import GuidanceStories from '@/components/home/GuidanceStories';
@@ -34,9 +33,6 @@ export default function HomePage() {
 
       {/* Compact informational FAQ */}
       <FAQSection />
-
-      {/* Pre-NEET Sign-up Band (No score or rank required) */}
-      <PreNeetSignup />
     </div>
   );
 }

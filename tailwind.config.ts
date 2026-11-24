@@ -65,6 +65,13 @@ const config: Config = {
         sans: ['var(--font-sans)', 'Plus Jakarta Sans', 'system-ui', '-apple-system', 'sans-serif'],
         hindi: ['var(--font-hindi)', 'Noto Sans Devanagari', 'sans-serif'],
       },
+      fontWeight: {
+        normal: '400',
+        medium: '460',
+        semibold: '520',
+        bold: '580',
+        extrabold: '650',
+      },
       fontSize: {
         hero: ['clamp(2.5rem, 5.5vw, 4.5rem)', { lineHeight: '1.08', letterSpacing: '-0.025em' }],
         'page-title': ['clamp(2rem, 4vw, 3.25rem)', { lineHeight: '1.1', letterSpacing: '-0.025em' }],

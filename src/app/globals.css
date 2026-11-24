@@ -213,16 +213,16 @@
   }
 }
 
-/* Custom editorial typography styles */
+/* Custom editorial typography styles - 20% reduced boldness for clean modern look */
 .serif-display {
   font-family: var(--font-sans);
-  font-weight: 600;
+  font-weight: 500;
   letter-spacing: -0.025em;
 }
 
 .serif-italic {
   font-family: var(--font-sans);
-  font-weight: 600;
+  font-weight: 500;
   letter-spacing: -0.025em;
 }
 
