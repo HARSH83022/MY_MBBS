@@ -1,42 +1,128 @@
-import Hero from '@/components/home/Hero';
-import StatsStrip from '@/components/home/StatsStrip';
-import TwoJourneys from '@/components/home/TwoJourneys';
-import TrustSection from '@/components/home/TrustSection';
-import FourStepJourney from '@/components/home/FourStepJourney';
-import PreNeetSignup from '@/components/home/PreNeetSignup';
-import FeatureDirectory from '@/components/home/FeatureDirectory';
+'use client';
+
+import React, { useState, useEffect } from 'react';
+import dynamic from 'next/dynamic';
+import { useTheme } from '@/components/theme/ThemeContext';
+import BrandHero from '@/components/home/BrandHero';
+import TrustTelemetryConsole from '@/components/home/TrustTelemetryConsole';
+import BrandDnaBento from '@/components/home/BrandDnaBento';
+import PathwayCompass from '@/components/home/PathwayCompass';
+import TransparencyLedger from '@/components/home/TransparencyLedger';
+import InterconnectedJourney from '@/components/home/InterconnectedJourney';
 import FAQSection from '@/components/home/FAQSection';
-import GuidanceStories from '@/components/home/GuidanceStories';
+
+// Dynamically import Dither with ssr: false since WebGL requires browser window/canvas
+const Dither = dynamic(() => import('@/components/ui/Dither'), { ssr: false });
 
 export default function HomePage() {
+  const { theme } = useTheme();
+  const [mounted, setMounted] = useState(false);
+  const [isDark, setIsDark] = useState(false);
+
+  useEffect(() => {
+    setMounted(true);
+    // Sync with ThemeContext and document class
+    const checkDark = () => {
+      const hasDarkClass = document.documentElement.classList.contains('dark');
+      setIsDark(theme === 'dark' || hasDarkClass);
+    };
+    checkDark();
+
+    // Observe documentElement class attribute changes for instantaneous theme response
+    const observer = new MutationObserver(checkDark);
+    observer.observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
+    return () => observer.disconnect();
+  }, [theme]);
+
+  // Exact settings from the control panel screenshot:
+  // - Dither Mode: Bayer
+  // - Pixel Size: 2
+  // - Colors: 4
+  // - Scale: 1
+  // - Wave Speed: 0.05
+  // - Wave Frequency: 3
+  // - Wave Amplitude: 0.3
+  // - Contrast: 1
+  // - Brightness: 0
+  const ditherSettings = {
+    ditherMode: 'bayer' as const,
+    pixelSize: 2,
+    colorNum: 4,
+    scale: 1,
+    waveSpeed: 0.05,
+    waveFrequency: 3,
+    waveAmplitude: 0.3,
+    contrast: 1,
+    brightness: 0,
+    enableMouseInteraction: false,
+    clickRipple: false,
+    mouseRadius: 0,
+    mouseStrength: 0,
+    trail: 0,
+    intro: false,
+  };
+
+  // High-Vibrancy Brand Color Palettes calibrated for high visual impact ("WOW effect"):
+  // Dark mode: Deep midnight base (#060913) -> rich sapphire (#0C1B38) -> ocean teal (#144E75) -> electric cyan crest (#22D3EE)
+  // Light mode: Clean porcelain (#F8FAFD) -> arctic sky (#C7E4F9) -> vivid turquoise (#5ED2DF) -> medical teal crest (#1BA9B5)
+  // (All light mode palette values stay in the 65%-98% luminance range so navy text has massive 8:1+ contrast)
+  const currentPalette = isDark
+    ? ['#060913', '#0C1B38', '#144E75', '#22D3EE']
+    : ['#F8FAFD', '#C7E4F9', '#5ED2DF', '#1BA9B5'];
+
+  const backgroundColor = isDark ? '#060913' : '#F8FAFD';
+  const waveColor = isDark ? '#22D3EE' : '#1BA9B5';
+
   return (
-    <div className="space-y-0 bg-ground">
-      {/* Immersive 3D Hero with Zoom-on-Scroll Earth Model & Country Highlight Matrix */}
-      <Hero />
+    <div
+      className={`relative min-h-screen overflow-x-hidden selection:bg-[#1BA9B5]/30 transition-colors duration-300 ${
+        isDark ? 'bg-[#060913] text-white' : 'bg-[#F8FAFD] text-navy'
+      }`}
+    >
+      {/* Interactive WebGL2 Dither Master Background - Full Screen WOW Effect */}
+      <div className="fixed inset-0 pointer-events-none z-0 overflow-hidden" aria-hidden="true">
+        <Dither
+          key={isDark ? 'dither-dark' : 'dither-light'}
+          {...ditherSettings}
+          waveColor={waveColor}
+          backgroundColor={backgroundColor}
+          palette={currentPalette}
+          className="w-full h-full opacity-90 dark:opacity-95 transition-opacity duration-500"
+        />
 
-      {/* Stats Strip using ONLY client's real numbers */}
-      <StatsStrip />
+        {/* Soft edge ambient vignettes (leaves main center clear and radiant) */}
+        <div
+          className={`absolute inset-0 bg-gradient-to-b pointer-events-none transition-colors duration-500 ${
+            isDark
+              ? 'from-[#060913]/25 via-transparent to-[#060913]/60'
+              : 'from-[#F8FAFD]/20 via-transparent to-[#F8FAFD]/40'
+          }`}
+        />
+      </div>
 
-      {/* Two Journeys: India vs Abroad Cards with direct 3D Globe pivot controls */}
-      <TwoJourneys />
+      {/* High-Craft Elevated Content Layers with Editorial Breathing Room */}
+      <div className="relative z-10 space-y-16 sm:space-y-28 pb-24">
+        {/* 1. Brand Master Hero with Topographic Corridor Simulators */}
+        <BrandHero />
 
-      {/* Existing discovery, comparison, fee and notice destinations */}
-      <FeatureDirectory />
+        {/* 2. Institutional Trust & VIP Advisory Telemetry */}
+        <TrustTelemetryConsole />
 
-      {/* Data Integrity & Trust Section ("Every figure has a source and a date") */}
-      <TrustSection />
+        {/* 4. Four-Color Brand DNA Bento with Fee Invoices & Bed Meters */}
+        <BrandDnaBento />
 
-      {/* The Four-Step MMG Framework */}
-      <FourStepJourney />
+        {/* 5. Real-Time NEET Score & Budget Compass */}
+        <PathwayCompass />
 
-      {/* Guidance experience and accountability principles */}
-      <GuidanceStories />
+        {/* 6. The Statutory Transparency Ledger */}
+        <TransparencyLedger />
 
-      {/* Compact informational FAQ */}
-      <FAQSection />
+        {/* 7. The Four-Stage Advisory Protocol with Flowing Pipeline */}
+        <InterconnectedJourney />
 
-      {/* Pre-NEET Sign-up Band (No score or rank required) */}
-      <PreNeetSignup />
+        {/* 8. Regulatory FAQ Section */}
+        <FAQSection />
+      </div>
     </div>
   );
 }

@@ -24,7 +24,7 @@ export default function PreNeetSignup() {
   return (
     <section
       id="pre-neet-signup"
-      className="border-y border-hairline bg-[linear-gradient(135deg,#F1F5FF_0%,#FFFFFF_55%,#EAF9F8_100%)] py-20 dark:bg-[linear-gradient(135deg,#111C32_0%,#0B1120_70%,#16243B_100%)]"
+      className="border-y border-hairline bg-[linear-gradient(135deg,#F1F5FF_0%,#FFFFFF_55%,#EAF9F8_100%)] py-12 sm:py-14 dark:bg-[linear-gradient(135deg,#111C32_0%,#0B1120_70%,#16243B_100%)]"
     >
       <div className="container mx-auto">
         <div className="relative mx-auto grid max-w-6xl overflow-hidden rounded-[32px] border border-hairline bg-white shadow-soft-lg lg:grid-cols-[0.72fr_1.28fr] dark:bg-[#070f24]">

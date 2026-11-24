@@ -475,7 +475,7 @@ export default function MedicalGlobe3D({
   const atmosphereMatRef = useRef<THREE.ShaderMaterial | null>(null);
 
   // Targets for scroll-driven horizon reveal:
-  const targetGlobeYRef = useRef<number>(-3.4);
+  const targetGlobeYRef = useRef<number>(-3.8);
   const targetCameraZRef = useRef<number>(17.2);
 
   // Angles for strict upright polar orientation:
@@ -506,7 +506,7 @@ export default function MedicalGlobe3D({
   // Scroll effect: Top half of globe -> Entire Earth reveal
   useEffect(() => {
     const progress = Math.min(Math.max(scrollY / 450, 0), 1);
-    targetGlobeYRef.current = -3.4 + progress * 2.8; // -3.4 to -0.6
+    targetGlobeYRef.current = -3.8 + progress * 3.0; // -3.8 to -0.8
     targetCameraZRef.current = 17.2 + progress * 4.4; // 17.2 to 21.6
   }, [scrollY]);
 

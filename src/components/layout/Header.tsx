@@ -2,67 +2,69 @@
 
 import React, { useState } from 'react';
 import Link from 'next/link';
-import { usePathname } from 'next/navigation';
-import Image from 'next/image';
-import { Globe, Compass, Scale, Menu, X, PhoneCall, Moon, Sun } from 'lucide-react';
+import { usePathname, useRouter } from 'next/navigation';
+import { Globe, Compass, Scale, Menu, X, PhoneCall, Moon, Sun, Sparkles } from 'lucide-react';
 import { useTheme } from '@/components/theme/ThemeContext';
+import BrandLogo from '@/components/layout/BrandLogo';
+import RubberSegment from '@/components/ui/RubberSegment';
 
 export default function Header() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const { theme, toggleTheme } = useTheme();
   const pathname = usePathname();
-  const navLinkClass = (href: string) =>
-    `flex items-center gap-2 px-3 py-2 text-sm font-medium rounded-xl transition-colors ${
-      pathname === href
-        ? 'bg-primary/10 text-primary'
-        : 'text-navy hover:text-primary hover:bg-tint-subtle'
-    }`;
+  const router = useRouter();
 
-  const handleOpenConsultation = () => {
-    if (typeof window !== 'undefined') {
-      window.dispatchEvent(new CustomEvent('mmg-open-consultation'));
+  const navItems = [
+    { value: '/', label: 'Home' },
+    { value: '/mbbs-in-india', label: 'MBBS in India', icon: <Compass className="h-3.5 w-3.5" /> },
+    { value: '/mbbs-abroad', label: 'MBBS Abroad', icon: <Globe className="h-3.5 w-3.5" /> },
+    { value: '/compare', label: 'Compare Colleges', icon: <Scale className="h-3.5 w-3.5" /> },
+  ];
+
+  const currentTab = navItems.some((item) => item.value === pathname) ? pathname : '/';
+
+  const handleNavChange = (value: string) => {
+    if (value !== pathname) {
+      router.push(value);
     }
   };
 
+  const navLinkClass = (href: string) =>
+    `flex items-center gap-2 px-3.5 py-2 text-sm font-semibold rounded-2xl transition-all duration-200 ${
+      pathname === href
+        ? 'bg-primary text-white shadow-sm'
+        : 'text-slate-700 dark:text-slate-200 hover:text-primary hover:bg-slate-100 dark:hover:bg-slate-800'
+    }`;
+
   return (
-    <header className="sticky top-0 z-40 w-full border-b border-hairline/80 bg-ground/95 backdrop-blur-xl dark:bg-[#06111F]/95 dark:border-[#1E3658]">
-      <div className="container mx-auto flex h-[76px] items-center justify-between">
+    <header className="sticky top-2 sm:top-4 z-40 w-full px-3 sm:px-6 pointer-events-none transition-all">
+      <div className="max-w-6xl mx-auto flex h-[58px] sm:h-[62px] items-center justify-between rounded-full backdrop-blur-2xl bg-white/75 dark:bg-slate-900/80 border border-white/80 dark:border-white/15 shadow-[0_8px_32px_0_rgba(15,23,42,0.08)] dark:shadow-[0_8px_32px_0_rgba(0,0,0,0.5)] px-4 sm:px-6 pointer-events-auto">
         {/* Brand Logo */}
-        <Link href="/" className="flex items-center group focus:outline-none" aria-label="My MBBS Guide home">
-          <Image
-            src="/my-mbbs-guide-logo.png"
-            alt="My MBBS Guide"
-            width={595}
-            height={272}
-            priority
-            sizes="(min-width: 640px) 170px, 132px"
-            className="h-[54px] w-auto object-contain sm:h-[64px]"
-          />
+        <Link href="/" className="flex items-center group focus:outline-none shrink-0" aria-label="My MBBS Guide home">
+          <BrandLogo className="h-[34px] sm:h-[40px] w-auto text-navy dark:text-white transition-colors" />
         </Link>
 
-        {/* Desktop Navigation Links */}
-        <nav className="hidden xl:flex items-center gap-1">
-          <Link
-            href="/mbbs-in-india"
-            className={navLinkClass('/mbbs-in-india')}
-          >
-            <Compass className="h-4 w-4 text-primary" />
-            <span>MBBS in India</span>
-          </Link>
-          <Link
-            href="/mbbs-abroad"
-            className={navLinkClass('/mbbs-abroad')}
-          >
-            <Globe className="h-4 w-4 text-primary" />
-            <span>MBBS Abroad</span>
-          </Link>
-          <Link
-            href="/compare"
-            className={navLinkClass('/compare')}
-          >
-            <Scale className="h-4 w-4 text-primary" />
-            <span>Compare Colleges</span>
-          </Link>
+        {/* Desktop RubberSegment Tactile Navigation Control */}
+        <nav className="hidden lg:flex items-center">
+          <RubberSegment
+            items={navItems}
+            value={currentTab}
+            onChange={handleNavChange}
+            size="sm"
+            radius={9999}
+            inset={2}
+            stretch={85}
+            squash={3}
+            glide={65}
+            draggable
+            equalSlots={false}
+            trackColor={theme === 'dark' ? 'rgba(15, 23, 42, 0.7)' : 'rgba(241, 245, 249, 0.75)'}
+            thumbColor="#2563EB"
+            textColor={theme === 'dark' ? '#94a3b8' : '#475569'}
+            activeTextColor="#ffffff"
+            className="shadow-inner border border-slate-200/50 dark:border-white/5"
+            aria-label="Main Navigation"
+          />
         </nav>
 
         {/* Right Action Cluster */}
@@ -70,51 +72,59 @@ export default function Header() {
           {/* Night Theme Toggle Button */}
           <button
             onClick={toggleTheme}
-            className="flex items-center gap-1.5 rounded-2xl border border-hairline bg-ground/90 px-3 py-2 text-xs font-semibold text-navy hover:bg-tint-subtle transition-all shadow-soft-sm active:scale-95 dark:border-[#2A4C73] dark:bg-[#10233D] dark:text-white dark:hover:bg-[#15304F]"
+            className="flex items-center justify-center h-9 w-9 sm:h-9 sm:w-auto sm:px-3 rounded-full border border-slate-200/80 dark:border-white/15 bg-white/80 dark:bg-slate-800/80 text-navy dark:text-white hover:bg-white dark:hover:bg-slate-700 transition-all shadow-sm active:scale-95"
             aria-label={`Switch to ${theme === 'light' ? 'Night' : 'Day'} Theme`}
             title={`Switch to ${theme === 'light' ? 'Night' : 'Day'} Theme`}
           >
             {theme === 'light' ? (
               <>
-                <Moon className="h-4 w-4 text-primary" />
-                <span className="hidden sm:inline font-medium">Night Theme</span>
+                <Moon className="h-3.5 w-3.5 text-primary" />
+                <span className="hidden sm:inline font-medium text-xs ml-1.5">Night</span>
               </>
             ) : (
               <>
-                <Sun className="h-4 w-4 text-blue-300" />
-                <span className="hidden sm:inline font-medium">Day Theme</span>
+                <Sun className="h-3.5 w-3.5 text-amber-300" />
+                <span className="hidden sm:inline font-medium text-xs ml-1.5">Day</span>
               </>
             )}
           </button>
 
-          {/* Primary Signal Conversion Button */}
-          <button
-            onClick={handleOpenConsultation}
-            className="btn-signal inline-flex items-center gap-2 rounded-2xl px-5 py-2.5 text-sm shadow-soft-sm hover:shadow-signal-glow active:scale-95"
+          {/* Primary Signal Conversion Link to Dedicated Strategy Session */}
+          <Link
+            href="/free-consultation"
+            className="inline-flex items-center gap-2 rounded-full bg-primary hover:bg-primary-dark text-white px-4 sm:px-5 py-2 text-xs sm:text-sm font-bold shadow-md hover:shadow-lg transition-all active:scale-95 shrink-0"
             aria-label="Free Consultation"
           >
-            <PhoneCall className="h-4 w-4 text-white" />
-            <span className="hidden sm:inline">Free Consultation</span>
-          </button>
+            <PhoneCall className="h-3.5 w-3.5 text-white" />
+            <span>Free Consultation</span>
+          </Link>
 
           {/* Mobile Menu Button */}
           <button
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="xl:hidden flex h-10 w-10 items-center justify-center rounded-xl border border-hairline text-navy hover:bg-tint-subtle"
+            className="lg:hidden flex h-9 w-9 items-center justify-center rounded-full border border-slate-200/80 dark:border-white/15 text-navy dark:text-white bg-white/80 dark:bg-slate-800/80 hover:bg-white"
             aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
           >
-            {mobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+            {mobileMenuOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
           </button>
         </div>
       </div>
 
       {/* Mobile Navigation Drawer */}
       {mobileMenuOpen && (
-        <div className="xl:hidden border-t border-hairline bg-ground p-5 shadow-soft-lg space-y-3">
+        <div className="lg:hidden max-w-5xl mx-auto mt-2 rounded-3xl backdrop-blur-2xl bg-white/95 dark:bg-slate-900/95 border border-white/80 dark:border-white/15 p-5 shadow-2xl space-y-3 pointer-events-auto">
+          <Link
+            href="/"
+            onClick={() => setMobileMenuOpen(false)}
+            className={`${navLinkClass('/')} w-full py-2.5 px-4`}
+          >
+            <Sparkles className="h-4 w-4 text-primary" />
+            <span>Home</span>
+          </Link>
           <Link
             href="/mbbs-in-india"
             onClick={() => setMobileMenuOpen(false)}
-            className={`${navLinkClass('/mbbs-in-india')} w-full`}
+            className={`${navLinkClass('/mbbs-in-india')} w-full py-2.5 px-4`}
           >
             <Compass className="h-4 w-4 text-primary" />
             <span>MBBS in India</span>
@@ -122,7 +132,7 @@ export default function Header() {
           <Link
             href="/mbbs-abroad"
             onClick={() => setMobileMenuOpen(false)}
-            className={`${navLinkClass('/mbbs-abroad')} w-full`}
+            className={`${navLinkClass('/mbbs-abroad')} w-full py-2.5 px-4`}
           >
             <Globe className="h-4 w-4 text-primary" />
             <span>MBBS Abroad</span>
@@ -130,44 +140,11 @@ export default function Header() {
           <Link
             href="/compare"
             onClick={() => setMobileMenuOpen(false)}
-            className={`${navLinkClass('/compare')} w-full`}
+            className={`${navLinkClass('/compare')} w-full py-2.5 px-4`}
           >
             <Scale className="h-4 w-4 text-primary" />
             <span>Compare Colleges</span>
           </Link>
-
-          <div className="pt-2 flex flex-col gap-2">
-            <button
-              onClick={toggleTheme}
-              className="flex items-center justify-between p-3 rounded-xl border border-hairline bg-tint-subtle text-navy font-medium text-sm"
-            >
-              <span>Appearance</span>
-              <div className="flex items-center gap-1.5 font-semibold text-xs">
-                {theme === 'light' ? (
-                  <>
-                    <Moon className="h-4 w-4 text-primary" />
-                    <span>Night Theme</span>
-                  </>
-                ) : (
-                  <>
-                    <Sun className="h-4 w-4 text-blue-300" />
-                    <span>Day Theme</span>
-                  </>
-                )}
-              </div>
-            </button>
-
-            <button
-              onClick={() => {
-                setMobileMenuOpen(false);
-                handleOpenConsultation();
-              }}
-              className="btn-signal w-full justify-center flex items-center gap-2 rounded-2xl py-3 text-sm shadow-soft-sm"
-            >
-              <PhoneCall className="h-4 w-4 text-white" />
-              <span>Free Consultation</span>
-            </button>
-          </div>
         </div>
       )}
     </header>
