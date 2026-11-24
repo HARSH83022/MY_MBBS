@@ -129,16 +129,16 @@ export default function BrandHero() {
 
   return (
     <section className="relative overflow-hidden bg-transparent text-navy dark:text-white pt-8 pb-14 sm:pt-12 sm:pb-20 transition-colors duration-300">
-      {/* 4-Color Ambient Radial Specular Glow Orbs */}
-      <div className="absolute -left-32 top-8 h-[420px] w-[420px] rounded-full bg-[#FDBA12]/12 blur-3xl pointer-events-none" />
-      <div className="absolute -right-28 top-8 h-[420px] w-[420px] rounded-full bg-[#1BA9B5]/12 blur-3xl pointer-events-none" />
-      <div className="absolute left-1/3 bottom-0 h-96 w-96 rounded-full bg-[#2D3A9E]/10 blur-3xl pointer-events-none" />
-      <div className="absolute right-1/4 bottom-0 h-96 w-96 rounded-full bg-[#9A1B8E]/10 blur-3xl pointer-events-none" />
+      {/* Subtle brand tint orbs */}
+      <div className="absolute -left-32 top-8 h-[420px] w-[420px] rounded-full bg-[#FDBA12]/6 blur-3xl pointer-events-none" />
+      <div className="absolute -right-28 top-8 h-[420px] w-[420px] rounded-full bg-[#1BA9B5]/6 blur-3xl pointer-events-none" />
+      <div className="absolute left-1/3 bottom-0 h-96 w-96 rounded-full bg-[#2D3A9E]/5 blur-3xl pointer-events-none" />
+      <div className="absolute right-1/4 bottom-0 h-96 w-96 rounded-full bg-[#9A1B8E]/5 blur-3xl pointer-events-none" />
 
       <div className="container mx-auto px-4 sm:px-6 relative z-10">
         {/* 4-Color Brand DNA Pill Badge */}
         <div className="flex justify-center mb-5 sm:mb-6">
-          <div className="inline-flex flex-wrap items-center justify-center gap-2 rounded-full bg-white/90 dark:bg-slate-900/90 backdrop-blur-md px-4 py-1.5 text-xs font-semibold text-navy dark:text-blue-100 border border-slate-200/90 dark:border-white/10 shadow-soft-sm">
+          <div className="inline-flex flex-wrap items-center justify-center gap-2 rounded-full bg-white/95 dark:bg-slate-900/95 backdrop-blur-md px-4 py-1.5 text-xs font-semibold text-navy dark:text-blue-100 border border-slate-200/90 dark:border-white/10 shadow-soft-sm">
             <span className="flex items-center gap-1.5">
               <span className="h-2 w-2 rounded-full bg-[#FDBA12]" />
               <span className="font-mono text-[11px] text-[#D97706] dark:text-[#FBBF24]">₹0 BROKER CUTS</span>
@@ -161,11 +161,11 @@ export default function BrandHero() {
           </div>
         </div>
 
-        {/* Brand Headline */}
+        {/* Brand Headline with Bold Authority & Organic Optical Halo (Zero Artificial Boxes) */}
         <div className="max-w-4xl mx-auto text-center space-y-4 sm:space-y-5 mb-10 sm:mb-12">
-          <h1 className="serif-display text-hero font-normal tracking-tight text-navy dark:text-white leading-[1.08]">
+          <h1 className="serif-display text-hero font-bold tracking-tight text-slate-950 dark:text-white leading-[1.08] [text-shadow:_0_0_16px_rgba(255,255,255,0.98),_0_0_32px_rgba(255,255,255,0.92),_0_0_48px_rgba(255,255,255,0.85)] dark:[text-shadow:_0_0_16px_rgba(6,9,19,0.98),_0_0_32px_rgba(6,9,19,0.92),_0_0_48px_rgba(6,9,19,0.85)]">
             The independent advisory Indian families trust for{' '}
-            <span className="relative inline-block serif-italic text-primary font-normal">
+            <span className="relative inline-block serif-italic text-primary font-bold">
               medical admissions.
               <svg
                 className="absolute -bottom-2.5 left-0 w-full h-3.5 text-primary overflow-visible"
@@ -186,7 +186,7 @@ export default function BrandHero() {
             </span>
           </h1>
 
-          <p className="text-sm sm:text-base lg:text-lg text-navy-muted dark:text-blue-100/80 max-w-2xl mx-auto leading-relaxed font-normal">
+          <p className="text-sm sm:text-base lg:text-lg text-slate-900 dark:text-blue-100 max-w-2xl mx-auto leading-relaxed font-semibold [text-shadow:_0_0_14px_rgba(255,255,255,0.98),_0_0_28px_rgba(255,255,255,0.9)] dark:[text-shadow:_0_0_14px_rgba(6,9,19,0.98),_0_0_28px_rgba(6,9,19,0.9)]">
             Zero broker commissions. Zero fabricated seat allotments. Audited state fee circulars, real hospital bed counts, and honest dated currency benchmarks.
           </p>
 
