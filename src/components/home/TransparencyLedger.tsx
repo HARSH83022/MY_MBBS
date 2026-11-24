@@ -63,7 +63,7 @@ export default function TransparencyLedger() {
       : LEDGER_ITEMS.filter((item) => item.category === filter);
 
   return (
-    <section className="py-14 sm:py-20 bg-white dark:bg-[#070B15] text-navy dark:text-white transition-colors duration-300 relative border-t border-slate-200/60 dark:border-white/5">
+    <section className="py-14 sm:py-20 bg-transparent dark:bg-transparent text-navy dark:text-white transition-colors duration-300 relative border-t border-slate-200/40 dark:border-white/5">
       <div className="container mx-auto px-4 sm:px-6 relative z-10">
         {/* Section Header */}
         <div className="max-w-3xl mb-8 sm:mb-10 space-y-2">

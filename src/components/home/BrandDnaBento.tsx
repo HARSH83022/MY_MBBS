@@ -20,7 +20,7 @@ export default function BrandDnaBento() {
   const [activeTab, setActiveTab] = useState<'fee' | 'bed' | 'broker' | 'gazette'>('fee');
 
   return (
-    <section className="py-14 sm:py-20 bg-white dark:bg-[#070B15] text-navy dark:text-white transition-colors duration-300 relative overflow-hidden border-t border-slate-200/60 dark:border-white/5">
+    <section className="py-14 sm:py-20 bg-transparent dark:bg-transparent text-navy dark:text-white transition-colors duration-300 relative overflow-hidden border-t border-slate-200/40 dark:border-white/5">
       {/* Subtle ambient light mesh with the 4 brand colors */}
       <div className="absolute left-10 top-20 w-80 h-80 rounded-full bg-[#FDBA12]/8 blur-3xl pointer-events-none" />
       <div className="absolute right-10 top-40 w-80 h-80 rounded-full bg-[#1BA9B5]/8 blur-3xl pointer-events-none" />

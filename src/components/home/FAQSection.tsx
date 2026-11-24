@@ -53,7 +53,7 @@ export default function FAQSection() {
   return (
     <section
       id="faq"
-      className="relative overflow-hidden py-12 sm:py-14 bg-[#EEF3FB] dark:bg-[#111C32] border-y border-hairline"
+      className="relative overflow-hidden py-12 sm:py-14 bg-transparent dark:bg-transparent border-y border-slate-200/40 dark:border-white/5"
       aria-labelledby="faq-title"
     >
       <div className="container mx-auto px-4 sm:px-6">
@@ -61,25 +61,25 @@ export default function FAQSection() {
           <span className="text-xs font-bold uppercase tracking-wider text-primary">
             Common questions
           </span>
-          <h2 id="faq-title" className="serif-display text-section-title text-navy">
+          <h2 id="faq-title" className="serif-display text-section-title text-navy dark:text-white">
             Clear answers for students and parents.
           </h2>
         </div>
 
-        <div className="max-w-4xl mx-auto overflow-hidden rounded-[28px] border border-hairline bg-white p-2 shadow-soft-md dark:bg-[#070f24] sm:p-3 space-y-1.5">
+        <div className="max-w-4xl mx-auto overflow-hidden rounded-[28px] border border-slate-200/80 dark:border-white/10 bg-white/95 p-2 shadow-soft-md dark:bg-slate-900/90 backdrop-blur-xl sm:p-3 space-y-1.5">
           {questions.map(({ question, answer, link }) => (
             <details
               key={question}
-              className="group rounded-2xl border border-hairline bg-white dark:bg-[#070f24] px-5 py-4 shadow-soft-sm transition-[border-color,box-shadow] duration-200 open:border-primary/25 open:shadow-soft-md"
+              className="group rounded-2xl border border-slate-200/80 dark:border-white/10 bg-white dark:bg-slate-950/80 px-5 py-4 shadow-soft-sm transition-[border-color,box-shadow] duration-200 open:border-primary/40 open:shadow-soft-md"
             >
-              <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold text-navy">
+              <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold text-navy dark:text-white">
                 <span>{question}</span>
                 <ChevronDown
                   className="h-4 w-4 shrink-0 text-primary transition-transform group-open:rotate-180"
                   aria-hidden="true"
                 />
               </summary>
-              <p className="text-sm text-navy-muted leading-relaxed mt-3">{answer}</p>
+              <p className="text-sm text-navy-muted dark:text-slate-300 leading-relaxed mt-3">{answer}</p>
               {link && (
                 <Link
                   href={link.href}

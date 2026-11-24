@@ -129,7 +129,7 @@ export default function VisualCampusExplorer() {
       : COLLEGES.filter((c) => c.category === selectedCategory);
 
   return (
-    <section className="py-16 sm:py-24 bg-white dark:bg-[#070B15] text-navy dark:text-white transition-colors duration-300 relative border-t border-slate-200/60 dark:border-white/5">
+    <section className="py-16 sm:py-24 bg-transparent dark:bg-transparent text-navy dark:text-white transition-colors duration-300 relative border-t border-slate-200/40 dark:border-white/5">
       <div className="container mx-auto px-4 sm:px-6 relative z-10">
         {/* Section Header */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10 sm:mb-12">

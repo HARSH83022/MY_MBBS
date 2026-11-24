@@ -128,7 +128,7 @@ export default function BrandHero() {
   const activeAbroad = abroadCountryData[selectedCountry];
 
   return (
-    <section className="relative overflow-hidden bg-gradient-to-b from-white via-slate-50/60 to-white dark:from-[#060913] dark:via-[#090F1E] dark:to-[#060913] text-navy dark:text-white pt-8 pb-14 sm:pt-12 sm:pb-20 transition-colors duration-300">
+    <section className="relative overflow-hidden bg-transparent text-navy dark:text-white pt-8 pb-14 sm:pt-12 sm:pb-20 transition-colors duration-300">
       {/* 4-Color Ambient Radial Specular Glow Orbs */}
       <div className="absolute -left-32 top-8 h-[420px] w-[420px] rounded-full bg-[#FDBA12]/12 blur-3xl pointer-events-none" />
       <div className="absolute -right-28 top-8 h-[420px] w-[420px] rounded-full bg-[#1BA9B5]/12 blur-3xl pointer-events-none" />

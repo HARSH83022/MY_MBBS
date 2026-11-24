@@ -68,7 +68,7 @@ export default function TrustTelemetryConsole() {
   ];
 
   return (
-    <section className="relative overflow-hidden bg-[#070B16] text-white py-14 sm:py-20 border-y border-slate-800/80 transition-colors duration-300">
+    <section className="relative overflow-hidden bg-slate-950/40 backdrop-blur-[2px] text-white py-14 sm:py-20 border-y border-slate-800/60 transition-colors duration-300">
       {/* Ambient background mesh */}
       <div className="absolute left-1/4 top-0 w-96 h-96 rounded-full bg-[#2D3A9E]/10 blur-3xl pointer-events-none" />
       <div className="absolute right-10 bottom-0 w-80 h-80 rounded-full bg-[#1BA9B5]/10 blur-3xl pointer-events-none" />
