@@ -61,8 +61,9 @@ export function generateStaticParams() {
   return Object.keys(policies).map((policy) => ({ policy }));
 }
 
-export default function PolicyPage({ params }: { params: { policy: string } }) {
-  const policy = policies[params.policy];
+export default async function PolicyPage({ params }: { params: Promise<{ policy: string }> }) {
+  const { policy: policySlug } = await params;
+  const policy = policies[policySlug];
   if (!policy) notFound();
 
   return (

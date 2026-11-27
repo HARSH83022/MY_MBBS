@@ -157,39 +157,74 @@ export default function BrandHero() {
 
   return (
     <section className="relative overflow-hidden bg-transparent text-navy dark:text-white pt-12 pb-20 sm:pt-20 sm:pb-32 transition-colors duration-300">
+      {/* Radiant Amber Atmospheric Spotlight behind Hero Header */}
+      <div
+        className="pointer-events-none absolute -top-20 left-1/2 -translate-x-1/2 w-[800px] h-[480px] rounded-full bg-[radial-gradient(ellipse_at_center,rgba(245,158,11,0.15),transparent_70%)] dark:bg-[radial-gradient(ellipse_at_center,rgba(251,191,36,0.12),transparent_70%)] blur-2xl"
+        aria-hidden="true"
+      />
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        {/* ASYMMETRICAL EDITORIAL HEADER (Tempo & Cirrus Reference Style - Spacious) */}
-        <div className="max-w-6xl mx-auto mb-16 sm:mb-24">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-end">
-            <div className="lg:col-span-7 space-y-4">
-              <h1 className="text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight text-slate-950 dark:text-white leading-[1.06] [text-shadow:_0_0_24px_rgba(255,255,255,0.9)] dark:[text-shadow:_0_0_24px_rgba(6,9,19,0.9)]">
-                The independent advisory Indian families trust for{' '}
-                <span className="text-primary font-serif italic font-normal">medical admissions.</span>
-              </h1>
-            </div>
+        {/* ============================================================== */}
+        {/* SENIOR EDITORIAL HERO HEADER                                   */}
+        {/* Centered grand hierarchy, amber highlighted box, avatar stat   */}
+        {/* ============================================================== */}
+        <div className="max-w-5xl mx-auto mb-16 sm:mb-24 text-center space-y-6 sm:space-y-8 pt-4 sm:pt-6">
+          {/* Master Headline with Highlighted Bounding Box */}
+          <h1 className="text-4xl sm:text-6xl md:text-7xl font-extrabold tracking-tight text-slate-950 dark:text-white leading-[1.14] sm:leading-[1.10] [text-shadow:_0_0_24px_rgba(255,255,255,0.9)] dark:[text-shadow:_0_0_24px_rgba(6,9,19,0.9)]">
+            The Independent Advisory Indian Families Trust For{' '}
+            <span className="relative inline-flex items-center px-2.5 sm:px-4 py-0.5 sm:py-1 mx-1 rounded-md sm:rounded-lg border-[2px] border-[#D97706] dark:border-[#FBBF24] bg-amber-100/90 dark:bg-[#FBBF24]/15 text-slate-950 dark:text-white shadow-[0_4px_16px_rgba(217,119,6,0.22),_0_1px_3px_rgba(0,0,0,0.06)] dark:shadow-[0_0_28px_rgba(251,191,36,0.38)]">
+              Medical Admissions
+            </span>
+          </h1>
 
-            <div className="lg:col-span-5 space-y-6">
-              <p className="text-base sm:text-lg text-slate-700 dark:text-slate-300 font-medium leading-relaxed [text-shadow:_0_0_16px_rgba(255,255,255,0.9)] dark:[text-shadow:_0_0_16px_rgba(6,9,19,0.9)]">
-                Zero broker commissions. Zero fabricated seat allotments. Audited state fee circulars, real hospital bed counts, and honest dated currency benchmarks.
-              </p>
-              <div className="flex flex-wrap items-center gap-3.5 pt-1">
-                <button
-                  type="button"
-                  onClick={handleConsultation}
-                  className="inline-flex items-center gap-2 rounded-full bg-primary hover:bg-primary-dark text-white font-bold text-sm py-3.5 px-7 shadow-md hover:shadow-lg transition-all transform hover:-translate-y-0.5 active:scale-95"
-                >
-                  <PhoneCall className="w-4 h-4" />
-                  <span>Book 1:1 Counseling</span>
-                </button>
-                <a
-                  href="#dual-gateways"
-                  className="inline-flex items-center gap-2 rounded-full backdrop-blur-2xl bg-white/80 dark:bg-slate-800/80 text-navy dark:text-white font-semibold text-sm py-3.5 px-6 border border-white/80 dark:border-white/10 hover:bg-white dark:hover:bg-slate-700 transition-all shadow-sm active:scale-95"
-                >
-                  <Layers className="w-4 h-4 text-primary" />
-                  <span>Explore Pathways</span>
-                </a>
+          {/* Subtitle / Value Proposition */}
+          <p className="max-w-3xl mx-auto text-base sm:text-lg text-slate-700 dark:text-slate-300 font-medium leading-relaxed [text-shadow:_0_0_16px_rgba(255,255,255,0.9)] dark:[text-shadow:_0_0_16px_rgba(6,9,19,0.9)]">
+            Zero broker commissions. Zero fabricated seat allotments. Audited state fee circulars, real hospital bed counts, and honest dated currency benchmarks.
+          </p>
+
+          {/* Social Proof: Avatar Stack + Stat (Sheryians Reference Style) */}
+          <div className="flex flex-wrap items-center justify-center gap-3 pt-1">
+            <div className="flex -space-x-2.5 overflow-hidden p-0.5">
+              {/* Doctor / Scholar 1 */}
+              <div className="inline-block h-8 w-8 sm:h-9 sm:w-9 rounded-full ring-2 ring-white dark:ring-slate-900 bg-gradient-to-tr from-sky-600 to-cyan-400 flex items-center justify-center text-white text-[11px] font-bold shadow-sm" title="Dr. Amit Deshmukh · NMC 48920">
+                AD
+              </div>
+              {/* Doctor / Scholar 2 */}
+              <div className="inline-block h-8 w-8 sm:h-9 sm:w-9 rounded-full ring-2 ring-white dark:ring-slate-900 bg-gradient-to-tr from-amber-600 to-orange-400 flex items-center justify-center text-white text-[11px] font-bold shadow-sm" title="Dr. Priya Rao · KMC 31204">
+                PR
+              </div>
+              {/* Doctor / Scholar 3 */}
+              <div className="inline-block h-8 w-8 sm:h-9 sm:w-9 rounded-full ring-2 ring-white dark:ring-slate-900 bg-gradient-to-tr from-purple-600 to-indigo-400 flex items-center justify-center text-white text-[11px] font-bold shadow-sm" title="Dr. Rajesh Nair · TNC 19844">
+                RN
+              </div>
+              {/* Doctor / Scholar 4 */}
+              <div className="inline-block h-8 w-8 sm:h-9 sm:w-9 rounded-full ring-2 ring-white dark:ring-slate-900 bg-gradient-to-tr from-emerald-600 to-teal-400 flex items-center justify-center text-white text-[11px] font-bold shadow-sm" title="Dr. Neha Sharma · DMC 62100">
+                NS
               </div>
             </div>
+
+            <div className="text-xs sm:text-sm text-slate-700 dark:text-slate-300 font-medium">
+              <span className="text-[#B45309] dark:text-[#FBBF24] font-extrabold font-mono">1 Million+</span>{' '}
+              Aspirants &amp; parents relying on statutory admissions data
+            </div>
+          </div>
+
+          {/* Action Button Cluster (Unchanged styles, centered layout) */}
+          <div className="flex flex-wrap items-center justify-center gap-3.5 pt-3">
+            <button
+              type="button"
+              onClick={handleConsultation}
+              className="inline-flex items-center gap-2 rounded-full bg-primary hover:bg-primary-dark text-white font-bold text-sm py-3.5 px-7 shadow-md hover:shadow-lg transition-all transform hover:-translate-y-0.5 active:scale-95"
+            >
+              <PhoneCall className="w-4 h-4" />
+              <span>Book 1:1 Counseling</span>
+            </button>
+            <a
+              href="#dual-gateways"
+              className="inline-flex items-center gap-2 rounded-full backdrop-blur-2xl bg-white/90 dark:bg-slate-800/80 text-navy dark:text-white font-semibold text-sm py-3.5 px-6 border border-slate-200/90 dark:border-white/10 hover:bg-white dark:hover:bg-slate-700 transition-all shadow-[0_2px_8px_rgba(0,0,0,0.05)] active:scale-95"
+            >
+              <Layers className="w-4 h-4 text-primary" />
+              <span>Explore Pathways</span>
+            </a>
           </div>
         </div>
 
@@ -240,9 +275,9 @@ export default function BrandHero() {
                     squash={2}
                     glide={60}
                     draggable
-                    trackColor={theme === 'dark' ? 'rgba(15, 23, 42, 0.85)' : 'rgba(241, 245, 249, 0.95)'}
+                    trackColor={theme === 'dark' ? 'rgba(15, 23, 42, 0.85)' : '#E2E8F0'}
                     thumbColor="#2563EB"
-                    textColor={theme === 'dark' ? '#94a3b8' : '#64748b'}
+                    textColor={theme === 'dark' ? '#94a3b8' : '#0F172A'}
                     activeTextColor="#ffffff"
                     className="w-full shadow-inner border border-slate-200/80 dark:border-white/10 font-mono text-xs font-bold"
                     aria-label="Select India Quota Tier"
@@ -347,9 +382,9 @@ export default function BrandHero() {
                     squash={2}
                     glide={60}
                     draggable
-                    trackColor={theme === 'dark' ? 'rgba(15, 23, 42, 0.85)' : 'rgba(241, 245, 249, 0.95)'}
+                    trackColor={theme === 'dark' ? 'rgba(15, 23, 42, 0.85)' : '#E2E8F0'}
                     thumbColor="#0D9488"
-                    textColor={theme === 'dark' ? '#94a3b8' : '#64748b'}
+                    textColor={theme === 'dark' ? '#94a3b8' : '#0F172A'}
                     activeTextColor="#ffffff"
                     className="w-full shadow-inner border border-slate-200/80 dark:border-white/10 font-mono text-xs font-bold"
                     aria-label="Select MBBS Abroad Country"

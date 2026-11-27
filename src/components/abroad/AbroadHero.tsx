@@ -60,7 +60,9 @@ export default function AbroadHero({ onOpenConsultation }: { onOpenConsultation?
             <div className="lg:col-span-7 space-y-4">
               <h1 className="text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight text-slate-950 dark:text-white leading-[1.06] [text-shadow:_0_0_24px_rgba(255,255,255,0.9)] dark:[text-shadow:_0_0_24px_rgba(6,9,19,0.9)]">
                 Global medical universities audited against{' '}
-                <span className="text-primary font-serif italic font-normal">statutory NMC gazettes.</span>
+                <span className="relative inline-flex items-center px-2.5 sm:px-4 py-0.5 sm:py-1 mx-1 rounded-md sm:rounded-lg border-[2px] border-[#D97706] dark:border-[#FBBF24] bg-amber-100/90 dark:bg-[#FBBF24]/15 text-slate-950 dark:text-white shadow-[0_4px_16px_rgba(217,119,6,0.22),_0_1px_3px_rgba(0,0,0,0.06)] dark:shadow-[0_0_26px_rgba(251,191,36,0.32)]">
+                  Statutory NMC Gazettes
+                </span>
               </h1>
             </div>
 

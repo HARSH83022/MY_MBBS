@@ -10,8 +10,8 @@
   --rs-font: 13px;
   --rs-pad: 14px;
   --rs-min: 44px;
-  --rs-idle: 0.7;
-  --rs-hover: 0.9;
+  --rs-idle: 0.78;
+  --rs-hover: 0.95;
   --rs-ease-out: cubic-bezier(0.23, 1, 0.32, 1);
 
   position: relative;
@@ -60,7 +60,7 @@
   opacity: var(--rs-idle);
   font: inherit;
   font-size: var(--rs-font);
-  font-weight: 500;
+  font-weight: 600;
   line-height: 1;
   white-space: nowrap;
   cursor: pointer;
