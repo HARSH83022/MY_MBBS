@@ -74,7 +74,10 @@ export default function TransparencyLedger() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-end">
             <div className="lg:col-span-7 space-y-2">
               <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-navy dark:text-white leading-[1.12]">
-                Broker pitch vs. what the law says.
+                Broker pitch vs.{' '}
+                <span className="relative inline-flex items-center px-2.5 sm:px-3.5 py-0.5 my-0.5 rounded-md sm:rounded-lg border-[2px] border-[#D97706] dark:border-[#FBBF24] bg-amber-100/90 dark:bg-[#FBBF24]/15 text-navy dark:text-white shadow-[0_3px_12px_rgba(217,119,6,0.20),_0_1px_3px_rgba(0,0,0,0.06)] dark:shadow-[0_0_26px_rgba(251,191,36,0.32)]">
+                  what the law says.
+                </span>
               </h2>
             </div>
             <div className="lg:col-span-5 space-y-3">
@@ -106,9 +109,9 @@ export default function TransparencyLedger() {
               squash={3}
               glide={65}
               draggable
-              trackColor={theme === 'dark' ? 'rgba(15, 23, 42, 0.8)' : 'rgba(241, 245, 249, 0.9)'}
+              trackColor={theme === 'dark' ? 'rgba(15, 23, 42, 0.8)' : '#E2E8F0'}
               thumbColor="#2563EB"
-              textColor={theme === 'dark' ? '#94a3b8' : '#64748b'}
+              textColor={theme === 'dark' ? '#94a3b8' : '#0F172A'}
               activeTextColor="#ffffff"
               className="shadow-inner border border-slate-200/80 dark:border-white/10 font-mono text-xs font-semibold"
               aria-label="Filter Legal Audits"

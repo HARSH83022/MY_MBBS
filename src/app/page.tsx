@@ -43,7 +43,7 @@ export default function HomePage() {
   // - Wave Frequency: 3
   // - Wave Amplitude: 0.3
   // - Contrast: 1
-  // - Brightness: 0
+  // - Brightness: -0.15 (reduced by 15%)
   const ditherSettings = {
     ditherMode: 'bayer' as const,
     pixelSize: 2,
@@ -53,7 +53,7 @@ export default function HomePage() {
     waveFrequency: 3,
     waveAmplitude: 0.3,
     contrast: 1,
-    brightness: 0,
+    brightness: -0.15,
     enableMouseInteraction: false,
     clickRipple: false,
     mouseRadius: 0,
@@ -87,7 +87,7 @@ export default function HomePage() {
           waveColor={waveColor}
           backgroundColor={backgroundColor}
           palette={currentPalette}
-          className="w-full h-full opacity-90 dark:opacity-95 transition-opacity duration-500"
+          className="w-full h-full opacity-75 dark:opacity-80 transition-opacity duration-500"
         />
 
         {/* Soft edge ambient vignettes (leaves main center clear and radiant) */}

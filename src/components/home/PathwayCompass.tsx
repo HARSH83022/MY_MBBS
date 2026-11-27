@@ -196,7 +196,10 @@ export default function PathwayCompass() {
         {/* Section Header */}
         <div className="max-w-3xl mb-12 sm:mb-16 space-y-3">
           <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-navy dark:text-white leading-tight">
-            Select your expected NEET score.
+            Select your expected{' '}
+            <span className="relative inline-flex items-center px-2.5 sm:px-3.5 py-0.5 my-0.5 rounded-md sm:rounded-lg border-[2px] border-[#D97706] dark:border-[#FBBF24] bg-amber-100/90 dark:bg-[#FBBF24]/15 text-navy dark:text-white shadow-[0_3px_12px_rgba(217,119,6,0.20),_0_1px_3px_rgba(0,0,0,0.06)] dark:shadow-[0_0_26px_rgba(251,191,36,0.32)]">
+              NEET score.
+            </span>
           </h2>
 
           <p className="text-sm sm:text-base text-navy-muted dark:text-slate-300 font-normal">
@@ -223,9 +226,9 @@ export default function PathwayCompass() {
                 squash={3}
                 glide={65}
                 draggable
-                trackColor={theme === 'dark' ? 'rgba(15, 23, 42, 0.85)' : 'rgba(241, 245, 249, 0.95)'}
+                trackColor={theme === 'dark' ? 'rgba(15, 23, 42, 0.85)' : '#E2E8F0'}
                 thumbColor="#2563EB"
-                textColor={theme === 'dark' ? '#94a3b8' : '#64748b'}
+                textColor={theme === 'dark' ? '#94a3b8' : '#0F172A'}
                 activeTextColor="#ffffff"
                 className="shadow-inner border border-slate-200/80 dark:border-white/10 font-mono text-xs font-bold"
                 aria-label="Select NEET Score Tier"
